@@ -1,0 +1,5 @@
+{
+    "require": {
+        "hirethunk/verbs": "^0.7.0"
+    }
+}

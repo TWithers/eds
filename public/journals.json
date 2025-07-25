@@ -1,0 +1,716 @@
+[
+    {
+        "id": 1,
+        "title": "Organic Casing for Deep-Sea Exploration",
+        "research_cost": 2,
+        "symbol_types": ["brown_x"],
+        "immediate_rewards": {
+            "player": {
+                "ingenuity": 2,
+                "promote_specialist": 1
+            },
+            "others": {
+                "ingenuity": 1
+            }
+        },
+        "end_game_points": 0,
+        "journal_actions": [],
+        "image_path": "/images/journals/1-organic-casing-for-deep-sea-exploration.jpg",
+        "is_starter": true
+    },
+    {
+        "id": 2,
+        "title": "Uncharted Deep-Sea Organic Life",
+        "research_cost": 0,
+        "symbol_types": ["blue_up_arrows", "brown_x"],
+        "immediate_rewards": {
+            "player": {
+                "promote_specialist": 1
+            },
+            "others": {
+                "ingenuity": 1
+            }
+        },
+        "end_game_points": 1,
+        "journal_actions": [],
+        "image_path": "/images/journals/2-uncharted-deep-sea-organic-life.jpg",
+        "is_starter": true
+    },
+    {
+        "id": 3,
+        "title": "Optimizing Multi-Team Discovery Announcements",
+        "research_cost": 2,
+        "symbol_types": ["brown_x"],
+        "immediate_rewards": {
+            "player": {
+                "reputation": 2,
+                "promote_specialist": 1
+            },
+            "others": {
+                "reputation": 1
+            }
+        },
+        "end_game_points": 0,
+        "journal_actions": [],
+        "image_path": "/images/journals/3-optimizing-multi-team-discovery-announcements.jpg",
+        "is_starter": true
+    },
+    {
+        "id": 4,
+        "title": "Effective Communication of Ecosystemic Risk",
+        "research_cost": 3,
+        "symbol_types": ["yellow_diamond", "brown_x"],
+        "immediate_rewards": {
+            "player": {
+                "inspiration": 2,
+                "promote_specialist": 1
+            },
+            "others": {
+                "activation_disc": 1
+            }
+        },
+        "end_game_points": 0,
+        "journal_actions": [],
+        "image_path": "/images/journals/4-effective-communication-of-ecosystemic-risk.jpg",
+        "is_starter": true
+    },
+    {
+        "id": 5,
+        "title": "Extending Conservation Area of Effectiveness",
+        "research_cost": 1,
+        "symbol_types": ["yellow_diamond"],
+        "immediate_rewards": {
+            "player": {
+                "promote_specialist": 1
+            },
+            "others": {}
+        },
+        "end_game_points": 0,
+        "journal_actions": [
+            {
+                "type": "conservation",
+                "modifier": "remote_at_vessel_depth",
+                "description": "Conservation can be performed on ANY board at the same depth as one of the player's vessels"
+            }
+        ],
+        "image_path": "/images/journals/5-extending-conservation-area-of-effectiveness.jpg",
+        "is_starter": true
+    },
+    {
+        "id": 6,
+        "title": "Mobile Techniques for Underwater Exploration",
+        "research_cost": 3,
+        "symbol_types": ["yellow_diamond"],
+        "immediate_rewards": {
+            "player": {
+                "coordination": 1,
+                "promote_specialist": 1
+            },
+            "others": {}
+        },
+        "end_game_points": 0,
+        "journal_actions": [
+            {
+                "type": "navigation",
+                "modifier": "technology_plus_one",
+                "description": "Navigation action treating technology level as 1 higher for this action only"
+            }
+        ],
+        "image_path": "/images/journals/6-mobile-techniques-for-underwater-exploration.jpg",
+        "is_starter": true
+    },
+    {
+        "id": 7,
+        "title": "Understanding Oceanic Shifts",
+        "research_cost": 2,
+        "symbol_types": ["yellow_diamond"],
+        "immediate_rewards": {
+            "player": {
+                "coordination": 1,
+                "promote_specialist": 1
+            },
+            "others": {}
+        },
+        "end_game_points": 0,
+        "journal_actions": [],
+        "image_path": "/images/journals/7-understanding-oceanic-shifts.jpg",
+        "is_starter": true
+    },
+    {
+        "id": 8,
+        "title": "Reef Photography with Swarm Camera Systems",
+        "research_cost": 2,
+        "symbol_types": ["yellow_diamond"],
+        "immediate_rewards": {
+            "player": {
+                "reputation": 1,
+                "promote_specialist": 1
+            },
+            "others": {}
+        },
+        "end_game_points": 0,
+        "journal_actions": [],
+        "image_path": "/images/journals/8-reef-photography-with-swarm-camera-systems.jpg",
+        "is_starter": true
+    },
+    {
+        "id": 9,
+        "title": "Improving Working Environments for Marine Studies",
+        "research_cost": 3,
+        "symbol_types": ["yellow_diamond"],
+        "immediate_rewards": {
+            "player": {
+                "inspiration": 1,
+                "impact_marker": 1,
+                "promote_specialist": 1
+            },
+            "others": {}
+        },
+        "end_game_points": 0,
+        "journal_actions": [],
+        "image_path": "/images/journals/9-improving-working-environments-for-marine-studies.jpg",
+        "is_starter": false
+    },
+    {
+        "id": 10,
+        "title": "The Rising Tide of Achievement",
+        "research_cost": 2,
+        "symbol_types": ["brown_x", "yellow_diamond"],
+        "immediate_rewards": {
+            "player": {
+                "promote_specialist": 1
+            },
+            "others": {
+                "inspiration": 1
+            }
+        },
+        "end_game_points": 0,
+        "journal_actions": [
+            {
+                "type": "navigation",
+                "modifier": "technology_plus_one",
+                "description": "Navigation action treating technology level as 1 higher for this action only"
+            },
+            {
+                "type": "navigation",
+                "modifier": "technology_plus_one",
+                "description": "Navigation action treating technology level as 1 higher for this action only"
+            }
+        ],
+        "image_path": "/images/journals/10-the-rising-tide-of-achievement.jpg",
+        "is_starter": false
+    },
+    {
+        "id": 11,
+        "title": "Publicity's Role in Scientific Advancement",
+        "research_cost": 3,
+        "symbol_types": ["blue_up_arrows", "yellow_diamond"],
+        "immediate_rewards": {
+            "player": {
+                "reputation": 1,
+                "promote_specialist": 1
+            },
+            "others": {}
+        },
+        "end_game_points": 2,
+        "journal_actions": [],
+        "image_path": "/images/journals/11-publicitys-role-in-scientific-advancement.jpg",
+        "is_starter": false
+    },
+    {
+        "id": 12,
+        "title": "Feasibility Report: Aquadome Permanent Lab",
+        "research_cost": 2,
+        "symbol_types": ["blue_up_arrows"],
+        "immediate_rewards": {
+            "player": {},
+            "others": {}
+        },
+        "end_game_points": 4,
+        "journal_actions": [],
+        "image_path": "/images/journals/12-feasibility-report-aquadome-permanent-lab.jpg",
+        "is_starter": false
+    },
+    {
+        "id": 13,
+        "title": "Benefits of Inter-Team Data-Sharing",
+        "research_cost": 2,
+        "symbol_types": ["brown_x"],
+        "immediate_rewards": {
+            "player": {
+                "inspiration": 2,
+                "promote_specialist": 1
+            },
+            "others": {
+                "inspiration": 1
+            }
+        },
+        "end_game_points": 0,
+        "journal_actions": [],
+        "image_path": "/images/journals/13-benefits-of-inter-team-data-sharing.jpg",
+        "is_starter": false
+    },
+    {
+        "id": 14,
+        "title": "Protecting Threatened Marine Habitats",
+        "research_cost": 4,
+        "symbol_types": ["yellow_diamond"],
+        "immediate_rewards": {
+            "player": {
+                "reputation": 2,
+                "promote_specialist": 1
+            },
+            "others": {}
+        },
+        "end_game_points": 0,
+        "journal_actions": [
+            {
+                "type": "conservation",
+                "modifier": "remote_conservation",
+                "description": "Conservation can be performed at distance on submarine habitat tokens with conservation arrows"
+            },
+            {
+                "type": "conservation",
+                "modifier": "remote_conservation", 
+                "description": "Conservation can be performed at distance on submarine habitat tokens with conservation arrows"
+            }
+        ],
+        "image_path": "/images/journals/14-protecting-threatened-marine-habitats.jpg",
+        "is_starter": false
+    },
+    {
+        "id": 15,
+        "title": "Advanced Sonar Communication Techniques",
+        "research_cost": 2,
+        "symbol_types": ["yellow_diamond"],
+        "immediate_rewards": {
+            "player": {
+                "coordination": 1,
+                "sonar_x": 1,
+                "promote_specialist": 1
+            },
+            "others": {
+                "coordination": 1
+            }
+        },
+        "end_game_points": 0,
+        "journal_actions": [],
+        "image_path": "/images/journals/15-advanced-sonar-communication-techniques.jpg",
+        "is_starter": false
+    },
+    {
+        "id": 16,
+        "title": "Publication Guide for Undersea Research",
+        "research_cost": 3,
+        "symbol_types": ["brown_x"],
+        "immediate_rewards": {
+            "player": {
+                "reputation": 1,
+                "promote_specialist": 1
+            },
+            "others": {
+                "dna": 2
+            }
+        },
+        "end_game_points": 0,
+        "journal_actions": [
+            {
+                "type": "research",
+                "modifier": "journal_acquisition",
+                "description": "Research action grants access to journal deck"
+            }
+        ],
+        "image_path": "/images/journals/16-publication-guide-for-undersea-research.jpg",
+        "is_starter": false
+    },
+    {
+        "id": 17,
+        "title": "Enhancing Research Productivity",
+        "research_cost": 3,
+        "symbol_types": ["brown_x"],
+        "immediate_rewards": {
+            "player": {
+                "inspiration": 2,
+                "promote_specialist": 1
+            },
+            "others": {
+                "coordination": 1
+            }
+        },
+        "end_game_points": 0,
+        "journal_actions": [
+            {
+                "type": "research",
+                "modifier": "submarine_habitat_bonus",
+                "description": "Research action gains bonus submarine habitat token placement"
+            }
+        ],
+        "image_path": "/images/journals/17-enhancing-research-productivity.jpg",
+        "is_starter": false
+    },
+    {
+        "id": 18,
+        "title": "The Interlinked Ecosystem",
+        "research_cost": 3,
+        "symbol_types": ["purple_star"],
+        "immediate_rewards": {
+            "player": {
+                "wild_token": 1,
+                "promote_specialist": 1
+            },
+            "others": {
+                "dna": 2
+            }
+        },
+        "end_game_points": 0,
+        "journal_actions": [
+            {
+                "type": "conservation",
+                "modifier": "remote_conservation",
+                "description": "Conservation can be performed at distance on submarine habitat tokens with conservation arrows"
+            },
+            {
+                "type": "conservation",
+                "modifier": "remote_conservation",
+                "description": "Conservation can be performed at distance on submarine habitat tokens with conservation arrows"
+            }
+        ],
+        "image_path": "/images/journals/18-the-interlinked-ecosystem.jpg",
+        "is_starter": false
+    },
+    {
+        "id": 19,
+        "title": "Advanced Pressure-Venting Technology",
+        "research_cost": 2,
+        "symbol_types": ["blue_x"],
+        "immediate_rewards": {
+            "player": {
+                "sonar_x": 2
+            },
+            "others": {}
+        },
+        "end_game_points": 2,
+        "journal_actions": [],
+        "image_path": "/images/journals/19-advanced-pressure-venting-technology.jpg",
+        "is_starter": false
+    },
+    {
+        "id": 20,
+        "title": "AI models for Deep-Sea Research",
+        "research_cost": 3,
+        "symbol_types": ["yellow_diamond"],
+        "immediate_rewards": {
+            "player": {
+                "coordination": 1,
+                "promote_specialist": 1
+            },
+            "others": {}
+        },
+        "end_game_points": 2,
+        "journal_actions": [],
+        "image_path": "/images/journals/20-ai-models-for-deep-sea-research.jpg",
+        "is_starter": false
+    },
+    {
+        "id": 21,
+        "title": "Understanding Life in the Deepest Sea",
+        "research_cost": 3,
+        "symbol_types": ["yellow_diamond"],
+        "immediate_rewards": {
+            "player": {
+                "coordination": 1,
+                "promote_specialist": 1
+            },
+            "others": {}
+        },
+        "end_game_points": 0,
+        "journal_actions": [
+            {
+                "type": "research",
+                "modifier": "submarine_habitat_bonus",
+                "description": "Research action gains bonus submarine habitat token placement"
+            }
+        ],
+        "image_path": "/images/journals/21-understanding-life-in-the-deepest-sea.jpg",
+        "is_starter": false
+    },
+    {
+        "id": 22,
+        "title": "Deepwater Satellite Imaging",
+        "research_cost": 3,
+        "symbol_types": ["blue_up_arrows"],
+        "immediate_rewards": {
+            "player": {},
+            "others": {}
+        },
+        "end_game_points": 3,
+        "journal_actions": [
+            {
+                "type": "sonar",
+                "modifier": "zone_range",
+                "description": "Sonar action can select boards from zones 3-5"
+            }
+        ],
+        "image_path": "/images/journals/22-deepwater-satellite-imaging.jpg",
+        "is_starter": false
+    },
+    {
+        "id": 23,
+        "title": "The Nautical Journals",
+        "research_cost": 4,
+        "symbol_types": ["blue_up_arrows"],
+        "immediate_rewards": {
+            "player": {},
+            "others": {}
+        },
+        "end_game_points": 2,
+        "journal_actions": [
+            {
+                "type": "research",
+                "modifier": "journal_acquisition",
+                "description": "Research action grants access to journal deck"
+            },
+            {
+                "type": "research",
+                "modifier": "journal_acquisition",
+                "description": "Research action grants access to journal deck"
+            }
+        ],
+        "image_path": "/images/journals/23-the-nautical-journals.jpg",
+        "is_starter": false
+    },
+    {
+        "id": 24,
+        "title": "Volunteer Model for Underwater Conservation",
+        "research_cost": 4,
+        "symbol_types": ["brown_x", "green_inspiration", "yellow_diamond"],
+        "immediate_rewards": {
+            "player": {
+                "reputation": 1,
+                "inspiration": 1,
+                "coordination": 1
+            },
+            "others": {
+                "activation_disc": 1
+            }
+        },
+        "end_game_points": 2,
+        "journal_actions": [],
+        "image_path": "/images/journals/24-volunteer-model-for-underwater-conservation.jpg",
+        "is_starter": false
+    },
+    {
+        "id": 25,
+        "title": "Fluorescence-Detecting Optical Systems",
+        "research_cost": 0,
+        "symbol_types": ["blue_x"],
+        "immediate_rewards": {
+            "player": {},
+            "others": {
+                "sonar_x": 1
+            }
+        },
+        "end_game_points": 3,
+        "journal_actions": [],
+        "image_path": "/images/journals/25-fluorescence-detecting-optical-systems.jpg",
+        "is_starter": false
+    },
+    {
+        "id": 26,
+        "title": "Holographic Ocean Floor Visualization",
+        "research_cost": 0,
+        "symbol_types": ["blue_up_arrows"],
+        "immediate_rewards": {
+            "player": {},
+            "others": {}
+        },
+        "end_game_points": 2,
+        "journal_actions": [],
+        "image_path": "/images/journals/26-holographic-ocean-floor-visualization.jpg",
+        "is_starter": false
+    },
+    {
+        "id": 27,
+        "title": "Autonomous Microplastic Reclamation Filters",
+        "research_cost": 4,
+        "symbol_types": ["purple_star", "blue_x"],
+        "immediate_rewards": {
+            "player": {
+                "wild_token": 2,
+                "sonar_x": 1
+            },
+            "others": {}
+        },
+        "end_game_points": 2,
+        "journal_actions": [],
+        "image_path": "/images/journals/27-autonomous-microplastic-reclamation-filters.jpg",
+        "is_starter": false
+    },
+    {
+        "id": 28,
+        "title": "Networking for Underwater Communication",
+        "research_cost": 2,
+        "symbol_types": ["yellow_diamond"],
+        "immediate_rewards": {
+            "player": {
+                "coordination": 2,
+                "promote_specialist": 1
+            },
+            "others": {
+                "coordination": 1
+            }
+        },
+        "end_game_points": 0,
+        "journal_actions": [],
+        "image_path": "/images/journals/28-networking-for-underwater-communication.jpg",
+        "is_starter": false
+    },
+    {
+        "id": 29,
+        "title": "Review of Current Oceanography Research",
+        "research_cost": 3,
+        "symbol_types": ["blue_up_arrows"],
+        "immediate_rewards": {
+            "player": {
+                "promote_specialist": 1
+            },
+            "others": {}
+        },
+        "end_game_points": 0,
+        "journal_actions": [
+            {
+                "type": "sonar",
+                "modifier": "zone_range",
+                "description": "Sonar action can select boards from zones 3-5"
+            }
+        ],
+        "image_path": "/images/journals/29-review-of-current-oceanography-research.jpg",
+        "is_starter": false
+    },
+    {
+        "id": 30,
+        "title": "Safe Movement Procedures",
+        "research_cost": 1,
+        "symbol_types": ["blue_up_arrows"],
+        "immediate_rewards": {
+            "player": {
+                "promote_specialist": 1
+            },
+            "others": {}
+        },
+        "end_game_points": 0,
+        "journal_actions": [
+            {
+                "type": "navigation",
+                "modifier": "technology_gain",
+                "description": "Navigation action gains 1 technology permanently"
+            }
+        ],
+        "image_path": "/images/journals/30-safe-movement-procedures.jpg",
+        "is_starter": false
+    },
+    {
+        "id": 31,
+        "title": "Documentation of New Life",
+        "research_cost": 4,
+        "symbol_types": ["brown_x", "purple_star"],
+        "immediate_rewards": {
+            "player": {
+                "reputation": 2,
+                "wild_token": 1,
+                "promote_specialist": 1
+            },
+            "others": {
+                "color_discovery": 1
+            }
+        },
+        "end_game_points": 0,
+        "journal_actions": [],
+        "image_path": "/images/journals/31-documentation-of-new-life.jpg",
+        "is_starter": false
+    },
+    {
+        "id": 32,
+        "title": "Social Structures of Marine Mammals",
+        "research_cost": 3,
+        "symbol_types": ["blue_x", "purple_star"],
+        "immediate_rewards": {
+            "player": {
+                "sonar_x": 1,
+                "wild_token": 1,
+                "promote_specialist": 1
+            },
+            "others": {}
+        },
+        "end_game_points": 0,
+        "journal_actions": [],
+        "image_path": "/images/journals/32-social-structures-of-marine-mammals.jpg",
+        "is_starter": false
+    },
+    "symbol_types": {
+        "blue_up_arrows": {
+            "name": "Blue Up Arrows",
+            "description": "Blue symbol with upward pointing arrows"
+        },
+        "brown_x": {
+            "name": "Brown X",
+            "description": "Brown symbol with X marking"
+        },
+        "yellow_diamond": {
+            "name": "Yellow Diamond",
+            "description": "Yellow symbol with diamond shape"
+        },
+        "purple_star": {
+            "name": "Purple Star",
+            "description": "Purple hexagon with yellow star symbol"
+        },
+        "blue_x": {
+            "name": "Blue X",
+            "description": "Blue symbol with X marking"
+        },
+        "green_inspiration": {
+            "name": "Green Inspiration",
+            "description": "Green lightbulb symbol"
+        }
+    },
+    "journal_action_types": {
+        "conservation": {
+            "name": "Conservation",
+            "base_description": "Perform conservation action"
+        },
+        "navigation": {
+            "name": "Navigation",
+            "base_description": "Perform navigation action"
+        }
+    },
+    "journal_action_modifiers": {
+        "remote_at_vessel_depth": {
+            "name": "Remote at Vessel Depth",
+            "description": "Can be performed on ANY board at the same depth as one of the player's vessels"
+        },
+        "technology_plus_one": {
+            "name": "Technology Enhanced",
+            "description": "Action performed as if technology level was 1 higher"
+        },
+        "remote_conservation": {
+            "name": "Remote Conservation",
+            "description": "Conservation can be performed at distance on submarine habitat tokens with conservation arrows"
+        },
+        "journal_acquisition": {
+            "name": "Journal Access",
+            "description": "Research action grants access to journal deck"
+        },
+        "submarine_habitat_bonus": {
+            "name": "Habitat Bonus",
+            "description": "Research action gains bonus submarine habitat token placement"
+        },
+        "zone_range": {
+            "name": "Extended Range",
+            "description": "Sonar action can select boards from zones 3-5"
+        },
+        "technology_gain": {
+            "name": "Technology Advancement",
+            "description": "Navigation action gains 1 technology permanently"
+        }
+    }
+]

@@ -1,0 +1,398 @@
+[
+    {
+        "id": 0,
+        "name": "Team Leader",
+        "game_limit": 0,
+        "reputation_requirement": 0,
+        "bonuses": [],
+        "actions": ["travel", "sonar", "dive", "conserve", "journal"],
+        "action_limit": 1,
+        "file_name": "team-leader",
+        "promotion": {
+            "name": "Team Leader",
+            "bonuses": [],
+            "actions": ["travel", "sonar", "dive", "conserve", "journal"],
+            "action_limit": 1,
+            "file_name": "team-leader",
+            "end_of_game_scoring": null
+        }
+    },
+    {
+        "id": 1,
+        "name": "Sonar Operator",
+        "game_limit": 3,
+        "reputation_requirement": 1,
+        "bonuses": ["coordination"],
+        "actions": ["sonar"],
+        "action_limit": 1,
+        "file_name": "1-sonar-operator.jpg",
+        "promotion": {
+            "name": "Acoustics Engineer",
+            "bonuses": ["coordination"],
+            "actions": ["travel", "sonar"],
+            "action_limit": 1,
+            "file_name": "1-acoustics-engineer.jpg",
+            "end_of_game_scoring": null
+        }
+    },
+    {
+        "id": 2,
+        "name": "Reef Diver",
+        "game_limit": 3,
+        "reputation_requirement": 1,
+        "bonuses": ["reputation"],
+        "actions": ["dive"],
+        "action_limit": 1,
+        "file_name": "2-reef-diver.jpg",
+        "promotion": {
+            "name": "Underwater Photographer",
+            "bonuses": ["reputation"],
+            "actions": ["dive", "journal"],
+            "action_limit": 1,
+            "file_name": "2-underwater-photographer.jpg",
+            "end_of_game_scoring": null
+        }
+    },
+    {
+        "id": 3,
+        "name": "Pilot",
+        "game_limit": 3,
+        "reputation_requirement": 1,
+        "bonuses": ["impact"],
+        "actions": ["travel"],
+        "action_limit": 1,
+        "file_name": "3-pilot.jpg",
+        "promotion": {
+            "name": "Skipper",
+            "bonuses": ["inspiration", "coordination"],
+            "actions": ["travel"],
+            "action_limit": 1,
+            "file_name": "3-skipper.jpg",
+            "end_of_game_scoring": null
+        }
+    },
+    {
+        "id": 4,
+        "name": "Ecologist",
+        "game_limit": 3,
+        "reputation_requirement": 2,
+        "bonuses": [],
+        "actions": ["travel", "conserve"],
+        "action_limit": 1,
+        "file_name": "4-ecologist.jpg",
+        "promotion": {
+            "name": "Ecotoxicologist",
+            "bonuses": ["coordination", "coordination"],
+            "actions": ["dive", "conserve"],
+            "action_limit": 1,
+            "file_name": "4-ecotoxicologist.jpg",
+            "end_of_game_scoring": null
+        }
+    },
+    {
+        "id": 5,
+        "name": "Marine Engineer",
+        "game_limit": 3,
+        "reputation_requirement": 2,
+        "bonuses": ["ingenuity", "ingenuity"],
+        "actions": [],
+        "action_limit": 0,
+        "file_name": "5-marine-engineer.jpg",
+        "promotion": {
+            "name": "Naval Architect",
+            "bonuses": [],
+            "actions": ["travel", "journal"],
+            "action_limit": 1,
+            "file_name": "5-naval-architect.jpg",
+            "end_of_game_scoring": null
+        }
+    },
+    {
+        "id": 6,
+        "name": "Navigator",
+        "game_limit": 3,
+        "reputation_requirement": 2,
+        "bonuses": ["inspiration"],
+        "actions": ["travel", "sonar"],
+        "action_limit": 1,
+        "file_name": "6-navigator.jpg",
+        "promotion": {
+            "name": "Hydrographer",
+            "bonuses": [],
+            "actions": ["sonar", "dive"],
+            "action_limit": 2,
+            "file_name": "6-hydrographer.jpg",
+            "end_of_game_scoring": null
+        }
+    },
+    {
+        "id": 7,
+        "name": "R.O.V. Operator",
+        "game_limit": 3,
+        "reputation_requirement": 3,
+        "bonuses": [],
+        "actions": ["travel", "dive"],
+        "action_limit": 2,
+        "file_name": "7-rov-operator.jpg",
+        "promotion": {
+            "name": "Deep-Sea Videographer",
+            "bonuses": ["reputation", "reputation"],
+            "actions": ["dive", "conserve"],
+            "action_limit": 2,
+            "file_name": "7-deep-sea-videographer.jpg",
+            "end_of_game_scoring": null
+        }
+    },
+    {
+        "id": 8,
+        "name": "Field Researcher",
+        "game_limit": 3,
+        "reputation_requirement": 3,
+        "bonuses": [],
+        "actions": ["sonar", "journal"],
+        "action_limit": 2,
+        "file_name": "8-field-researcher.jpg",
+        "promotion": {
+            "name": "Marine Scientist",
+            "bonuses": [],
+            "actions": ["travel", "journal"],
+            "action_limit": 2,
+            "file_name": "8-marine-scientist.jpg",
+            "end_of_game_scoring": null
+        }
+    },
+    {
+        "id": 9,
+        "name": "Marine Biologist",
+        "game_limit": 3,
+        "reputation_requirement": 3,
+        "bonuses": ["inspiration", "inspiration"],
+        "actions": ["conserve", "journal"],
+        "action_limit": 1,
+        "file_name": "9-marine-biologist.jpg",
+        "promotion": {
+            "name": "Aquaculturist",
+            "bonuses": [],
+            "actions": ["conserve", "conserve"],
+            "action_limit": 2,
+            "file_name": "9-aquaculturist.jpg",
+            "end_of_game_scoring": null
+        }
+    },
+    {
+        "id": 10,
+        "name": "Vessel Captain",
+        "game_limit": 3,
+        "reputation_requirement": 4,
+        "bonuses": ["ingenuity"],
+        "actions": ["travel", "travel"],
+        "action_limit": 2,
+        "file_name": "10-vessel-captain.jpg",
+        "promotion": {
+            "name": "Expedition Leader",
+            "bonuses": ["ingenuity"],
+            "actions": ["travel", "sonar"],
+            "action_limit": 2,
+            "file_name": "10-expedition-leader.jpg",
+            "end_of_game_scoring": null
+        }
+    },
+    {
+        "id": 11,
+        "name": "Deep-Sea Diver",
+        "game_limit": 3,
+        "reputation_requirement": 4,
+        "bonuses": ["impact"],
+        "actions": ["dive", "dive"],
+        "action_limit": 2,
+        "file_name": "11-deep-sea-diver.jpg",
+        "promotion": {
+            "name": "Deep-Sea Biologist",
+            "bonuses": ["research", "research"],
+            "actions": ["travel", "conserve"],
+            "action_limit": 2,
+            "file_name": "11-deep-sea-biologist.jpg",
+            "end_of_game_scoring": null
+        }
+    },
+    {
+        "id": 12,
+        "name": "Oceanographer",
+        "game_limit": 3,
+        "reputation_requirement": 4,
+        "bonuses": ["reputation", "inspiration", "coordination", "ingenuity"],
+        "actions": ["sonar", "journal"],
+        "action_limit": 1,
+        "file_name": "12-oceanographer.jpg",
+        "promotion": {
+            "name": "Environmental Ambassador",
+            "bonuses": ["impact", "impact"],
+            "actions": [],
+            "action_limit": 0,
+            "file_name": "12-environmental-ambassador.jpg",
+            "end_of_game_scoring": null
+        }
+    },
+    {
+        "id": 13,
+        "name": "Dive Team Leader",
+        "game_limit": 1,
+        "reputation_requirement": 5,
+        "bonuses": ["ingenuity", "ingenuity", "ingenuity"],
+        "actions": ["travel", "dive"],
+        "action_limit": 2,
+        "file_name": "13-dive-team-leader.jpg",
+        "promotion": {
+            "name": "Renowned Dive Team Leader",
+            "bonuses": [],
+            "actions": ["travel", "dive"],
+            "action_limit": 1,
+            "file_name": "13-renowned-dive-team-leader.jpg",
+            "end_of_game_scoring": "onePointPerTwoEmptyDiveSites"
+        }
+    },
+    {
+        "id": 14,
+        "name": "Robotics Engineer",
+        "game_limit": 1,
+        "reputation_requirement": 5,
+        "bonuses": ["inspiration", "inspiration"],
+        "actions": ["copy"],
+        "action_limit": 0,
+        "file_name": "14-robotics-engineer.jpg",
+        "promotion": {
+            "name": "Renowned Robotics Engineer",
+            "bonuses": [],
+            "actions": [],
+            "action_limit": 0,
+            "file_name": "14-renowned-robotics-engineer.jpg",
+            "end_of_game_scoring": "fourPoints"
+        }
+    },
+    {
+        "id": 15,
+        "name": "Mentor",
+        "game_limit": 1,
+        "reputation_requirement": 5,
+        "bonuses": ["coordination", "coordination"],
+        "actions": ["journal", "conserve"],
+        "action_limit": 1,
+        "file_name": "15-mentor.jpg",
+        "promotion": {
+            "name": "Renowned Mentor",
+            "bonuses": [],
+            "actions": [],
+            "action_limit": 0,
+            "file_name": "15-renowned-mentor.jpg",
+            "end_of_game_scoring": "onePointPerSeniorSpecialist"
+        }
+    },
+    {
+        "id": 16,
+        "name": "Fleet Coordinator",
+        "game_limit": 1,
+        "reputation_requirement": 5,
+        "bonuses": ["ingenuity"],
+        "actions": ["travel", "travel", "travel"],
+        "action_limit": 3,
+        "file_name": "16-fleet-coordinator.jpg",
+        "promotion": {
+            "name": "Renowned Fleet Coordinator",
+            "bonuses": [],
+            "actions": [],
+            "action_limit": 0,
+            "file_name": "16-renowned-fleet-coordinator.jpg",
+            "end_of_game_scoring": "onePointPerTwoSharedLinks"
+        }
+    },
+    {
+        "id": 17,
+        "name": "Biotechnologist",
+        "game_limit": 1,
+        "reputation_requirement": 5,
+        "bonuses": ["research", "research", "research", "research"],
+        "actions": ["conserve", "journal"],
+        "action_limit": 2,
+        "file_name": "17-biotechnologist.jpg",
+        "promotion": {
+            "name": "Renowned Biotechnologist",
+            "bonuses": [],
+            "actions": [],
+            "action_limit": 0,
+            "file_name": "17-renowned-biotechnologist.jpg",
+            "end_of_game_scoring": "onePointPerDepthJournal"
+        }
+    },
+    {
+        "id": 18,
+        "name": "Biogeographer",
+        "game_limit": 1,
+        "reputation_requirement": 5,
+        "bonuses": ["ingenuity"],
+        "actions": ["travel", "dive", "conserve"],
+        "action_limit": 3,
+        "file_name": "18-biogeographer.jpg",
+        "promotion": {
+            "name": "Renowned Biogeographer",
+            "bonuses": [],
+            "actions": [],
+            "action_limit": 0,
+            "file_name": "18-renowned-biogeographer.jpg",
+            "end_of_game_scoring": "onePointPerZoneConservation"
+        }
+    },
+    {
+        "id": 19,
+        "name": "Ocean Historian",
+        "game_limit": 1,
+        "reputation_requirement": 5,
+        "bonuses": ["coordination"],
+        "actions": ["dive", "dive", "journal"],
+        "action_limit": 3,
+        "file_name": "19-ocean-historian.jpg",
+        "promotion": {
+            "name": "Renowned Ocean Historian",
+            "bonuses": [],
+            "actions": [],
+            "action_limit": 0,
+            "file_name": "19-renowned-ocean-historian.jpg",
+            "end_of_game_scoring": "threePointsPerJournalSet"
+        }
+    },
+    {
+        "id": 20,
+        "name": "Ichthyologist",
+        "game_limit": 1,
+        "reputation_requirement": 5,
+        "bonuses": ["inspiration"],
+        "actions": ["dive", "conserve", "conserve"],
+        "action_limit": 3,
+        "file_name": "20-ichthyologist.jpg",
+        "promotion": {
+            "name": "Renowned Ichthyologist",
+            "bonuses": [],
+            "actions": [],
+            "action_limit": 0,
+            "file_name": "20-renowned-ichthyologist.jpg",
+            "end_of_game_scoring": "onePointPerConservationInOneZone"
+        }
+    },
+    {
+        "id": 21,
+        "name": "Adventurer",
+        "game_limit": 1,
+        "reputation_requirement": 5,
+        "bonuses": ["inspiration", "inspiration", "inspiration"],
+        "actions": ["sonar", "sonar"],
+        "action_limit": 2,
+        "file_name": "21-adventurer.jpg",
+        "promotion": {
+            "name": "Renowned Adventurer",
+            "bonuses": [],
+            "actions": [],
+            "action_limit": 0,
+            "file_name": "21-renowned-adventurer.jpg",
+            "end_of_game_scoring": "onePointPerThreeZonesWithDiscVessel"
+        }
+    }
+]

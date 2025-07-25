@@ -1,0 +1,252 @@
+{
+    "mission": 1,
+    "name": "The Call of the Ocean",
+    "description": "Basic impact board layout for Mission 1",
+    "hexes": {
+        "0,0": {
+            "type": "entry",
+            "is_entry_point": true,
+            "points": 1,
+            "color": "blue",
+            "rewards": []
+        },
+        "1,0": {
+            "type": "standard",
+            "is_entry_point": false,
+            "points": 1,
+            "color": "blue",
+            "rewards": []
+        },
+        "0,1": {
+            "type": "standard",
+            "is_entry_point": false,
+            "points": 1,
+            "color": "blue",
+            "rewards": []
+        },
+        "-1,1": {
+            "type": "standard",
+            "is_entry_point": false,
+            "points": 1,
+            "color": "blue",
+            "rewards": []
+        },
+        "-1,0": {
+            "type": "standard",
+            "is_entry_point": false,
+            "points": 1,
+            "color": "blue",
+            "rewards": []
+        },
+        "0,-1": {
+            "type": "standard",
+            "is_entry_point": false,
+            "points": 1,
+            "color": "blue",
+            "rewards": []
+        },
+        "1,-1": {
+            "type": "standard",
+            "is_entry_point": false,
+            "points": 1,
+            "color": "blue",
+            "rewards": []
+        },
+        "2,0": {
+            "type": "reward",
+            "is_entry_point": false,
+            "points": 2,
+            "color": "green",
+            "rewards": [
+                {
+                    "type": "reputation",
+                    "quantity": 1
+                }
+            ]
+        },
+        "1,1": {
+            "type": "reward",
+            "is_entry_point": false,
+            "points": 2,
+            "color": "green",
+            "rewards": [
+                {
+                    "type": "inspiration",
+                    "quantity": 1
+                }
+            ]
+        },
+        "0,2": {
+            "type": "reward",
+            "is_entry_point": false,
+            "points": 2,
+            "color": "green",
+            "rewards": [
+                {
+                    "type": "coordination",
+                    "quantity": 1
+                }
+            ]
+        },
+        "-1,2": {
+            "type": "reward",
+            "is_entry_point": false,
+            "points": 2,
+            "color": "green",
+            "rewards": [
+                {
+                    "type": "ingenuity",
+                    "quantity": 1
+                }
+            ]
+        },
+        "-2,1": {
+            "type": "reward",
+            "is_entry_point": false,
+            "points": 2,
+            "color": "green",
+            "rewards": [
+                {
+                    "type": "research",
+                    "quantity": 2
+                }
+            ]
+        },
+        "-2,0": {
+            "type": "reward",
+            "is_entry_point": false,
+            "points": 2,
+            "color": "green",
+            "rewards": [
+                {
+                    "type": "reputation",
+                    "quantity": 1
+                }
+            ]
+        },
+        "-1,-1": {
+            "type": "reward",
+            "is_entry_point": false,
+            "points": 2,
+            "color": "green",
+            "rewards": [
+                {
+                    "type": "inspiration",
+                    "quantity": 1
+                }
+            ]
+        },
+        "0,-2": {
+            "type": "reward",
+            "is_entry_point": false,
+            "points": 2,
+            "color": "green",
+            "rewards": [
+                {
+                    "type": "coordination",
+                    "quantity": 1
+                }
+            ]
+        },
+        "1,-2": {
+            "type": "reward",
+            "is_entry_point": false,
+            "points": 2,
+            "color": "green",
+            "rewards": [
+                {
+                    "type": "ingenuity",
+                    "quantity": 1
+                }
+            ]
+        },
+        "2,-1": {
+            "type": "reward",
+            "is_entry_point": false,
+            "points": 2,
+            "color": "green",
+            "rewards": [
+                {
+                    "type": "research",
+                    "quantity": 2
+                }
+            ]
+        },
+        "2,-2": {
+            "type": "special",
+            "is_entry_point": false,
+            "points": 4,
+            "color": "gold",
+            "rewards": [
+                {
+                    "type": "reputation",
+                    "quantity": 2
+                },
+                {
+                    "type": "inspiration",
+                    "quantity": 1
+                }
+            ]
+        },
+        "-2,-1": {
+            "type": "special",
+            "is_entry_point": false,
+            "points": 4,
+            "color": "gold",
+            "rewards": [
+                {
+                    "type": "coordination",
+                    "quantity": 2
+                },
+                {
+                    "type": "ingenuity",
+                    "quantity": 1
+                }
+            ]
+        },
+        "-2,2": {
+            "type": "special",
+            "is_entry_point": false,
+            "points": 4,
+            "color": "gold",
+            "rewards": [
+                {
+                    "type": "research",
+                    "quantity": 3
+                }
+            ]
+        },
+        "2,1": {
+            "type": "special",
+            "is_entry_point": false,
+            "points": 4,
+            "color": "gold",
+            "rewards": [
+                {
+                    "type": "reputation",
+                    "quantity": 1
+                },
+                {
+                    "type": "inspiration",
+                    "quantity": 1
+                },
+                {
+                    "type": "coordination",
+                    "quantity": 1
+                }
+            ]
+        }
+    },
+    "rewards": {
+        "scoring": {
+            "blue": 1,
+            "green": 2,
+            "gold": 4
+        },
+        "descriptions": {
+            "blue": "Basic impact hexes",
+            "green": "Attribute reward hexes",
+            "gold": "Special bonus hexes"
+        }
+    }
+}

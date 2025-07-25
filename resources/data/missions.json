@@ -1,0 +1,1328 @@
+[
+    {
+        "id": 1,
+        "name": "The Call of the Ocean",
+        "description": "Since it's your first day in charge of a team, we'll keep the mission simple and let you get your sea legs. Pretty much anything you do in the ocean will have value today!",
+        "player_count": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "setup": {
+            "ocean_boards": [
+                {
+                    "id": 1,
+                    "name": "The Sea Star",
+                    "position": {
+                        "column": "C",
+                        "zone": 1
+                    },
+                    "zone": 1,
+                    "is_random": false
+                },
+                {
+                    "id": 3,
+                    "name": "Volcanic Island",
+                    "position": {
+                        "column": "B",
+                        "zone": 1
+                    },
+                    "zone": 1,
+                    "is_random": false
+                },
+                {
+                    "id": null,
+                    "name": "Random Board",
+                    "position": {
+                        "column": "D",
+                        "zone": 1
+                    },
+                    "zone": 1,
+                    "is_random": true
+                },
+                {
+                    "id": 9,
+                    "name": "The Looking Glass",
+                    "position": {
+                        "column": "C",
+                        "zone": 2
+                    },
+                    "zone": 2,
+                    "is_random": false
+                }
+            ],
+            "special_rules": [
+                "This mission has five columns. Place The Sea Star, Velvety Island, and The Looking Glass, and one random depth-1 zone as shown.",
+                "The Sea Star is the Launch zone; each player places one Vessel there and gains its Arrival bonus."
+            ],
+            "max_depth": 5,
+            "max_columns": 5
+        },
+        "impact_board": {
+            "rotation": 30,
+            "hexes": {
+                "0,0": {
+                    "type": "entry",
+                    "points": 0,
+                    "color": "blue",
+                    "rewards": [
+                        "reputation"
+                    ],
+                    "coordinates": {
+                        "x": 293,
+                        "y": 781
+                    },
+                    "qr": {
+                        "q": 0,
+                        "r": 0
+                    },
+                    "isStarter": true
+                },
+                "0,1": {
+                    "type": "standard",
+                    "points": 0,
+                    "color": "blue",
+                    "rewards": [
+                        "reputation"
+                    ],
+                    "coordinates": {
+                        "x": 395,
+                        "y": 962
+                    },
+                    "qr": {
+                        "q": 0,
+                        "r": 1
+                    }
+                },
+                "1,0": {
+                    "type": "standard",
+                    "points": 0,
+                    "color": "blue",
+                    "rewards": [
+                        "reputation"
+                    ],
+                    "coordinates": {
+                        "x": 500,
+                        "y": 781
+                    },
+                    "qr": {
+                        "q": 1,
+                        "r": 0
+                    }
+                },
+                "-1,2": {
+                    "type": "entry",
+                    "points": 0,
+                    "color": "blue",
+                    "rewards": [
+                        "reputation"
+                    ],
+                    "coordinates": {
+                        "x": 293,
+                        "y": 1146
+                    },
+                    "qr": {
+                        "q": -1,
+                        "r": 2
+                    },
+                    "isStarter": true
+                },
+                "0,2": {
+                    "type": "standard",
+                    "points": 0,
+                    "color": "blue",
+                    "rewards": [
+                        "inspiration"
+                    ],
+                    "coordinates": {
+                        "x": 500,
+                        "y": 1143
+                    },
+                    "qr": {
+                        "q": 0,
+                        "r": 2
+                    }
+                },
+                "1,1": {
+                    "type": "standard",
+                    "points": 0,
+                    "color": "blue",
+                    "rewards": [
+                        "inspiration"
+                    ],
+                    "coordinates": {
+                        "x": 605,
+                        "y": 962
+                    },
+                    "qr": {
+                        "q": 1,
+                        "r": 1
+                    }
+                },
+                "2,0": {
+                    "type": "standard",
+                    "points": 1,
+                    "color": "blue",
+                    "rewards": [
+                        "research"
+                    ],
+                    "coordinates": {
+                        "x": 713,
+                        "y": 778
+                    },
+                    "qr": {
+                        "q": 2,
+                        "r": 0
+                    }
+                },
+                "3,0": {
+                    "type": "standard",
+                    "points": 1,
+                    "color": "blue",
+                    "rewards": [
+                        "research"
+                    ],
+                    "coordinates": {
+                        "x": 923,
+                        "y": 778
+                    },
+                    "qr": {
+                        "q": 3,
+                        "r": 0
+                    }
+                },
+                "-2,4": {
+                    "type": "entry",
+                    "points": 0,
+                    "color": "blue",
+                    "rewards": [
+                        "coordination"
+                    ],
+                    "coordinates": {
+                        "x": 290,
+                        "y": 1507
+                    },
+                    "qr": {
+                        "q": -2,
+                        "r": 4
+                    },
+                    "isStarter": true
+                },
+                "-1,4": {
+                    "type": "standard",
+                    "points": 0,
+                    "color": "blue",
+                    "rewards": [
+                        "coordination"
+                    ],
+                    "coordinates": {
+                        "x": 500,
+                        "y": 1510
+                    },
+                    "qr": {
+                        "q": -1,
+                        "r": 4
+                    }
+                },
+                "1,3": {
+                    "type": "special",
+                    "points": 2,
+                    "color": "blue",
+                    "rewards": [],
+                    "coordinates": {
+                        "x": 847,
+                        "y": 1329
+                    },
+                    "qr": {
+                        "q": 1,
+                        "r": 3
+                    },
+                    "isStarter": false
+                },
+                "4,0": {
+                    "type": "standard",
+                    "points": 1,
+                    "color": "blue",
+                    "rewards": [
+                        "research"
+                    ],
+                    "coordinates": {
+                        "x": 1135,
+                        "y": 778
+                    },
+                    "qr": {
+                        "q": 4,
+                        "r": 0
+                    }
+                },
+                "-2,5": {
+                    "type": "standard",
+                    "points": 0,
+                    "color": "blue",
+                    "rewards": [
+                        "ingenuity"
+                    ],
+                    "coordinates": {
+                        "x": 395,
+                        "y": 1691
+                    },
+                    "qr": {
+                        "q": -2,
+                        "r": 5
+                    }
+                },
+                "-1,5": {
+                    "type": "standard",
+                    "points": 0,
+                    "color": "blue",
+                    "rewards": [
+                        "coordination"
+                    ],
+                    "coordinates": {
+                        "x": 608,
+                        "y": 1691
+                    },
+                    "qr": {
+                        "q": -1,
+                        "r": 5
+                    }
+                },
+                "2,3": {
+                    "type": "standard",
+                    "points": 2,
+                    "color": "blue",
+                    "rewards": [],
+                    "coordinates": {
+                        "x": 1025,
+                        "y": 1329
+                    },
+                    "qr": {
+                        "q": 2,
+                        "r": 3
+                    }
+                },
+                "5,0": {
+                    "type": "standard",
+                    "points": 1,
+                    "color": "blue",
+                    "rewards": [
+                        "disc"
+                    ],
+                    "coordinates": {
+                        "x": 1342,
+                        "y": 781
+                    },
+                    "qr": {
+                        "q": 5,
+                        "r": 0
+                    }
+                },
+                "-3,6": {
+                    "type": "entry",
+                    "points": 0,
+                    "color": "blue",
+                    "rewards": [
+                        "ingenuity"
+                    ],
+                    "coordinates": {
+                        "x": 290,
+                        "y": 1871
+                    },
+                    "qr": {
+                        "q": -3,
+                        "r": 6
+                    },
+                    "isStarter": true
+                },
+                "-2,6": {
+                    "type": "standard",
+                    "points": 0,
+                    "color": "blue",
+                    "rewards": [
+                        "ingenuity"
+                    ],
+                    "coordinates": {
+                        "x": 500,
+                        "y": 1874
+                    },
+                    "qr": {
+                        "q": -2,
+                        "r": 6
+                    }
+                },
+                "-1,6": {
+                    "type": "standard",
+                    "points": 1,
+                    "color": "blue",
+                    "rewards": [
+                        "disc"
+                    ],
+                    "coordinates": {
+                        "x": 710,
+                        "y": 1874
+                    },
+                    "qr": {
+                        "q": -1,
+                        "r": 6
+                    }
+                },
+                "0,6": {
+                    "type": "standard",
+                    "points": 1,
+                    "color": "blue",
+                    "rewards": [
+                        "research"
+                    ],
+                    "coordinates": {
+                        "x": 920,
+                        "y": 1874
+                    },
+                    "qr": {
+                        "q": 0,
+                        "r": 6
+                    }
+                },
+                "3,3": {
+                    "type": "standard",
+                    "points": 1,
+                    "color": "blue",
+                    "rewards": [
+                        "research"
+                    ],
+                    "coordinates": {
+                        "x": 1237,
+                        "y": 1326
+                    },
+                    "qr": {
+                        "q": 3,
+                        "r": 3
+                    }
+                },
+                "6,0": {
+                    "type": "standard",
+                    "points": 2,
+                    "color": "blue",
+                    "rewards": [],
+                    "coordinates": {
+                        "x": 1552,
+                        "y": 778
+                    },
+                    "qr": {
+                        "q": 6,
+                        "r": 0
+                    }
+                },
+                "1,6": {
+                    "type": "standard",
+                    "points": 1,
+                    "color": "blue",
+                    "rewards": [
+                        "research"
+                    ],
+                    "coordinates": {
+                        "x": 1130,
+                        "y": 1874
+                    },
+                    "qr": {
+                        "q": 1,
+                        "r": 6
+                    }
+                },
+                "4,3": {
+                    "type": "standard",
+                    "points": 1,
+                    "color": "blue",
+                    "rewards": [
+                        "disc"
+                    ],
+                    "coordinates": {
+                        "x": 1447,
+                        "y": 1332
+                    },
+                    "qr": {
+                        "q": 4,
+                        "r": 3
+                    }
+                },
+                "5,2": {
+                    "type": "standard",
+                    "points": 1,
+                    "color": "blue",
+                    "rewards": [
+                        "reputation"
+                    ],
+                    "coordinates": {
+                        "x": 1555,
+                        "y": 1146
+                    },
+                    "qr": {
+                        "q": 5,
+                        "r": 2
+                    }
+                },
+                "6,1": {
+                    "type": "standard",
+                    "points": 2,
+                    "color": "blue",
+                    "rewards": [],
+                    "coordinates": {
+                        "x": 1657,
+                        "y": 962
+                    },
+                    "qr": {
+                        "q": 6,
+                        "r": 1
+                    }
+                },
+                "2,6": {
+                    "type": "standard",
+                    "points": 1,
+                    "color": "blue",
+                    "rewards": [
+                        "research"
+                    ],
+                    "coordinates": {
+                        "x": 1342,
+                        "y": 1874
+                    },
+                    "qr": {
+                        "q": 2,
+                        "r": 6
+                    }
+                },
+                "4,4": {
+                    "type": "standard",
+                    "points": 1,
+                    "color": "blue",
+                    "rewards": [
+                        "research"
+                    ],
+                    "coordinates": {
+                        "x": 1558,
+                        "y": 1507
+                    },
+                    "qr": {
+                        "q": 4,
+                        "r": 4
+                    }
+                },
+                "5,3": {
+                    "type": "standard",
+                    "points": 1,
+                    "color": "blue",
+                    "rewards": [
+                        "disc"
+                    ],
+                    "coordinates": {
+                        "x": 1657,
+                        "y": 1329
+                    },
+                    "qr": {
+                        "q": 5,
+                        "r": 3
+                    }
+                },
+                "6,2": {
+                    "type": "standard",
+                    "points": 2,
+                    "color": "blue",
+                    "rewards": [],
+                    "coordinates": {
+                        "x": 1765,
+                        "y": 1143
+                    },
+                    "qr": {
+                        "q": 6,
+                        "r": 2
+                    }
+                },
+                "3,6": {
+                    "type": "standard",
+                    "points": 2,
+                    "color": "blue",
+                    "rewards": [],
+                    "coordinates": {
+                        "x": 1552,
+                        "y": 1874
+                    },
+                    "qr": {
+                        "q": 3,
+                        "r": 6
+                    }
+                },
+                "4,5": {
+                    "type": "standard",
+                    "points": 2,
+                    "color": "blue",
+                    "rewards": [],
+                    "coordinates": {
+                        "x": 1660,
+                        "y": 1688
+                    },
+                    "qr": {
+                        "q": 4,
+                        "r": 5
+                    }
+                },
+                "5,4": {
+                    "type": "standard",
+                    "points": 2,
+                    "color": "blue",
+                    "rewards": [],
+                    "coordinates": {
+                        "x": 1765,
+                        "y": 1510
+                    },
+                    "qr": {
+                        "q": 5,
+                        "r": 4
+                    }
+                }
+            }
+        },
+        "goals": [
+            {
+                "id": 1,
+                "title": "Discover",
+                "description": "1 point per Sonar disc in the ocean",
+                "icon": "sonar",
+                "points": [
+                    5,
+                    3
+                ],
+                "type": "sonar_placement",
+                "cooperative_thresholds": {
+                    "1": 8,
+                    "2": 12,
+                    "3": 15,
+                    "4": 18,
+                    "5": 20
+                }
+            },
+            {
+                "id": 2,
+                "title": "Journal",
+                "description": "1 point per Journal disc in the ocean",
+                "icon": "journal",
+                "points": [
+                    3,
+                    1
+                ],
+                "type": "journal_placement",
+                "cooperative_thresholds": {
+                    "1": 5,
+                    "2": 8,
+                    "3": 11,
+                    "4": 13,
+                    "5": 15
+                }
+            },
+            {
+                "id": 3,
+                "title": "Conserve",
+                "description": "1 point per Conservation disc in the ocean",
+                "icon": "conserve",
+                "points": [
+                    7,
+                    4
+                ],
+                "type": "conservation_placement",
+                "cooperative_thresholds": {
+                    "1": 6,
+                    "2": 10,
+                    "3": 14,
+                    "4": 17,
+                    "5": 20
+                }
+            }
+        ],
+        "cooperative_goals": {
+            "impact_board": {
+                "1": 20,
+                "2": 30,
+                "3": 45,
+                "4": 65,
+                "5": 90
+            },
+            "description": "Impact Board Goal"
+        },
+        "image_path": "\/images\/missions\/mission-1.jpg"
+    },
+    {
+        "id": 2,
+        "name": "Maps and Charts",
+        "description": "Only a tiny percentage of the ocean has been mapped, we're going to try to change that. Put all of that sonar screen and its new much of the deep to you can!",
+        "player_count": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "setup": {
+            "ocean_boards": [
+                {
+                    "id": 1,
+                    "name": "The Sea Star",
+                    "position": {
+                        "column": "A",
+                        "zone": 1
+                    },
+                    "zone": 1,
+                    "is_random": false
+                },
+                {
+                    "id": 7,
+                    "name": "Calm Seas",
+                    "position": {
+                        "column": "B",
+                        "zone": 1
+                    },
+                    "zone": 1,
+                    "is_random": false
+                },
+                {
+                    "id": 5,
+                    "name": "Remote Anchorage",
+                    "position": {
+                        "column": "C",
+                        "zone": 1
+                    },
+                    "zone": 1,
+                    "is_random": false
+                },
+                {
+                    "id": 9,
+                    "name": "The Looking Glass",
+                    "position": {
+                        "column": "A",
+                        "zone": 2
+                    },
+                    "zone": 2,
+                    "is_random": false
+                }
+            ],
+            "special_rules": [
+                "This mission has five columns. Place The Sea Star, Calm Seas, Seamount, and The Looking Glass as shown.",
+                "The Sea Star is the Launch zone; each player places one Vessel there and gains its Arrival bonus."
+            ],
+            "max_depth": 5,
+            "max_columns": 5
+        },
+        "impact_board": {
+            "rotation": 0,
+            "hexes": {
+                "0,0": {
+                    "type": "entry",
+                    "points": 0,
+                    "color": "blue",
+                    "rewards": [
+                        "research",
+                        "research"
+                    ],
+                    "coordinates": {
+                        "x": 293,
+                        "y": 886
+                    },
+                    "qr": {
+                        "q": 0,
+                        "r": 0
+                    },
+                    "isStarter": true
+                },
+                "0,1": {
+                    "type": "entry",
+                    "points": 0,
+                    "color": "blue",
+                    "rewards": [
+                        "reputation"
+                    ],
+                    "coordinates": {
+                        "x": 293,
+                        "y": 1096
+                    },
+                    "qr": {
+                        "q": 0,
+                        "r": 1
+                    },
+                    "isStarter": true
+                },
+                "1,-1": {
+                    "type": "entry",
+                    "points": 0,
+                    "color": "blue",
+                    "rewards": [
+                        "reputation"
+                    ],
+                    "coordinates": {
+                        "x": 477,
+                        "y": 781
+                    },
+                    "qr": {
+                        "q": 1,
+                        "r": -1
+                    },
+                    "isStarter": true
+                },
+                "1,0": {
+                    "type": "standard",
+                    "points": 0,
+                    "color": "blue",
+                    "rewards": [
+                        "research",
+                        "research"
+                    ],
+                    "coordinates": {
+                        "x": 474,
+                        "y": 991
+                    },
+                    "qr": {
+                        "q": 1,
+                        "r": 0
+                    }
+                },
+                "0,2": {
+                    "type": "standard",
+                    "points": 0,
+                    "color": "blue",
+                    "rewards": [
+                        "reputation"
+                    ],
+                    "coordinates": {
+                        "x": 293,
+                        "y": 1312
+                    },
+                    "qr": {
+                        "q": 0,
+                        "r": 2
+                    }
+                },
+                "2,-1": {
+                    "type": "standard",
+                    "points": 2,
+                    "color": "blue",
+                    "rewards": [],
+                    "coordinates": {
+                        "x": 657,
+                        "y": 886
+                    },
+                    "qr": {
+                        "q": 2,
+                        "r": -1
+                    }
+                },
+                "2,0": {
+                    "type": "standard",
+                    "points": 0,
+                    "color": "blue",
+                    "rewards": [
+                        "reputation"
+                    ],
+                    "coordinates": {
+                        "x": 657,
+                        "y": 1099
+                    },
+                    "qr": {
+                        "q": 2,
+                        "r": 0
+                    }
+                },
+                "0,3": {
+                    "type": "standard",
+                    "points": 1,
+                    "color": "blue",
+                    "rewards": [
+                        "reputation"
+                    ],
+                    "coordinates": {
+                        "x": 293,
+                        "y": 1522
+                    },
+                    "qr": {
+                        "q": 0,
+                        "r": 3
+                    }
+                },
+                "2,1": {
+                    "type": "standard",
+                    "points": 0,
+                    "color": "blue",
+                    "rewards": [
+                        "reputation"
+                    ],
+                    "coordinates": {
+                        "x": 657,
+                        "y": 1309
+                    },
+                    "qr": {
+                        "q": 2,
+                        "r": 1
+                    }
+                },
+                "3,-2": {
+                    "type": "standard",
+                    "points": 2,
+                    "color": "blue",
+                    "rewards": [],
+                    "coordinates": {
+                        "x": 838,
+                        "y": 781
+                    },
+                    "qr": {
+                        "q": 3,
+                        "r": -2
+                    }
+                },
+                "0,4": {
+                    "type": "standard",
+                    "points": 2,
+                    "color": "blue",
+                    "rewards": [],
+                    "coordinates": {
+                        "x": 293,
+                        "y": 1734
+                    },
+                    "qr": {
+                        "q": 0,
+                        "r": 4
+                    }
+                },
+                "1,3": {
+                    "type": "standard",
+                    "points": 1,
+                    "color": "blue",
+                    "rewards": [
+                        "reputation"
+                    ],
+                    "coordinates": {
+                        "x": 477,
+                        "y": 1624
+                    },
+                    "qr": {
+                        "q": 1,
+                        "r": 3
+                    }
+                },
+                "2,2": {
+                    "type": "standard",
+                    "points": 1,
+                    "color": "blue",
+                    "rewards": [
+                        "reputation"
+                    ],
+                    "coordinates": {
+                        "x": 657,
+                        "y": 1522
+                    },
+                    "qr": {
+                        "q": 2,
+                        "r": 2
+                    }
+                },
+                "3,1": {
+                    "type": "standard",
+                    "points": 0,
+                    "color": "blue",
+                    "rewards": [
+                        "reputation"
+                    ],
+                    "coordinates": {
+                        "x": 838,
+                        "y": 1414
+                    },
+                    "qr": {
+                        "q": 3,
+                        "r": 1
+                    }
+                },
+                "4,-2": {
+                    "type": "standard",
+                    "points": 2,
+                    "color": "blue",
+                    "rewards": [],
+                    "coordinates": {
+                        "x": 1025,
+                        "y": 889
+                    },
+                    "qr": {
+                        "q": 4,
+                        "r": -2
+                    }
+                },
+                "4,-1": {
+                    "type": "standard",
+                    "points": 0,
+                    "color": "blue",
+                    "rewards": [
+                        "reputation"
+                    ],
+                    "coordinates": {
+                        "x": 1022,
+                        "y": 1096
+                    },
+                    "qr": {
+                        "q": 4,
+                        "r": -1
+                    }
+                },
+                "4,0": {
+                    "type": "standard",
+                    "points": 0,
+                    "color": "blue",
+                    "rewards": [
+                        "reputation"
+                    ],
+                    "coordinates": {
+                        "x": 1022,
+                        "y": 1309
+                    },
+                    "qr": {
+                        "q": 4,
+                        "r": 0
+                    }
+                },
+                "2,3": {
+                    "type": "standard",
+                    "points": 2,
+                    "color": "blue",
+                    "rewards": [],
+                    "coordinates": {
+                        "x": 654,
+                        "y": 1732
+                    },
+                    "qr": {
+                        "q": 2,
+                        "r": 3
+                    }
+                },
+                "4,1": {
+                    "type": "standard",
+                    "points": 1,
+                    "color": "blue",
+                    "rewards": [
+                        "reputation"
+                    ],
+                    "coordinates": {
+                        "x": 1022,
+                        "y": 1519
+                    },
+                    "qr": {
+                        "q": 4,
+                        "r": 1
+                    }
+                },
+                "5,-3": {
+                    "type": "standard",
+                    "points": 2,
+                    "color": "blue",
+                    "rewards": [],
+                    "coordinates": {
+                        "x": 1205,
+                        "y": 784
+                    },
+                    "qr": {
+                        "q": 5,
+                        "r": -3
+                    }
+                },
+                "4,2": {
+                    "type": "standard",
+                    "points": 2,
+                    "color": "blue",
+                    "rewards": [],
+                    "coordinates": {
+                        "x": 1022,
+                        "y": 1729
+                    },
+                    "qr": {
+                        "q": 4,
+                        "r": 2
+                    }
+                },
+                "5,1": {
+                    "type": "standard",
+                    "points": 1,
+                    "color": "blue",
+                    "rewards": [
+                        "reputation"
+                    ],
+                    "coordinates": {
+                        "x": 1202,
+                        "y": 1624
+                    },
+                    "qr": {
+                        "q": 5,
+                        "r": 1
+                    }
+                },
+                "6,-3": {
+                    "type": "standard",
+                    "points": 0,
+                    "color": "blue",
+                    "rewards": [
+                        "reputation"
+                    ],
+                    "coordinates": {
+                        "x": 1386,
+                        "y": 886
+                    },
+                    "qr": {
+                        "q": 6,
+                        "r": -3
+                    }
+                },
+                "6,-2": {
+                    "type": "standard",
+                    "points": 0,
+                    "color": "blue",
+                    "rewards": [
+                        "reputation"
+                    ],
+                    "coordinates": {
+                        "x": 1386,
+                        "y": 1099
+                    },
+                    "qr": {
+                        "q": 6,
+                        "r": -2
+                    },
+                    "isStarter": false
+                },
+                "6,-1": {
+                    "type": "standard",
+                    "points": 0,
+                    "color": "blue",
+                    "rewards": [
+                        "reputation"
+                    ],
+                    "coordinates": {
+                        "x": 1386,
+                        "y": 1306
+                    },
+                    "qr": {
+                        "q": 6,
+                        "r": -1
+                    }
+                },
+                "6,0": {
+                    "type": "standard",
+                    "points": 1,
+                    "color": "blue",
+                    "rewards": [
+                        "reputation"
+                    ],
+                    "coordinates": {
+                        "x": 1386,
+                        "y": 1522
+                    },
+                    "qr": {
+                        "q": 6,
+                        "r": 0
+                    }
+                },
+                "6,1": {
+                    "type": "standard",
+                    "points": 2,
+                    "color": "blue",
+                    "rewards": [],
+                    "coordinates": {
+                        "x": 1386,
+                        "y": 1729
+                    },
+                    "qr": {
+                        "q": 6,
+                        "r": 1
+                    }
+                },
+                "7,-4": {
+                    "type": "standard",
+                    "points": 2,
+                    "color": "blue",
+                    "rewards": [],
+                    "coordinates": {
+                        "x": 1567,
+                        "y": 784
+                    },
+                    "qr": {
+                        "q": 7,
+                        "r": -4
+                    }
+                },
+                "7,-2": {
+                    "type": "standard",
+                    "points": 0,
+                    "color": "blue",
+                    "rewards": [
+                        "reputation"
+                    ],
+                    "coordinates": {
+                        "x": 1567,
+                        "y": 1201
+                    },
+                    "qr": {
+                        "q": 7,
+                        "r": -2
+                    }
+                },
+                "8,-4": {
+                    "type": "standard",
+                    "points": 2,
+                    "color": "blue",
+                    "rewards": [],
+                    "coordinates": {
+                        "x": 1750,
+                        "y": 886
+                    },
+                    "qr": {
+                        "q": 8,
+                        "r": -4
+                    },
+                    "isStarter": false
+                },
+                "8,-3": {
+                    "type": "standard",
+                    "points": 2,
+                    "color": "blue",
+                    "rewards": [],
+                    "coordinates": {
+                        "x": 1750,
+                        "y": 1099
+                    },
+                    "qr": {
+                        "q": 8,
+                        "r": -3
+                    }
+                },
+                "8,-2": {
+                    "type": "standard",
+                    "points": 1,
+                    "color": "blue",
+                    "rewards": [
+                        "reputation"
+                    ],
+                    "coordinates": {
+                        "x": 1753,
+                        "y": 1309
+                    },
+                    "qr": {
+                        "q": 8,
+                        "r": -2
+                    }
+                },
+                "8,-1": {
+                    "type": "standard",
+                    "points": 1,
+                    "color": "blue",
+                    "rewards": [
+                        "reputation"
+                    ],
+                    "coordinates": {
+                        "x": 1750,
+                        "y": 1519
+                    },
+                    "qr": {
+                        "q": 8,
+                        "r": -1
+                    }
+                },
+                "8,0": {
+                    "type": "standard",
+                    "points": 2,
+                    "color": "blue",
+                    "rewards": [],
+                    "coordinates": {
+                        "x": 1745,
+                        "y": 1729
+                    },
+                    "qr": {
+                        "q": 8,
+                        "r": 0
+                    }
+                },
+                "9,0": {
+                    "type": "special",
+                    "points": 2,
+                    "color": "blue",
+                    "rewards": [],
+                    "coordinates": {
+                        "x": 1914,
+                        "y": 1819
+                    },
+                    "qr": {
+                        "q": 9,
+                        "r": 0
+                    }
+                }
+            }
+        },
+        "goals": [
+            {
+                "id": 1,
+                "title": "Map the Ocean Currents",
+                "description": "1 point per Sonar disc in columns B & C",
+                "icon": "sonar",
+                "points": [
+                    4,
+                    2
+                ],
+                "type": "sonar_columns",
+                "cooperative_thresholds": {
+                    "1": 7,
+                    "2": 11,
+                    "3": 14,
+                    "4": 17,
+                    "5": 19
+                }
+            },
+            {
+                "id": 2,
+                "title": "Explore the Far Reaches",
+                "description": "1 point per disc\/Vessel in columns D & E",
+                "icon": "vessel",
+                "points": [
+                    7,
+                    4
+                ],
+                "type": "vessel_columns",
+                "cooperative_thresholds": {
+                    "1": 10,
+                    "2": 14,
+                    "3": 18,
+                    "4": 22,
+                    "5": 26
+                }
+            },
+            {
+                "id": 3,
+                "title": "Chart the Ocean Topography",
+                "description": "1 point per Zone at depths 2\/3\/4 where you have at least one disc",
+                "icon": "zone",
+                "points": [
+                    2,
+                    1
+                ],
+                "type": "zone_columns",
+                "cooperative_thresholds": {
+                    "1": 8,
+                    "2": 10,
+                    "3": 11,
+                    "4": 12,
+                    "5": 13
+                }
+            }
+        ],
+        "cooperative_goals": {
+            "impact_board": {
+                "1": 20,
+                "2": 30,
+                "3": 45,
+                "4": 50,
+                "5": 60
+            },
+            "description": "Impact Board Goal"
+        },
+        "image_path": "\/images\/missions\/mission-2.jpg"
+    }
+]

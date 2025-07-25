@@ -1,0 +1,537 @@
+{
+    "tier_1": [
+        [
+            {
+                "id": "navigator_1_1",
+                "name": "Navigator",
+                "specialization": "navigation",
+                "tier": 1,
+                "junior_actions": ["travel"],
+                "senior_actions": ["travel", "discover"],
+                "junior_benefits": {"reputation": 1},
+                "senior_benefits": {"reputation": 2},
+                "requirements": {}
+            },
+            {
+                "id": "pilot_1_1",
+                "name": "Pilot",
+                "specialization": "piloting",
+                "tier": 1,
+                "junior_actions": ["travel"],
+                "senior_actions": ["travel", "sonar"],
+                "junior_benefits": {"coordination": 1},
+                "senior_benefits": {"coordination": 2},
+                "requirements": {}
+            },
+            {
+                "id": "ecologist_1_1",
+                "name": "Ecologist",
+                "specialization": "ecology",
+                "tier": 1,
+                "junior_actions": ["conserve"],
+                "senior_actions": ["conserve", "dive"],
+                "junior_benefits": {"inspiration": 1},
+                "senior_benefits": {"inspiration": 2},
+                "requirements": {}
+            }
+        ],
+        [
+            {
+                "id": "navigator_1_2",
+                "name": "Navigator",
+                "specialization": "navigation",
+                "tier": 1,
+                "junior_actions": ["travel"],
+                "senior_actions": ["travel", "discover"],
+                "junior_benefits": {"reputation": 1},
+                "senior_benefits": {"reputation": 2},
+                "requirements": {}
+            },
+            {
+                "id": "pilot_1_2",
+                "name": "Pilot",
+                "specialization": "piloting",
+                "tier": 1,
+                "junior_actions": ["travel"],
+                "senior_actions": ["travel", "sonar"],
+                "junior_benefits": {"coordination": 1},
+                "senior_benefits": {"coordination": 2},
+                "requirements": {}
+            },
+            {
+                "id": "ecologist_1_2",
+                "name": "Ecologist",
+                "specialization": "ecology",
+                "tier": 1,
+                "junior_actions": ["conserve"],
+                "senior_actions": ["conserve", "dive"],
+                "junior_benefits": {"inspiration": 1},
+                "senior_benefits": {"inspiration": 2},
+                "requirements": {}
+            }
+        ],
+        [
+            {
+                "id": "navigator_1_3",
+                "name": "Navigator",
+                "specialization": "navigation",
+                "tier": 1,
+                "junior_actions": ["travel"],
+                "senior_actions": ["travel", "discover"],
+                "junior_benefits": {"reputation": 1},
+                "senior_benefits": {"reputation": 2},
+                "requirements": {}
+            },
+            {
+                "id": "pilot_1_3",
+                "name": "Pilot",
+                "specialization": "piloting",
+                "tier": 1,
+                "junior_actions": ["travel"],
+                "senior_actions": ["travel", "sonar"],
+                "junior_benefits": {"coordination": 1},
+                "senior_benefits": {"coordination": 2},
+                "requirements": {}
+            },
+            {
+                "id": "ecologist_1_3",
+                "name": "Ecologist",
+                "specialization": "ecology",
+                "tier": 1,
+                "junior_actions": ["conserve"],
+                "senior_actions": ["conserve", "dive"],
+                "junior_benefits": {"inspiration": 1},
+                "senior_benefits": {"inspiration": 2},
+                "requirements": {}
+            }
+        ]
+    ],
+    "tier_2": [
+        [
+            {
+                "id": "engineer_2_1",
+                "name": "Engineer",
+                "specialization": "engineering",
+                "tier": 2,
+                "junior_actions": ["sonar"],
+                "senior_actions": ["sonar", "discover"],
+                "junior_benefits": {"ingenuity": 1},
+                "senior_benefits": {"ingenuity": 2, "coordination": 1},
+                "requirements": {"coordination": 1}
+            },
+            {
+                "id": "researcher_2_1",
+                "name": "Researcher",
+                "specialization": "research",
+                "tier": 2,
+                "junior_actions": ["journal"],
+                "senior_actions": ["journal", "promote"],
+                "junior_benefits": {"inspiration": 1},
+                "senior_benefits": {"inspiration": 2, "research": 1},
+                "requirements": {"inspiration": 1}
+            },
+            {
+                "id": "explorer_2_1",
+                "name": "Explorer",
+                "specialization": "exploration",
+                "tier": 2,
+                "junior_actions": ["dive"],
+                "senior_actions": ["dive", "travel"],
+                "junior_benefits": {"reputation": 1},
+                "senior_benefits": {"reputation": 2, "coordination": 1},
+                "requirements": {"reputation": 1}
+            }
+        ],
+        [
+            {
+                "id": "engineer_2_2",
+                "name": "Engineer",
+                "specialization": "engineering",
+                "tier": 2,
+                "junior_actions": ["sonar"],
+                "senior_actions": ["sonar", "discover"],
+                "junior_benefits": {"ingenuity": 1},
+                "senior_benefits": {"ingenuity": 2, "coordination": 1},
+                "requirements": {"coordination": 1}
+            },
+            {
+                "id": "researcher_2_2",
+                "name": "Researcher",
+                "specialization": "research",
+                "tier": 2,
+                "junior_actions": ["journal"],
+                "senior_actions": ["journal", "promote"],
+                "junior_benefits": {"inspiration": 1},
+                "senior_benefits": {"inspiration": 2, "research": 1},
+                "requirements": {"inspiration": 1}
+            },
+            {
+                "id": "explorer_2_2",
+                "name": "Explorer",
+                "specialization": "exploration",
+                "tier": 2,
+                "junior_actions": ["dive"],
+                "senior_actions": ["dive", "travel"],
+                "junior_benefits": {"reputation": 1},
+                "senior_benefits": {"reputation": 2, "coordination": 1},
+                "requirements": {"reputation": 1}
+            }
+        ],
+        [
+            {
+                "id": "engineer_2_3",
+                "name": "Engineer",
+                "specialization": "engineering",
+                "tier": 2,
+                "junior_actions": ["sonar"],
+                "senior_actions": ["sonar", "discover"],
+                "junior_benefits": {"ingenuity": 1},
+                "senior_benefits": {"ingenuity": 2, "coordination": 1},
+                "requirements": {"coordination": 1}
+            },
+            {
+                "id": "researcher_2_3",
+                "name": "Researcher",
+                "specialization": "research",
+                "tier": 2,
+                "junior_actions": ["journal"],
+                "senior_actions": ["journal", "promote"],
+                "junior_benefits": {"inspiration": 1},
+                "senior_benefits": {"inspiration": 2, "research": 1},
+                "requirements": {"inspiration": 1}
+            },
+            {
+                "id": "explorer_2_3",
+                "name": "Explorer",
+                "specialization": "exploration",
+                "tier": 2,
+                "junior_actions": ["dive"],
+                "senior_actions": ["dive", "travel"],
+                "junior_benefits": {"reputation": 1},
+                "senior_benefits": {"reputation": 2, "coordination": 1},
+                "requirements": {"reputation": 1}
+            }
+        ]
+    ],
+    "tier_3": [
+        [
+            {
+                "id": "expert_navigator_3_1",
+                "name": "Expert Navigator",
+                "specialization": "navigation",
+                "tier": 3,
+                "junior_actions": ["travel", "discover"],
+                "senior_actions": ["travel", "discover", "sonar"],
+                "junior_benefits": {"reputation": 2},
+                "senior_benefits": {"reputation": 3, "coordination": 1},
+                "requirements": {"reputation": 2}
+            },
+            {
+                "id": "marine_biologist_3_1",
+                "name": "Marine Biologist",
+                "specialization": "biology",
+                "tier": 3,
+                "junior_actions": ["dive", "conserve"],
+                "senior_actions": ["dive", "conserve", "journal"],
+                "junior_benefits": {"inspiration": 2},
+                "senior_benefits": {"inspiration": 3, "research": 1},
+                "requirements": {"inspiration": 2}
+            },
+            {
+                "id": "tech_specialist_3_1",
+                "name": "Tech Specialist",
+                "specialization": "technology",
+                "tier": 3,
+                "junior_actions": ["sonar", "discover"],
+                "senior_actions": ["sonar", "discover", "promote"],
+                "junior_benefits": {"ingenuity": 2},
+                "senior_benefits": {"ingenuity": 3, "coordination": 1},
+                "requirements": {"ingenuity": 2}
+            }
+        ],
+        [
+            {
+                "id": "expert_navigator_3_2",
+                "name": "Expert Navigator",
+                "specialization": "navigation",
+                "tier": 3,
+                "junior_actions": ["travel", "discover"],
+                "senior_actions": ["travel", "discover", "sonar"],
+                "junior_benefits": {"reputation": 2},
+                "senior_benefits": {"reputation": 3, "coordination": 1},
+                "requirements": {"reputation": 2}
+            },
+            {
+                "id": "marine_biologist_3_2",
+                "name": "Marine Biologist",
+                "specialization": "biology",
+                "tier": 3,
+                "junior_actions": ["dive", "conserve"],
+                "senior_actions": ["dive", "conserve", "journal"],
+                "junior_benefits": {"inspiration": 2},
+                "senior_benefits": {"inspiration": 3, "research": 1},
+                "requirements": {"inspiration": 2}
+            },
+            {
+                "id": "tech_specialist_3_2",
+                "name": "Tech Specialist",
+                "specialization": "technology",
+                "tier": 3,
+                "junior_actions": ["sonar", "discover"],
+                "senior_actions": ["sonar", "discover", "promote"],
+                "junior_benefits": {"ingenuity": 2},
+                "senior_benefits": {"ingenuity": 3, "coordination": 1},
+                "requirements": {"ingenuity": 2}
+            }
+        ],
+        [
+            {
+                "id": "expert_navigator_3_3",
+                "name": "Expert Navigator",
+                "specialization": "navigation",
+                "tier": 3,
+                "junior_actions": ["travel", "discover"],
+                "senior_actions": ["travel", "discover", "sonar"],
+                "junior_benefits": {"reputation": 2},
+                "senior_benefits": {"reputation": 3, "coordination": 1},
+                "requirements": {"reputation": 2}
+            },
+            {
+                "id": "marine_biologist_3_3",
+                "name": "Marine Biologist",
+                "specialization": "biology",
+                "tier": 3,
+                "junior_actions": ["dive", "conserve"],
+                "senior_actions": ["dive", "conserve", "journal"],
+                "junior_benefits": {"inspiration": 2},
+                "senior_benefits": {"inspiration": 3, "research": 1},
+                "requirements": {"inspiration": 2}
+            },
+            {
+                "id": "tech_specialist_3_3",
+                "name": "Tech Specialist",
+                "specialization": "technology",
+                "tier": 3,
+                "junior_actions": ["sonar", "discover"],
+                "senior_actions": ["sonar", "discover", "promote"],
+                "junior_benefits": {"ingenuity": 2},
+                "senior_benefits": {"ingenuity": 3, "coordination": 1},
+                "requirements": {"ingenuity": 2}
+            }
+        ]
+    ],
+    "tier_4": [
+        [
+            {
+                "id": "master_explorer_4_1",
+                "name": "Master Explorer",
+                "specialization": "exploration",
+                "tier": 4,
+                "junior_actions": ["dive", "travel", "discover"],
+                "senior_actions": ["dive", "travel", "discover", "conserve"],
+                "junior_benefits": {"reputation": 2, "coordination": 1},
+                "senior_benefits": {"reputation": 3, "coordination": 2},
+                "requirements": {"reputation": 3, "coordination": 2}
+            },
+            {
+                "id": "chief_scientist_4_1",
+                "name": "Chief Scientist",
+                "specialization": "science",
+                "tier": 4,
+                "junior_actions": ["journal", "promote", "dive"],
+                "senior_actions": ["journal", "promote", "dive", "sonar"],
+                "junior_benefits": {"inspiration": 2, "research": 1},
+                "senior_benefits": {"inspiration": 3, "research": 2},
+                "requirements": {"inspiration": 3, "ingenuity": 2}
+            },
+            {
+                "id": "operations_director_4_1",
+                "name": "Operations Director",
+                "specialization": "operations",
+                "tier": 4,
+                "junior_actions": ["sonar", "discover", "promote"],
+                "senior_actions": ["sonar", "discover", "promote", "travel"],
+                "junior_benefits": {"coordination": 2, "ingenuity": 1},
+                "senior_benefits": {"coordination": 3, "ingenuity": 2},
+                "requirements": {"coordination": 3, "ingenuity": 2}
+            }
+        ],
+        [
+            {
+                "id": "master_explorer_4_2",
+                "name": "Master Explorer",
+                "specialization": "exploration",
+                "tier": 4,
+                "junior_actions": ["dive", "travel", "discover"],
+                "senior_actions": ["dive", "travel", "discover", "conserve"],
+                "junior_benefits": {"reputation": 2, "coordination": 1},
+                "senior_benefits": {"reputation": 3, "coordination": 2},
+                "requirements": {"reputation": 3, "coordination": 2}
+            },
+            {
+                "id": "chief_scientist_4_2",
+                "name": "Chief Scientist",
+                "specialization": "science",
+                "tier": 4,
+                "junior_actions": ["journal", "promote", "dive"],
+                "senior_actions": ["journal", "promote", "dive", "sonar"],
+                "junior_benefits": {"inspiration": 2, "research": 1},
+                "senior_benefits": {"inspiration": 3, "research": 2},
+                "requirements": {"inspiration": 3, "ingenuity": 2}
+            },
+            {
+                "id": "operations_director_4_2",
+                "name": "Operations Director",
+                "specialization": "operations",
+                "tier": 4,
+                "junior_actions": ["sonar", "discover", "promote"],
+                "senior_actions": ["sonar", "discover", "promote", "travel"],
+                "junior_benefits": {"coordination": 2, "ingenuity": 1},
+                "senior_benefits": {"coordination": 3, "ingenuity": 2},
+                "requirements": {"coordination": 3, "ingenuity": 2}
+            }
+        ],
+        [
+            {
+                "id": "master_explorer_4_3",
+                "name": "Master Explorer",
+                "specialization": "exploration",
+                "tier": 4,
+                "junior_actions": ["dive", "travel", "discover"],
+                "senior_actions": ["dive", "travel", "discover", "conserve"],
+                "junior_benefits": {"reputation": 2, "coordination": 1},
+                "senior_benefits": {"reputation": 3, "coordination": 2},
+                "requirements": {"reputation": 3, "coordination": 2}
+            },
+            {
+                "id": "chief_scientist_4_3",
+                "name": "Chief Scientist",
+                "specialization": "science",
+                "tier": 4,
+                "junior_actions": ["journal", "promote", "dive"],
+                "senior_actions": ["journal", "promote", "dive", "sonar"],
+                "junior_benefits": {"inspiration": 2, "research": 1},
+                "senior_benefits": {"inspiration": 3, "research": 2},
+                "requirements": {"inspiration": 3, "ingenuity": 2}
+            },
+            {
+                "id": "operations_director_4_3",
+                "name": "Operations Director",
+                "specialization": "operations",
+                "tier": 4,
+                "junior_actions": ["sonar", "discover", "promote"],
+                "senior_actions": ["sonar", "discover", "promote", "travel"],
+                "junior_benefits": {"coordination": 2, "ingenuity": 1},
+                "senior_benefits": {"coordination": 3, "ingenuity": 2},
+                "requirements": {"coordination": 3, "ingenuity": 2}
+            }
+        ]
+    ],
+    "tier_5": [
+        [
+            {
+                "id": "expedition_leader_5_1",
+                "name": "Expedition Leader",
+                "specialization": "leadership",
+                "tier": 5,
+                "junior_actions": ["travel", "discover", "promote", "conserve"],
+                "senior_actions": ["travel", "discover", "promote", "conserve", "dive"],
+                "junior_benefits": {"reputation": 3, "coordination": 2},
+                "senior_benefits": {"reputation": 4, "coordination": 3, "inspiration": 1},
+                "requirements": {"reputation": 4, "coordination": 3}
+            },
+            {
+                "id": "research_director_5_1",
+                "name": "Research Director",
+                "specialization": "research",
+                "tier": 5,
+                "junior_actions": ["journal", "promote", "dive", "sonar"],
+                "senior_actions": ["journal", "promote", "dive", "sonar", "discover"],
+                "junior_benefits": {"inspiration": 3, "research": 2},
+                "senior_benefits": {"inspiration": 4, "research": 3, "ingenuity": 1},
+                "requirements": {"inspiration": 4, "ingenuity": 3}
+            },
+            {
+                "id": "mission_commander_5_1",
+                "name": "Mission Commander",
+                "specialization": "command",
+                "tier": 5,
+                "junior_actions": ["sonar", "discover", "promote", "travel"],
+                "senior_actions": ["sonar", "discover", "promote", "travel", "journal"],
+                "junior_benefits": {"coordination": 3, "ingenuity": 2},
+                "senior_benefits": {"coordination": 4, "ingenuity": 3, "reputation": 1},
+                "requirements": {"coordination": 4, "ingenuity": 3}
+            }
+        ],
+        [
+            {
+                "id": "expedition_leader_5_2",
+                "name": "Expedition Leader",
+                "specialization": "leadership",
+                "tier": 5,
+                "junior_actions": ["travel", "discover", "promote", "conserve"],
+                "senior_actions": ["travel", "discover", "promote", "conserve", "dive"],
+                "junior_benefits": {"reputation": 3, "coordination": 2},
+                "senior_benefits": {"reputation": 4, "coordination": 3, "inspiration": 1},
+                "requirements": {"reputation": 4, "coordination": 3}
+            },
+            {
+                "id": "research_director_5_2",
+                "name": "Research Director",
+                "specialization": "research",
+                "tier": 5,
+                "junior_actions": ["journal", "promote", "dive", "sonar"],
+                "senior_actions": ["journal", "promote", "dive", "sonar", "discover"],
+                "junior_benefits": {"inspiration": 3, "research": 2},
+                "senior_benefits": {"inspiration": 4, "research": 3, "ingenuity": 1},
+                "requirements": {"inspiration": 4, "ingenuity": 3}
+            },
+            {
+                "id": "mission_commander_5_2",
+                "name": "Mission Commander",
+                "specialization": "command",
+                "tier": 5,
+                "junior_actions": ["sonar", "discover", "promote", "travel"],
+                "senior_actions": ["sonar", "discover", "promote", "travel", "journal"],
+                "junior_benefits": {"coordination": 3, "ingenuity": 2},
+                "senior_benefits": {"coordination": 4, "ingenuity": 3, "reputation": 1},
+                "requirements": {"coordination": 4, "ingenuity": 3}
+            }
+        ],
+        [
+            {
+                "id": "expedition_leader_5_3",
+                "name": "Expedition Leader",
+                "specialization": "leadership",
+                "tier": 5,
+                "junior_actions": ["travel", "discover", "promote", "conserve"],
+                "senior_actions": ["travel", "discover", "promote", "conserve", "dive"],
+                "junior_benefits": {"reputation": 3, "coordination": 2},
+                "senior_benefits": {"reputation": 4, "coordination": 3, "inspiration": 1},
+                "requirements": {"reputation": 4, "coordination": 3}
+            },
+            {
+                "id": "research_director_5_3",
+                "name": "Research Director",
+                "specialization": "research",
+                "tier": 5,
+                "junior_actions": ["journal", "promote", "dive", "sonar"],
+                "senior_actions": ["journal", "promote", "dive", "sonar", "discover"],
+                "junior_benefits": {"inspiration": 3, "research": 2},
+                "senior_benefits": {"inspiration": 4, "research": 3, "ingenuity": 1},
+                "requirements": {"inspiration": 4, "ingenuity": 3}
+            },
+            {
+                "id": "mission_commander_5_3",
+                "name": "Mission Commander",
+                "specialization": "command",
+                "tier": 5,
+                "junior_actions": ["sonar", "discover", "promote", "travel"],
+                "senior_actions": ["sonar", "discover", "promote", "travel", "journal"],
+                "junior_benefits": {"coordination": 3, "ingenuity": 2},
+                "senior_benefits": {"coordination": 4, "ingenuity": 3, "reputation": 1},
+                "requirements": {"coordination": 4, "ingenuity": 3}
+            }
+        ]
+    ]
+}
