@@ -114,4 +114,6 @@ php artisan db:seed
 - **Vite Server**: MUST be running. If not detected, alert the user and have them run `npm run dev`
 - **Laravel Dev Server**: Do NOT run Laravel's dev server, and do NOT manually run npm run dev commands
 
-[Rest of the file remains unchanged...]
+## Development Workflow Guidelines
+
+- Before starting any new task, always commit any unstaged changes to the current git branch. Do not change branches unless instructed to do so.
