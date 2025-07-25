@@ -13,4 +13,5 @@ enum BonusType: string
     case Research = 'research';
     case BoostAny = 'boost_any';
     case Promotion = 'promotion';
+    case LowestBoost = 'lowest_boost';
 }

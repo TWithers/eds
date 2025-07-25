@@ -9,4 +9,5 @@ enum JournalType: string
     case GreenDiamond = 'green_diamond';
     case BlueUpArrows = 'blue_up_arrows';
     case YellowCircles = 'yellow_circles';
+    case YellowDiamond = 'yellow_diamond';
 }
