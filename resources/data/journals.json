@@ -297,13 +297,13 @@
         "id": 22,
         "title": "Deepwater Satellite Imaging",
         "research_cost": 3,
-        "symbol_types": ["blue_up_arrows"],
+        "symbol_types": ["blue_up_arrows", "green_diamond"],
         "immediate_rewards": {
             "player": [],
             "others": []
         },
         "end_game_points": 3,
-        "journal_actions": ["sonar"],
+        "journal_actions": ["sonar-3-5"],
         "image_path": "/images/journals/22-deepwater-satellite-imaging.jpg",
         "is_starter": false
     },
@@ -401,7 +401,7 @@
             "others": []
         },
         "end_game_points": 0,
-        "journal_actions": ["sonar"],
+        "journal_actions": ["sonar-3-5"],
         "image_path": "/images/journals/29-review-of-current-oceanography-research.jpg",
         "is_starter": false
     },

@@ -20,6 +20,8 @@ enum Action: string
     case ConserveAtDepth = 'conserve_at_depth';
     case Promote = 'promote';
 
+    case JournalSonar = 'sonar-3-5';
+
     // Dive Actions
     case ConserveForLess = 'conserve_for_less';
 }

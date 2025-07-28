@@ -12,15 +12,7 @@ class Game extends Model
 {
     use HasFactory, HasUuids;
 
-    protected $fillable = [
-        'mission',
-        'current_players',
-        'status',
-        'current_round',
-        'current_phase',
-        'current_player_id',
-        'ended_at',
-    ];
+    protected $guarded = [];
 
     protected $casts = [
         'ended_at' => 'datetime',

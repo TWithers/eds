@@ -1,86 +1,86 @@
 [
     {
-        "id": "research_1_A",
-        "research": 1,
-        "count": 6,
-        "option_type": null,
-        "option_value": null
-    },
-    {
-        "id": "research_2_A",
-        "research": 2,
-        "count": 6,
-        "option_type": null,
-        "option_value": null
-    },
-    {
-        "id": "research_3_A", 
-        "research": 3,
-        "count": 4,
-        "option_type": null,
-        "option_value": null
-    },
-    {
-        "id": "research_4_A",
+        "id": 1,
         "research": 4,
         "count": 2,
-        "option_type": null,
-        "option_value": null
-    },
-    {
-        "id": "research_1_with_reputation",
-        "research": 1,
-        "count": 3,
-        "option_type": "attribute",
-        "option_value": "reputation"
-    },
-    {
-        "id": "research_1_with_coordination",
-        "research": 1,
-        "count": 3,
-        "option_type": "attribute", 
-        "option_value": "coordination"
-    },
-    {
-        "id": "research_1_with_inspiration",
-        "research": 1,
-        "count": 3,
-        "option_type": "attribute",
-        "option_value": "inspiration"
-    },
-    {
-        "id": "research_1_with_ingenuity",
-        "research": 1,
-        "count": 3,
-        "option_type": "attribute",
-        "option_value": "ingenuity"
-    },
-    {
-        "id": "research_2_with_disc",
-        "research": 2,
-        "count": 2,
-        "option_type": "resource",
-        "option_value": "disc"
-    },
-    {
-        "id": "research_2_with_impact",
-        "research": 2,
-        "count": 2,
-        "option_type": "resource", 
-        "option_value": "impact"
-    },
-    {
-        "id": "research_3_with_promotion",
-        "research": 3,
-        "count": 2,
-        "option_type": "action",
+        "option_type": "bonus",
         "option_value": "promotion"
     },
     {
-        "id": "research_1_with_discovery",
-        "research": 1,
+        "id": 2,
+        "research": 3,
+        "count": 2,
+        "option_type": "action",
+        "option_value": "sonar"
+    },
+    {
+        "id": 3,
+        "research": 4,
+        "count": 6,
+        "option_type": null,
+        "option_value": null
+    },
+    {
+        "id": 4,
+        "research": 3,
+        "count": 2,
+        "option_type": "action",
+        "option_value": "dive"
+    },
+    {
+        "id": 5,
+        "research": 3,
+        "count": 2,
+        "option_type": "action",
+        "option_value": "journal"
+    },
+    {
+        "id": 6,
+        "research": 3,
+        "count": 4,
+        "option_type": "bonus",
+        "option_value": "disc"
+    },
+    {
+        "id": 7,
+        "research": 3,
+        "count": 2,
+        "option_type": "bonus",
+        "option_value": "lowest_boost"
+    },
+    {
+        "id": 8,
+        "research": 3,
+        "count": 4,
+        "option_type": "bonus",
+        "option_value": "impact"
+    },
+    {
+        "id": 9,
+        "research": 4,
+        "count": 4,
+        "option_type": "bonus",
+        "option_value": "boost_any"
+    },
+    {
+        "id": 10,
+        "research": 3,
         "count": 4,
         "option_type": "action",
-        "option_value": "discovery"
+        "option_value": "travel"
+    },
+    {
+        "id": 11,
+        "research": 3,
+        "count": 2,
+        "option_type": "bonus",
+        "option_value": "research_for_disc"
+    },
+    {
+        "id": 12,
+        "research": 3,
+        "count": 2,
+        "option_type": "action",
+        "option_value": "conserve_for_less"
     }
 ]
