@@ -34,6 +34,8 @@ class PlayerJoined extends Event
 
     public function validate(GameState $gameState, PlayerState $playerState): void
     {
+        ray("User {$this->user_id} wants to join game {$this->game_id} as the {$this->player_color} player - checking if there's room");
+        
         // Ensure game exists and is created
         assert($gameState->game_phase === GamePhases::Setup, 'Game must be created before players can join');
 
@@ -50,6 +52,8 @@ class PlayerJoined extends Event
 
     public function applyToGameState(GameState $state): void
     {
+        ray("Player {$this->player_id} is officially added to game {$this->game_id} - player count is now {$state->player_count}");
+        
         // Add player to game
         $state->player_ids[] = $this->player_id;
         $state->player_count++;
@@ -57,12 +61,16 @@ class PlayerJoined extends Event
 
     public function applyToPlayerState(PlayerState $state): void
     {
+        ray("Player {$this->player_id} receives their starting gear: one promoted specialist and their first vessel");
+        
         $state->specialists[] = ['id' => 0, 'promoted' => true, 'activated' => true];
         $state->vessels[Str::uuid7()->toString()] = ['ocean_board_id' => null];
     }
 
     public function handle(): void
     {
+        ray("User {$this->user_id} has successfully joined game {$this->game_id} as player {$this->player_id} with the {$this->player_color} pieces");
+        
         Verbs::unlessReplaying(function () {
             $this->game->players()->create([
                 'id' => $this->player_id,

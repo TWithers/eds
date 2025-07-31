@@ -33,12 +33,16 @@ class OceanBoardPlaced extends Event
 
     public function validate(GameState $state)
     {
+        ray("Ocean board {$this->oceanBoardId} is being placed in column {$this->column} - checking that this board isn't already in play");
+        
         // Ensure game exists
         assert(! in_array($this->board_id, $state->ocean_board_ids), 'Ocean board already exists');
     }
 
     public function apply(GameState $gameState, OceanBoardState $oceanBoardState)
     {
+        ray("Ocean board {$this->oceanBoardId} settles into place! Its features are activated and dive tokens are distributed to diving sites");
+        
         // Add ocean board to game state
         $gameState->ocean_board_ids[] = $this->board_id;
 
@@ -66,6 +70,8 @@ class OceanBoardPlaced extends Event
 
     public function handle()
     {
+        ray("Ocean board {$this->oceanBoardId} has been recorded in game {$this->game_id} at depth {$this->getBoard()->zone}, column {$this->column}");
+        
         Verbs::unlessReplaying(function () {
             Game::findOrFail($this->game_id)
                 ->oceanBoards()
@@ -81,6 +87,8 @@ class OceanBoardPlaced extends Event
 
     public function fired(): void
     {
+        ray("Ocean board {$this->oceanBoardId} placement complete" . ($this->playerId ? " - player {$this->playerId} receives discovery rewards!" : ""));
+        
         if ($this->playerId) {
             PlayerRewarded::fire(player_id: $this->playerId, rewards: $this->getBoard()->discovery_bonus);
         }

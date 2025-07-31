@@ -38,6 +38,8 @@ class GameCreated extends Event
 
     public function validate(GameState $state): void
     {
+        ray("A new {$this->mode} game is being created for mission {$this->mission} with room for {$this->max_players} players");
+        
         // Ensure game hasn't already been created
         assert($state->game_phase === GamePhases::Creation, 'Game has already been created');
 
@@ -53,6 +55,8 @@ class GameCreated extends Event
 
     public function apply(GameState $state): void
     {
+        ray("Game {$this->game_id} springs to life! The ocean decks are shuffled, specialists take their positions, and 4 active journals await discovery");
+        
         // Initialize game resources and setup
         $state->game_phase = GamePhases::Setup;
         $state->journal_deck = $this->journal_deck;
@@ -73,6 +77,8 @@ class GameCreated extends Event
 
     public function handle(): void
     {
+        ray("Game {$this->game_id} has been officially registered in the database and is ready for players to join");
+        
         Verbs::unlessReplaying(function () {
             Game::create([
                 'id' => $this->game_id,
