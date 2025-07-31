@@ -34,7 +34,16 @@ class Game extends Model
             get: function ($value) {
                 $missionClass = '\\App\\Missions\\Mission'.$value;
 
-                return new $missionClass;
+                return app($missionClass);
+            }
+        );
+    }
+
+    public function deploymentZone(): Attribute
+    {
+        return Attribute::make(
+            get: function ($value, $attributes) {
+                return app('\\App\\Missions\\Mission'.$attributes['mission'])->deploymentZone ?? $this->oceanBoards()->where('is_mission_launch_zone', true)->first();
             }
         );
     }

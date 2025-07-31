@@ -24,24 +24,13 @@ class OceanBoard extends Model
         return $this->hasMany(Vessel::class);
     }
 
+    public function defaultBoard(): BelongsTo
+    {
+        return $this->belongsTo(DefaultOceanBoard::class, 'ocean_board_id');
+    }
+
     public function activationDiscs(): HasMany
     {
         return $this->hasMany(ActivationDisc::class);
-    }
-
-    public function getStaticDataAttribute(): ?array
-    {
-        return $this->loadStaticBoardData();
-    }
-
-    protected function loadStaticBoardData(): ?array
-    {
-        $filePath = resource_path("data/ocean-boards/zone-{$this->zone}/{$this->ocean_board_id}.json");
-
-        if (file_exists($filePath)) {
-            return json_decode(file_get_contents($filePath), true);
-        }
-
-        return null;
     }
 }

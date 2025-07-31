@@ -2,6 +2,8 @@
 
 namespace App\Events\Phase2;
 
+use App\Models\OceanBoard;
+use App\Models\Vessel;
 use App\States\PlayerState;
 use Thunk\Verbs\Attributes\Autodiscovery\StateId;
 use Thunk\Verbs\Event;
@@ -13,13 +15,54 @@ class VesselMoved extends Event
         public string $user_id,
         public string $vessel_id,
         public string $ocean_board_id,
-    ) {
-        // Initialize any properties if needed
+    ) {}
+
+    public function validate(PlayerState $playerState): void
+    {
+        assert(
+            isset($playerState->vessels[$this->vessel_id]),
+            'Vessel must exist in player state'
+        );
+
+        assert(
+            $playerState->vessels[$this->vessel_id]['ocean_board_id'] !== $this->ocean_board_id,
+            'Vessel is not currently at that location'
+        );
     }
 
-
-    public function handle()
+    public function apply(PlayerState $playerState): void
     {
-        // I need a Winn-Dixie grocery bag full of money rig  - Lil Wayne
+        $playerState->vessels[$this->vessel_id]['ocean_board_id'] = $this->ocean_board_id;
+    }
+
+    public function handle(): void
+    {
+        $state = $this->state(PlayerState::class);
+        $vessel = Vessel::firstOrCreate(
+            [
+                'id' => $this->vessel_id,
+            ],
+            [
+                'game_player_id' => $this->user_id,
+                'ocean_board_id' => $this->ocean_board_id,
+                'vessel_index' => array_search($this->vessel_id, array_keys($state->vessels)) + 1,
+            ]
+        );
+
+        $vessel->update([
+            'ocean_board_id' => $this->ocean_board_id,
+        ]);
+    }
+
+    public function fired(): void
+    {
+        $oceanBoard = OceanBoard::findOrFail($this->ocean_board_id)->defaultBoard;
+
+        if (! empty($oceanBoard->arrival_bonus)) {
+            ArrivalBonusAwarded::fire(
+                player_id: $this->user_id,
+                rewards: $oceanBoard->arrival_bonus->toArray(),
+            );
+        }
     }
 }

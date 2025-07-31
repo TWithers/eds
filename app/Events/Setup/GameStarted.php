@@ -4,8 +4,10 @@ namespace App\Events\Setup;
 
 use App\Enums\GamePhases;
 use App\Enums\TurnPhases;
+use App\Events\Phase2\VesselMoved;
 use App\Models\Game;
 use App\States\GameState;
+use App\States\PlayerState;
 use Thunk\Verbs\Attributes\Autodiscovery\StateId;
 use Thunk\Verbs\Event;
 
@@ -50,12 +52,34 @@ class GameStarted extends Event
     public function handle(): void
     {
         $game = Game::with('players')->findOrFail($this->game_id);
-        $game->mission->doSetup($game->id);
 
         foreach ($this->state(GameState::class)->player_ids as $index => $playerId) {
             $player = $game->players->firstWhere('id', $playerId);
             $player->turn_order = $index; // Set turn order
             $player->save();
+        }
+    }
+
+    public function fired(): void
+    {
+        $game = Game::with('players')->findOrFail($this->game_id);
+        $game->mission->doSetup($game->id);
+
+        $launchZoneBoard = $game->deploymentZone;
+
+        if ($launchZoneBoard) {
+            foreach ($this->state(GameState::class)->player_ids as $playerId) {
+                $playerState = PlayerState::load($playerId);
+                $firstVesselId = array_key_first($playerState->vessels);
+
+                if ($firstVesselId) {
+                    VesselMoved::fire(
+                        user_id: $playerId,
+                        vessel_id: $firstVesselId,
+                        ocean_board_id: $launchZoneBoard->id
+                    );
+                }
+            }
         }
     }
 }

@@ -58,7 +58,7 @@ class Mission
                     depth: $board->position->zone,
                     count: 1, // Assuming we draw one board at a time
                 );
-                OceanBoardPlaced::fire(
+                OceanBoardPlaced::commit(
                     game_id: $gameId,
                     board_id: null, // This will be set by the event
                     oceanBoardId: GameState::load($gameId)->drawn_items[0],
@@ -66,12 +66,12 @@ class Mission
                     isLaunchZone: $board->isLaunchZone,
                 );
             } else {
-                OceanBoardPlaced::fire(game_id: $gameId, board_id: null, oceanBoardId: $board->id, column: $board->position->column, isLaunchZone: $board->isLaunchZone);
+                OceanBoardPlaced::commit(game_id: $gameId, board_id: null, oceanBoardId: $board->id, column: $board->position->column, isLaunchZone: $board->isLaunchZone);
             }
         }
 
         $this->deploymentZone = OceanBoard::where('game_id', $gameId)
-            ->where('is_launch_zone', true)
+            ->where('is_mission_launch_zone', true)
             ->first();
     }
 }

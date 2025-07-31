@@ -3,6 +3,7 @@
 namespace App\Missions;
 
 use App\Models\Game;
+use Illuminate\Container\Attributes\Singleton;
 use Illuminate\Support\Traits\ForwardsCalls;
 
 /**
@@ -11,6 +12,7 @@ use Illuminate\Support\Traits\ForwardsCalls;
  * A concrete implementation of Mission 1 with specific game logic,
  * scoring rules, and validation methods for this introductory mission.
  */
+#[Singleton]
 class Mission1
 {
     use ForwardsCalls;

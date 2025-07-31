@@ -2,12 +2,10 @@
 
 namespace App\Events\Phase2;
 
-use Thunk\Verbs\Event;
+use App\Events\PlayerRewarded;
 
-class ArrivalBonusAwarded extends Event
+class ArrivalBonusAwarded extends PlayerRewarded
 {
-    public function handle()
-    {
-        // I'm on a paper chase until my toes bleed - Lil Wayne
-    }
+    // This event extends PlayerRewarded and inherits all its functionality
+    // for applying arrival bonuses when a vessel moves to a new board
 }
