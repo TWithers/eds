@@ -5,12 +5,14 @@ namespace App\Events\Setup;
 use App\Enums\GamePhases;
 use App\Models\DefaultDiveToken;
 use App\Models\DefaultJournal;
+use App\Models\DefaultOceanBoard;
 use App\Models\DefaultSpecialist;
 use App\Models\Game;
 use App\States\GameState;
 use Illuminate\Support\Str;
 use Thunk\Verbs\Attributes\Autodiscovery\StateId;
 use Thunk\Verbs\Event;
+use Thunk\Verbs\Facades\Verbs;
 
 class GameCreated extends Event
 {
@@ -21,8 +23,17 @@ class GameCreated extends Event
         public string $mode = 'solo',
         public int $max_players = 1,
         public ?string $host_user_id = null,
+        public ?array $anchor_journals = null,
+        public ?array $journal_deck = null,
+        public ?array $specialist_tray = null,
+        public ?array $dive_token_supply = null,
+        public ?array $ocean_board_decks = null,
     ) {
         $this->game_id ??= Str::uuid()->toString();
+        $this->journal_deck ??= static::initializeJournalDeck();
+        $this->specialist_tray ??= static::initializeSpecialistTray();
+        $this->dive_token_supply ??= static::initializeDiveTokens();
+        $this->ocean_board_decks ??= static::initializeOceanBoardDecks();
     }
 
     public function validate(GameState $state): void
@@ -43,10 +54,12 @@ class GameCreated extends Event
     public function apply(GameState $state): void
     {
         // Initialize game resources and setup
-        $state->anchor_journals = $this->initializeAnchorJournalDeck();
-        $state->journal_deck = $this->initializeJournalDeck();
-        $state->specialist_tray = $this->initializeSpecialistTray();
-        $state->dive_token_supply = $this->initializeDiveTokens();
+        $state->game_phase = GamePhases::Setup;
+        $state->journal_deck = $this->journal_deck;
+        $state->active_journals = $state->drawFromDeck('journal_deck', 4); // Draw 4 active journals
+        $state->specialist_tray = $this->specialist_tray;
+        $state->dive_token_supply = $this->dive_token_supply;
+        $state->ocean_board_decks = $this->ocean_board_decks;
         // $state->mission_goals = $this->loadMissionGoals($this->mission);
         // $state->cooperative_goals = $this->loadCooperativeGoals($this->mission);
         //
@@ -60,31 +73,37 @@ class GameCreated extends Event
 
     public function handle(): void
     {
-        Game::create([
-            'id' => $this->game_id,
-            'mission' => $this->mission,
-            'mode' => $this->mode,
-            'max_players' => $this->max_players,
-        ]);
+        Verbs::unlessReplaying(function () {
+            Game::create([
+                'id' => $this->game_id,
+                'mission' => $this->mission,
+                'mode' => $this->mode,
+                'max_players' => $this->max_players,
+            ]);
+        });
     }
 
-    private function initializeJournalDeck(): array
+    public static function initializeJournalDeck(): array
     {
-        return DefaultJournal::where('is_starter', false)
-            ->get()
-            ->shuffle()
-            ->all();
+        return array_merge(
+            static::initializeAnchorJournalDeck(),
+            DefaultJournal::where('is_starter', false)
+                ->pluck('id')
+                ->shuffle()
+                ->all()
+        );
     }
 
-    private function initializeAnchorJournalDeck(): array
+    public static function initializeAnchorJournalDeck(): array
     {
         return DefaultJournal::where('is_starter', true)
-            ->get()
+            ->select('id')
+            ->pluck('id')
             ->random(4)
             ->all();
     }
 
-    private function initializeSpecialistTray(): array
+    public static function initializeSpecialistTray(): array
     {
         $tray = [
             1 => collect(),
@@ -100,7 +119,7 @@ class GameCreated extends Event
             ->each(function ($specialistGroup, $tier) use (&$tray) {
                 $specialistGroup->each(function ($specialist) use ($tier, &$tray) {
                     for ($i = 0; $i < $specialist->game_limit; $i++) {
-                        $tray[$tier]->push($specialist);
+                        $tray[$tier]->push($specialist->id);
                     }
                 });
             });
@@ -116,16 +135,30 @@ class GameCreated extends Event
         return $tray;
     }
 
-    private function initializeDiveTokens(): array
+    public static function initializeDiveTokens(): array
     {
         $tokenDeck = collect();
         DefaultDiveToken::all()
             ->each(function (DefaultDiveToken $token) use ($tokenDeck) {
                 for ($i = 0; $i < $token->count; $i++) {
-                    $tokenDeck->push($token);
+                    $tokenDeck->push($token->id);
                 }
             });
 
         return $tokenDeck->shuffle()->all();
+    }
+
+    public static function initializeOceanBoardDecks(): array
+    {
+        $decks = [];
+        for ($i = 1; $i <= 5; $i++) {
+            $decks[$i] = DefaultOceanBoard::where('board_type', '!=', 'starting')
+                ->where('zone', $i)
+                ->pluck('id')
+                ->shuffle()
+                ->all();
+        }
+
+        return $decks;
     }
 }

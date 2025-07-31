@@ -2,6 +2,9 @@
 
 namespace App\Missions;
 
+use App\Events\Phase2\OceanBoardDrawn;
+use App\Events\Phase2\OceanBoardPlaced;
+use App\States\GameState;
 use Illuminate\Support\Collection;
 
 class Mission
@@ -33,11 +36,6 @@ class Mission
         );
     }
 
-    public function supportsPlayerCount(int $playerCount): bool
-    {
-        return in_array($playerCount, $this->playerCount);
-    }
-
     public function getMaxDepth(): int
     {
         return $this->setup->maxDepth;
@@ -46,5 +44,26 @@ class Mission
     public function getMaxColumns(): int
     {
         return $this->setup->maxColumns;
+    }
+
+    public function doSetup(string $gameId): void
+    {
+        foreach ($this->setup->oceanBoards as $board) {
+            if ($board->id === null) {
+                OceanBoardDrawn::fire(
+                    game_id: $gameId,
+                    depth: $board->position->zone,
+                    count: 1, // Assuming we draw one board at a time
+                );
+                OceanBoardPlaced::fire(
+                    game_id: $gameId,
+                    board_id: null, // This will be set by the event
+                    oceanBoardId: GameState::load($gameId)->drawn_items[0],
+                    column: $board->position->column,
+                );
+            } else {
+                OceanBoardPlaced::fire(game_id: $gameId, board_id: null, oceanBoardId: $board->id, column: $board->position->column);
+            }
+        }
     }
 }

@@ -2,10 +2,10 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Game extends Model
@@ -23,13 +23,19 @@ class Game extends Model
         return $this->hasMany(GamePlayer::class);
     }
 
-    public function currentPlayer(): BelongsTo
-    {
-        return $this->belongsTo(GamePlayer::class, 'current_player_id');
-    }
-
     public function oceanBoards(): HasMany
     {
         return $this->hasMany(OceanBoard::class);
+    }
+
+    public function mission(): Attribute
+    {
+        return Attribute::make(
+            get: function ($value) {
+                $missionClass = '\\App\\Missions\\Mission'.$value;
+
+                return new $missionClass;
+            }
+        );
     }
 }

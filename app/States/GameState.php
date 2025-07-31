@@ -4,7 +4,6 @@ namespace App\States;
 
 use App\Enums\GamePhases;
 use App\Enums\TurnPhases;
-use Illuminate\Support\Collection;
 use Thunk\Verbs\State;
 
 class GameState extends State
@@ -27,7 +26,7 @@ class GameState extends State
 
     public array $journal_deck = [];
 
-    public array $anchor_journals = [];
+    public array $active_journals = [];
 
     public array $specialist_tray = [];
 
@@ -36,4 +35,24 @@ class GameState extends State
     public array $goal_card_deck = [];
 
     public array $setback_card_deck = [];
+
+    public array $ocean_board_decks = [];
+
+    public array $ocean_board_ids = [];
+
+    public array $drawn_items = [];
+
+    public function drawFromDeck(string $deckName, int $count = 1): array
+    {
+        $deck = data_get($this, $deckName);
+        if (! $deck || count($deck) < $count) {
+            throw new \Exception("Not enough cards in {$deckName} to draw {$count}");
+        }
+
+        $drawn = array_splice($deck, 0, $count);
+
+        data_set($this, $deckName, $deck);
+
+        return $drawn;
+    }
 }

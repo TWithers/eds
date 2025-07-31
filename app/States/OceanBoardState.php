@@ -6,13 +6,7 @@ use Thunk\Verbs\State;
 
 class OceanBoardState extends State
 {
-    public string $game_id;
+    public array $features = [];
 
-    public array $available_features = [];
-
-    public array $dive_tokens = [];
-
-    public array $current_vessels = [];
-
-    public array $next_sonar_features = [];
+    public array $dive_token_stacks = [];
 }

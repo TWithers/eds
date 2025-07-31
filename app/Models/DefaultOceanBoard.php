@@ -3,8 +3,11 @@
 namespace App\Models;
 
 use App\Enums\BoardType;
+use App\Enums\OceanBoardSpecialRules;
 use App\Enums\Reward;
-use Illuminate\Database\Eloquent\Casts\ArrayObject;
+use App\ValueObjects\OceanBoardFeature;
+use App\ValueObjects\OceanBoardLink;
+use Illuminate\Database\Eloquent\Casts\AsCollection;
 use Illuminate\Database\Eloquent\Casts\AsEnumCollection;
 use Illuminate\Database\Eloquent\Model;
 use Sushi\Sushi;
@@ -13,19 +16,7 @@ class DefaultOceanBoard extends Model
 {
     use Sushi;
 
-    protected $fillable = [
-        'id',
-        'zone',
-        'name',
-        'board_type',
-        'discovery_bonus',
-        'arrival_bonus',
-        'features',
-        'links',
-        'sonar_groups',
-        'image_path',
-        'special',
-    ];
+    protected $guarded = [];
 
     protected function casts()
     {
@@ -35,9 +26,10 @@ class DefaultOceanBoard extends Model
             'board_type' => BoardType::class,
             'discovery_bonus' => AsEnumCollection::of(Reward::class),
             'arrival_bonus' => AsEnumCollection::of(Reward::class),
-            'features' => ArrayObject::class,
-            'links' => 'collection',
+            'features' => AsCollection::of(OceanBoardFeature::class),
+            'links' => AsCollection::of(OceanBoardLink::class),
             'sonar_groups' => 'collection',
+            'special' => OceanBoardSpecialRules::class,
         ];
     }
 

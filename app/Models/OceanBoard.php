@@ -12,12 +12,7 @@ class OceanBoard extends Model
 {
     use HasFactory, HasUuids;
 
-    protected $fillable = [
-        'game_id',
-        'ocean_board_id',
-        'zone',
-        'depth',
-    ];
+    protected $guarded = [];
 
     public function game(): BelongsTo
     {

@@ -3,6 +3,7 @@
 namespace App\Missions;
 
 use App\Models\Game;
+use Illuminate\Support\Traits\ForwardsCalls;
 
 /**
  * Mission 1: "The Call of the Ocean"
@@ -12,7 +13,14 @@ use App\Models\Game;
  */
 class Mission1
 {
+    use ForwardsCalls;
+
     private Mission $mission;
+
+    public function __call(string $method, array $parameters = [])
+    {
+        return $this->forwardCallTo($this->mission, $method, $parameters);
+    }
 
     public function __construct()
     {
@@ -37,6 +45,7 @@ class Mission1
                         'position' => ['column' => 'C', 'zone' => 1],
                         'zone' => 1,
                         'is_random' => false,
+                        'is_launch_zone' => true,
                     ],
                     [
                         'id' => 3,
@@ -44,6 +53,7 @@ class Mission1
                         'position' => ['column' => 'B', 'zone' => 1],
                         'zone' => 1,
                         'is_random' => false,
+                        'is_launch_zone' => false,
                     ],
                     [
                         'id' => null,
@@ -51,6 +61,7 @@ class Mission1
                         'position' => ['column' => 'D', 'zone' => 1],
                         'zone' => 1,
                         'is_random' => true,
+                        'is_launch_zone' => false,
                     ],
                     [
                         'id' => 9,
@@ -58,6 +69,7 @@ class Mission1
                         'position' => ['column' => 'C', 'zone' => 2],
                         'zone' => 2,
                         'is_random' => false,
+                        'is_launch_zone' => false,
                     ],
                 ],
                 'special_rules' => [

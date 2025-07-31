@@ -275,7 +275,7 @@
                 "journal_type": null,
                 "bonus": [],
                 "sonar_draw": null,
-                "dive_tokens": 1
+                "dive_tokens": 2
             }
         ],
         "links": [],
@@ -1705,7 +1705,7 @@
         "id": 23,
         "zone": 4,
         "name": "Bioluminescent Fauna",
-        "board_type": "starting",
+        "board_type": "standard",
         "discovery_bonus": ["inspiration", "inspiration", "impact"],
         "arrival_bonus": ["ingenuity"],
         "features": [
@@ -2134,7 +2134,7 @@
         "id": 30,
         "zone": 5,
         "name": "Abyssal Plain",
-        "board_type": "starting",
+        "board_type": "standard",
         "discovery_bonus": ["inspiration", "ingenuity", "disc"],
         "arrival_bonus": ["boost_any"],
         "features": [
@@ -2240,7 +2240,7 @@
         "id": 32,
         "zone": 5,
         "name": "Fallen Star",
-        "board_type": "standard",
+        "board_type": "starting",
         "discovery_bonus": ["reputation", "ingenuity", "impact"],
         "arrival_bonus": ["research", "research"],
         "features": [

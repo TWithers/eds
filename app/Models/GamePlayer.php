@@ -12,20 +12,7 @@ class GamePlayer extends Model
 {
     use HasFactory, HasUuids;
 
-    protected $fillable = [
-        'game_id',
-        'user_id',
-        'player_color',
-        'turn_order',
-        'is_active',
-        'staging_discs',
-        'research',
-        'reputation',
-        'coordination',
-        'inspiration',
-        'ingenuity',
-        'dive_token_id',
-    ];
+    protected $guarded = [];
 
     protected $casts = [
         'is_active' => 'boolean',

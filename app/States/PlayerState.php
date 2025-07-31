@@ -2,21 +2,13 @@
 
 namespace App\States;
 
+use App\Enums\Reward;
 use Illuminate\Support\Collection;
 use Thunk\Verbs\State;
 
 class PlayerState extends State
 {
-    // Player Identity
-    public ?string $user_id = null;
-
-    public string $player_color = 'red'; // red, blue, yellow, purple
-
-    public int $turn_order = 1;
-
-    public bool $is_active = true;
-
-    public bool $setup_complete = false;
+    public bool $is_active = false;
 
     // Player Attributes (Track Levels)
     public int $reputation = 0;
@@ -32,14 +24,11 @@ class PlayerState extends State
 
     public int $staging_discs = 0;
 
-
-    public array $dive_tokens = []; // Dive tokens available for player
-
     public ?string $current_dive_token_id = null;
 
-    public array $specialist_ids = []; // Recruited specialists
+    public array $specialists = []; // Recruited specialists
 
-    public array $journal_ids = []; // Published journals
+    public array $journals = [];
 
     // Turn State
     public bool $has_passed = false;
@@ -48,22 +37,65 @@ class PlayerState extends State
 
     public array $impact_marker_ids = [];
 
+    public int $unused_impact_tokens = 0;
+
+    public int $available_promotions = 0;
+
+    public int $available_stat_points = 0;
+
     // Vessel Management
     public array $vessels = [
-        'vessel_1' => ['ocean_board_id' => null, 'zone' => null],
-        'vessel_2' => ['ocean_board_id' => null, 'zone' => null],
-        'vessel_3' => ['ocean_board_id' => null, 'zone' => null],
+        'vessel_1' => ['ocean_board_id' => null],
+        'vessel_2' => ['ocean_board_id' => null],
+        'vessel_3' => ['ocean_board_id' => null],
     ];
 
-    /**
-     * Get all specialists as a collection
-     */
-    public function specialists(): Collection
+    public function grantReward(Reward $reward): void
     {
-        return collect($this->specialist_ids)->map(function ($id) {
-            // Load specialist data from static data or state
-            return $this->loadSpecialistData($id);
-        });
+        switch ($reward) {
+            case Reward::Disc:
+                $this->staging_discs += 1;
+                break;
+            case Reward::Research:
+                $this->research += 1;
+                break;
+            case Reward::Reputation:
+                $this->reputation += 1;
+                break;
+            case Reward::Inspiration:
+                $this->inspiration += 1;
+                break;
+            case Reward::Coordination:
+                $this->coordination += 1;
+                break;
+            case Reward::Ingenuity:
+                $this->ingenuity += 1;
+                break;
+            case Reward::Impact:
+                $this->unused_impact_tokens += 1;
+                break;
+            case Reward::Promotion:
+                $this->available_promotions += 1;
+                break;
+            case Reward::LowestAttributeBoost:
+                $lowestAttribute = min($this->reputation, $this->inspiration, $this->coordination, $this->ingenuity);
+                if ($lowestAttribute === $this->reputation) {
+                    $this->reputation += 1;
+                } elseif ($lowestAttribute === $this->inspiration) {
+                    $this->inspiration += 1;
+                } elseif ($lowestAttribute === $this->coordination) {
+                    $this->coordination += 1;
+                } else {
+                    $this->ingenuity += 1;
+                }
+                break;
+            case Reward::AnyAttributeBoost:
+                $this->available_stat_points += 1;
+                break;
+            case Reward::GainResearchForDisc:
+                throw new \Exception('This reward type should not flow through here.');
+                break;
+        }
     }
 
     /**

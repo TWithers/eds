@@ -15,7 +15,7 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->uuid('game_id');
             $table->integer('ocean_board_id')->comment('References the JSON data id of the ocean board');
-            $table->string('zone', 1)->comment('a, b, c, d, e (can be converted to x coordinate)');
+            $table->integer('column')->comment('Board placement position (x coordinate)');
             $table->integer('depth')->comment('Board placement position (y coordinate)');
             $table->json('board_state')->comment('Store the state of the different actions on the board');
             $table->timestamps();

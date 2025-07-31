@@ -4,13 +4,13 @@ namespace App\Missions;
 
 use Illuminate\Support\Collection;
 
-class MissionSetup
+readonly class MissionSetup
 {
     public function __construct(
-        public readonly Collection $oceanBoards,
-        public readonly array $specialRules,
-        public readonly int $maxDepth,
-        public readonly int $maxColumns
+        public Collection $oceanBoards,
+        public array $specialRules,
+        public int $maxDepth,
+        public int $maxColumns
     ) {}
 
     public static function fromArray(array $data): self
