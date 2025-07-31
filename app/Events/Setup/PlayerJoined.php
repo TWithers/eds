@@ -27,7 +27,7 @@ class PlayerJoined extends Event
         public ?string $player_id = null,
         public string $player_color = 'red',
     ) {
-        $this->player_id ??= Str::uuid()->toString();
+        $this->player_id ??= Str::uuid7()->toString();
 
         $this->game = Game::findOrFail($this->game_id)->load('players');
     }
@@ -58,6 +58,7 @@ class PlayerJoined extends Event
     public function applyToPlayerState(PlayerState $state): void
     {
         $state->specialists[] = ['id' => 0, 'promoted' => true, 'activated' => true];
+        $state->vessels[Str::uuid7()->toString()] = ['ocean_board_id' => null];
     }
 
     public function handle(): void

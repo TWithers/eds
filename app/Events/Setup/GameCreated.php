@@ -29,7 +29,7 @@ class GameCreated extends Event
         public ?array $dive_token_supply = null,
         public ?array $ocean_board_decks = null,
     ) {
-        $this->game_id ??= Str::uuid()->toString();
+        $this->game_id ??= Str::uuid7()->toString();
         $this->journal_deck ??= static::initializeJournalDeck();
         $this->specialist_tray ??= static::initializeSpecialistTray();
         $this->dive_token_supply ??= static::initializeDiveTokens();

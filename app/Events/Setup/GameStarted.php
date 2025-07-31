@@ -50,12 +50,12 @@ class GameStarted extends Event
     public function handle(): void
     {
         $game = Game::with('players')->findOrFail($this->game_id);
+        $game->mission->doSetup($game->id);
+
         foreach ($this->state(GameState::class)->player_ids as $index => $playerId) {
             $player = $game->players->firstWhere('id', $playerId);
             $player->turn_order = $index; // Set turn order
             $player->save();
         }
-
-        $game->mission->doSetup($game->id);
     }
 }

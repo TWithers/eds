@@ -9,7 +9,8 @@ class OceanBoardSetup
         public readonly string $name,
         public readonly BoardPosition $position,
         public readonly int $zone,
-        public readonly bool $isRandom
+        public readonly bool $isRandom,
+        public readonly bool $isLaunchZone = false,
     ) {}
 
     public static function fromArray(array $data): self
@@ -19,7 +20,8 @@ class OceanBoardSetup
             name: $data['name'],
             position: BoardPosition::fromArray($data['position']),
             zone: $data['zone'],
-            isRandom: $data['is_random']
+            isRandom: $data['is_random'],
+            isLaunchZone: $data['is_launch_zone'] ?? false
         );
     }
 

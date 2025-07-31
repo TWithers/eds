@@ -25,9 +25,10 @@ class OceanBoardPlaced extends Event
         public ?string $board_id,
         public int $oceanBoardId,
         public string $column,
+        public bool $isLaunchZone = false,
         public ?string $playerId = null,
     ) {
-        $this->board_id ??= Str::uuid()->toString(); // Ensure boardId is nullable
+        $this->board_id ??= Str::uuid7()->toString(); // Ensure boardId is nullable
     }
 
     public function validate(GameState $state)
@@ -73,6 +74,7 @@ class OceanBoardPlaced extends Event
                     'ocean_board_id' => $this->oceanBoardId,
                     'depth' => $this->getBoard()->zone,
                     'column' => letterToNumber($this->column),
+                    'is_mission_launch_zone' => $this->isLaunchZone,
                 ]);
         });
     }

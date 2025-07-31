@@ -4,11 +4,14 @@ namespace App\Missions;
 
 use App\Events\Phase2\OceanBoardDrawn;
 use App\Events\Phase2\OceanBoardPlaced;
+use App\Models\OceanBoard;
 use App\States\GameState;
 use Illuminate\Support\Collection;
 
 class Mission
 {
+    public readonly OceanBoard $deploymentZone;
+
     public function __construct(
         public readonly int $id,
         public readonly string $name,
@@ -60,10 +63,15 @@ class Mission
                     board_id: null, // This will be set by the event
                     oceanBoardId: GameState::load($gameId)->drawn_items[0],
                     column: $board->position->column,
+                    isLaunchZone: $board->isLaunchZone,
                 );
             } else {
-                OceanBoardPlaced::fire(game_id: $gameId, board_id: null, oceanBoardId: $board->id, column: $board->position->column);
+                OceanBoardPlaced::fire(game_id: $gameId, board_id: null, oceanBoardId: $board->id, column: $board->position->column, isLaunchZone: $board->isLaunchZone);
             }
         }
+
+        $this->deploymentZone = OceanBoard::where('game_id', $gameId)
+            ->where('is_launch_zone', true)
+            ->first();
     }
 }
