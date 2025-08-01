@@ -4,6 +4,7 @@ namespace App\Events\Setup;
 
 use App\Enums\GamePhases;
 use App\Models\Game;
+use App\Models\Specialist;
 use App\States\GameState;
 use App\States\PlayerState;
 use Illuminate\Support\Collection;
@@ -19,6 +20,8 @@ class PlayerJoined extends Event
 
     protected Collection $players;
 
+    protected string $teamLeaderId;
+
     public function __construct(
         #[StateId(GameState::class)]
         public string $game_id,
@@ -30,12 +33,13 @@ class PlayerJoined extends Event
         $this->player_id ??= Str::uuid7()->toString();
 
         $this->game = Game::findOrFail($this->game_id)->load('players');
+        $this->teamLeaderId = Str::uuid7();
     }
 
     public function validate(GameState $gameState, PlayerState $playerState): void
     {
         ray("User {$this->user_id} wants to join game {$this->game_id} as the {$this->player_color} player - checking if there's room");
-        
+
         // Ensure game exists and is created
         assert($gameState->game_phase === GamePhases::Setup, 'Game must be created before players can join');
 
@@ -53,7 +57,7 @@ class PlayerJoined extends Event
     public function applyToGameState(GameState $state): void
     {
         ray("Player {$this->player_id} is officially added to game {$this->game_id} - player count is now {$state->player_count}");
-        
+
         // Add player to game
         $state->player_ids[] = $this->player_id;
         $state->player_count++;
@@ -62,21 +66,29 @@ class PlayerJoined extends Event
     public function applyToPlayerState(PlayerState $state): void
     {
         ray("Player {$this->player_id} receives their starting gear: one promoted specialist and their first vessel");
-        
-        $state->specialists[] = ['id' => 0, 'promoted' => true, 'activated' => true];
+
+        $state->specialists[] = ['id' => $this->teamLeaderId, 'specialist_id' => 0, 'promoted' => true, 'activated' => true];
         $state->vessels[Str::uuid7()->toString()] = ['ocean_board_id' => null];
     }
 
     public function handle(): void
     {
         ray("User {$this->user_id} has successfully joined game {$this->game_id} as player {$this->player_id} with the {$this->player_color} pieces");
-        
+
         Verbs::unlessReplaying(function () {
             $this->game->players()->create([
                 'id' => $this->player_id,
                 'user_id' => $this->user_id,
                 'player_color' => $this->player_color,
                 'turn_order' => 0,
+            ]);
+
+            Specialist::create([
+                'id' => $this->teamLeaderId,
+                'game_player_id' => $this->player_id,
+                'specialist_id' => 0,
+                'is_promoted' => true,
+                'is_activated' => true,
             ]);
         });
     }

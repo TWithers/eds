@@ -98,6 +98,49 @@ class PlayerState extends State
         }
     }
 
+    public function getLevel(string $attribute): int
+    {
+        $propertyMap = [
+            'recruitment' => 'reputation',
+            'effort' => 'inspiration',
+            'reassignment' => 'coordination',
+            'technology' => 'ingenuity',
+        ];
+
+        if (! array_key_exists($attribute, $propertyMap)) {
+            throw new \InvalidArgumentException("Invalid attribute: {$attribute}");
+        }
+
+        return match ($this->{$propertyMap[$attribute]}) {
+            0, 1 => 1,
+            2, 3 => 2,
+            4, 5, 6 => 3,
+            7, 8 , 9 => 4,
+            default => 5,
+        };
+    }
+
+    public function getRecruitmentLevel(): int
+    {
+        return $this->getLevel('recruitment');
+    }
+
+    public function getEffortLevel(): int
+    {
+        return $this->getLevel('effort');
+    }
+
+    public function getReassignmentLevel(): int
+    {
+        return $this->getLevel('reassignment');
+    }
+
+    public function getTechnologyLevel(): int
+    {
+        return $this->getLevel('technology');
+    }
+
+
     /**
      * Get all published journals as a collection
      */

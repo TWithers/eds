@@ -14,13 +14,12 @@ class OceanBoardDrawn extends Event
         public string $game_id,
         public int $depth,
         public int $count = 1
-    ) {
-    }
+    ) {}
 
     public function apply(GameState $gameState)
     {
         ray("Drawing {$this->count} ocean board(s) from depth {$this->depth} for game {$this->game_id} - the ocean reveals its secrets!");
-        
+
         // Draw ocean boards from the deck
         $drawnBoards = $gameState->drawFromDeck('ocean_board_decks.'.$this->depth, $this->count);
 

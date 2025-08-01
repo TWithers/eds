@@ -55,4 +55,18 @@ class GameState extends State
 
         return $drawn;
     }
+
+    public function getAvailableSpecialists(): array
+    {
+        $specialists = [];
+        foreach ($this->specialist_tray as $tier => $trays) {
+            foreach ($trays as $tray) {
+                if (count($tray) > 0) {
+                    $specialists[] = $tray[0];
+                }
+            }
+        }
+
+        return $specialists;
+    }
 }
