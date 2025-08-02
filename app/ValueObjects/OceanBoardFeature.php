@@ -12,12 +12,19 @@ use JsonSerializable;
 class OceanBoardFeature implements Arrayable, JsonSerializable
 {
     public int $id;
+
     public Action $type;
+
     public array $coordinates;
+
     public ?int $research;
+
     public ?JournalType $journalType;
+
     public Collection $bonus;
+
     public Collection $sonarDraw;
+
     public ?int $diveTokens;
 
     /**

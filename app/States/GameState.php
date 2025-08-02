@@ -34,6 +34,10 @@ class GameState extends State
 
     public array $dive_token_supply = [];
 
+    public array $active_goals = [];
+
+    public array $active_setbacks = [];
+
     public array $goal_card_deck = [];
 
     public array $setback_card_deck = [];

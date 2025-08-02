@@ -6,6 +6,7 @@ use App\Events\Setup\PlayerJoined;
 use App\Models\Game;
 use App\Models\User;
 use Illuminate\Console\Command;
+
 use function Laravel\Prompts\info;
 use function Laravel\Prompts\search;
 use function Laravel\Prompts\select;
@@ -26,6 +27,7 @@ class GameJoin extends Command
             $game = Game::with('players.user')->findOrFail($gameId);
         } catch (\Exception $e) {
             $this->error("Game {$gameId} not found.");
+
             return self::FAILURE;
         }
 
@@ -34,6 +36,7 @@ class GameJoin extends Command
 
         if ($game->players->count() >= $game->max_players) {
             $this->error('Game is full!');
+
             return self::FAILURE;
         }
 
@@ -45,7 +48,7 @@ class GameJoin extends Command
                 $playerData[] = [
                     $player->user->name ?? 'Unknown',
                     $player->user->email,
-                    ucfirst($player->player_color)
+                    ucfirst($player->player_color),
                 ];
             }
             table(['Name', 'Email', 'Color'], $playerData);
@@ -64,8 +67,8 @@ class GameJoin extends Command
                     ->orWhere('email', 'like', "%{$value}%")
                     ->limit(10)
                     ->get()
-                    ->mapWithKeys(fn($user) => [
-                        $user->id => "{$user->name} ({$user->email})"
+                    ->mapWithKeys(fn ($user) => [
+                        $user->id => "{$user->name} ({$user->email})",
                     ])
                     ->toArray();
             },
@@ -77,6 +80,7 @@ class GameJoin extends Command
         // Check if user already in game
         if ($game->players->pluck('user_id')->contains($user->id)) {
             $this->error("User {$user->email} has already joined this game.");
+
             return self::FAILURE;
         }
 
@@ -85,7 +89,7 @@ class GameJoin extends Command
             'purple' => '🟣 Purple',
             'red' => '🔴 Red',
             'white' => '⚪ White',
-            'yellow' => '🟡 Yellow'
+            'yellow' => '🟡 Yellow',
         ];
 
         $takenColors = $game->players->pluck('player_color')->toArray();
@@ -93,6 +97,7 @@ class GameJoin extends Command
 
         if (empty($availableColors)) {
             $this->error('No colors available.');
+
             return self::FAILURE;
         }
 
@@ -105,7 +110,7 @@ class GameJoin extends Command
         // Join the game with spinner
         spin(
             message: 'Adding player to expedition crew...',
-            callback: fn() => PlayerJoined::fire(
+            callback: fn () => PlayerJoined::fire(
                 game_id: $gameId,
                 user_id: $user->id,
                 player_color: $playerColor
@@ -119,7 +124,7 @@ class GameJoin extends Command
                 ['User', $user->name ?? 'Unknown'],
                 ['Email', $user->email],
                 ['Color', ucfirst($playerColor)],
-                ['Players in Game', ($game->players->count() + 1) . "/{$game->max_players}"],
+                ['Players in Game', ($game->players->count() + 1)."/{$game->max_players}"],
             ]
         );
 

@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Events\Setup\GameCreated;
 use Illuminate\Console\Command;
+
 use function Laravel\Prompts\info;
 use function Laravel\Prompts\select;
 use function Laravel\Prompts\spin;
@@ -23,13 +24,14 @@ class GameCreate extends Command
         $missions = $this->loadMissions();
         if (empty($missions)) {
             $this->error('No missions available. Please check missions.json file.');
+
             return self::FAILURE;
         }
 
         // Mission selection with enhanced display
         $missionOptions = [];
         foreach ($missions as $mission) {
-            $playerRange = min($mission['player_count']) . '-' . max($mission['player_count']) . ' players';
+            $playerRange = min($mission['player_count']).'-'.max($mission['player_count']).' players';
             $missionOptions[$mission['id']] = "{$mission['name']} ({$playerRange})";
         }
 
@@ -49,7 +51,7 @@ class GameCreate extends Command
             options: [
                 'competitive' => 'Competitive - Race against other players',
                 'cooperative' => 'Cooperative - Work together towards common goals',
-                'solo' => 'Solo - Single player adventure'
+                'solo' => 'Solo - Single player adventure',
             ],
             default: 'competitive',
             hint: 'This affects scoring and victory conditions'
@@ -58,18 +60,18 @@ class GameCreate extends Command
         // Player count selection
         $minPlayers = min($selectedMission['player_count']);
         $maxPlayers = max($selectedMission['player_count']);
-        
+
         if ($mode === 'solo') {
             $playerCount = 1;
             info('Solo mode selected - player count set to 1');
         } else {
             $playerCountOptions = [];
             for ($i = $minPlayers; $i <= $maxPlayers; $i++) {
-                $playerCountOptions[$i] = "{$i} player" . ($i > 1 ? 's' : '');
+                $playerCountOptions[$i] = "{$i} player".($i > 1 ? 's' : '');
             }
-            
+
             $playerCount = select(
-                label: "Select number of players:",
+                label: 'Select number of players:',
                 options: $playerCountOptions,
                 default: $minPlayers,
                 hint: "This mission supports {$minPlayers}-{$maxPlayers} players"
@@ -79,7 +81,7 @@ class GameCreate extends Command
         // Create the game with spinner
         $event = spin(
             message: 'Creating game and setting up ocean decks...',
-            callback: fn() => GameCreated::fire(
+            callback: fn () => GameCreated::fire(
                 mission: $missionId,
                 mode: $mode,
                 max_players: (int) $playerCount
@@ -105,8 +107,8 @@ class GameCreate extends Command
     private function loadMissions(): array
     {
         $filePath = resource_path('data/missions.json');
-        
-        if (!file_exists($filePath)) {
+
+        if (! file_exists($filePath)) {
             return [];
         }
 

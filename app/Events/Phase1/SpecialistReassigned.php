@@ -10,11 +10,12 @@ use App\States\GameState;
 use App\States\PlayerState;
 use Thunk\Verbs\Attributes\Autodiscovery\StateId;
 use Thunk\Verbs\Event;
-use Thunk\Verbs\Facades\Verbs;
 
 class SpecialistReassigned extends Event
 {
     public function __construct(
+        #[StateId(GameState::class)]
+        public string $game_id,
         #[StateId(PlayerState::class)]
         public string $player_id,
         public array $specialist_ids
@@ -91,24 +92,18 @@ class SpecialistReassigned extends Event
     {
         ray("Updating specialist activation status in the database for player {$this->player_id}");
 
-        Verbs::unlessReplaying(function () {
-            // Update specialists in database
-            foreach ($this->specialist_ids as $specialistId) {
-                Specialist::where('id', $specialistId)->update([
-                    'is_activated' => false,
-                ]);
-            }
+        Specialist::whereIn('id', $this->specialist_ids)->update([
+            'is_activated' => false,
+        ]);
+        // Update player's staging discs in database
+        $playerState = PlayerState::load($this->player_id);
 
-            // Update player's staging discs in database
-            $playerState = PlayerState::load($this->player_id);
+        // Calculate total staging discs (this should match the state)
+        $totalStagingDiscs = $playerState->staging_discs;
 
-            // Calculate total staging discs (this should match the state)
-            $totalStagingDiscs = $playerState->staging_discs;
-
-            // Update player's staging discs in the database model if needed
-            GamePlayer::find($this->player_id)->update([
-                'staging_discs' => $totalStagingDiscs,
-            ]);
-        });
+        // Update player's staging discs in the database model if needed
+        GamePlayer::find($this->player_id)->update([
+            'staging_discs' => $totalStagingDiscs,
+        ]);
     }
 }

@@ -19,9 +19,10 @@ class PurgeAllGames extends Command
             $this->warn('This includes:');
             $this->warn('- All games, game players, and vessels');
             $this->warn('- All Verbs event sourcing data (events, snapshots, states)');
-            
+
             if (! $this->confirm('Are you sure you want to continue?')) {
                 $this->info('Operation cancelled.');
+
                 return self::SUCCESS;
             }
         }
@@ -31,7 +32,7 @@ class PurgeAllGames extends Command
         // Get counts before deletion
         $gameCount = Game::count();
         $eventCount = DB::table('verb_events')->count();
-        $snapshotCount = DB::table('verb_snapshots')->count();  
+        $snapshotCount = DB::table('verb_snapshots')->count();
         $stateEventCount = DB::table('verb_state_events')->count();
 
         $this->info("Found {$gameCount} games to delete");
@@ -49,7 +50,7 @@ class PurgeAllGames extends Command
 
         $this->comment("Purged {$gameCount} games and all related data.");
         $this->comment("Purged {$eventCount} events, {$snapshotCount} snapshots, {$stateEventCount} state events.");
-        
+
         return self::SUCCESS;
     }
 }
