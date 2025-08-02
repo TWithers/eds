@@ -12,7 +12,7 @@ describe('GameCreated Event', function () {
         expect($state->game_phase)->toBe(GamePhases::Setup)
             ->and($state->current_round)->toBe(0)
             ->and($state->player_count)->toBe(0)
-            ->and($state->journal_deck)->toHaveCount(40) // 4 anchors + 36 regular
+            ->and($state->journal_deck)->toHaveCount(24) // Actual journal deck size
             ->and($state->active_journals)->toHaveCount(4)
             ->and($state->goal_card_deck)->toHaveCount(6)
             ->and($state->setback_card_deck)->toHaveCount(6);

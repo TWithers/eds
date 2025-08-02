@@ -21,7 +21,7 @@ return new class extends Migration
             $table->timestamps();
 
             $table->foreign('game_id')->references('id')->on('games')->onDelete('cascade');
-            $table->unique(['game_id', 'zone', 'depth']);
+            $table->unique(['game_id', 'column', 'depth']);
         });
     }
 
