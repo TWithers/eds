@@ -5,11 +5,10 @@ namespace App\Events\Setup;
 use App\Enums\GamePhases;
 use App\Enums\Reward;
 use App\Enums\TurnPhases;
-use App\Events\Phase2\VesselMoved;
+use App\Events\Phase2\RoundStarted;
 use App\Events\PlayerRewarded;
 use App\Models\Game;
 use App\States\GameState;
-use App\States\PlayerState;
 use Thunk\Verbs\Attributes\Autodiscovery\StateId;
 use Thunk\Verbs\Event;
 
@@ -44,13 +43,12 @@ class GameStarted extends Event
         // Mark game as started
         $state->game_phase = GamePhases::InProgress;
 
-        // Initialize game progression
-        $state->current_round = 1;
-        $state->turn_phase = TurnPhases::Preparation;
+        // Initialize game progression (round will be set by RoundStarted)
+        $state->current_round = 0; // Start at 0, RoundStarted will increment to 1
 
         shuffle($state->player_ids); // Randomize player order
 
-        // Set wave marker to first player
+        // Initial wave marker setup (will be reset by RoundStarted)
         $state->wave_marker_position = 0;
         $state->current_player_index = 0;
         $state->current_player_id = $state->player_ids[0];
@@ -62,7 +60,7 @@ class GameStarted extends Event
 
         $game = Game::with('players')->findOrFail($this->game_id);
 
-        $game->current_round = 1;
+        $game->current_round = 0; // Will be incremented by RoundStarted
         $game->status = GamePhases::InProgress;
         $game->current_phase = TurnPhases::Preparation;
         $game->save();
@@ -87,5 +85,8 @@ class GameStarted extends Event
                 rewards: [Reward::Ingenuity],
             );
         }
+
+        // Start the first round
+        RoundStarted::fire(game_id: $this->game_id);
     }
 }
