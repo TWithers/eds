@@ -14,6 +14,9 @@ enum Action: string
 
     case Journal = 'journal';
 
+    // Unique Specialist Actions
+    case CopyAnotherSpecialist = 'copy';
+
     // Journal Actions
     case DoubleDive = 'double_dive';
     case TravelExtra = 'travel_extra';

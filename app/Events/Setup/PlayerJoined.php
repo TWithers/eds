@@ -68,9 +68,11 @@ class PlayerJoined extends Event
         ray("Player {$this->player_id} receives their starting gear: one promoted specialist and their 3 vessels");
 
         $state->specialists[] = ['id' => $this->teamLeaderId, 'specialist_id' => 0, 'promoted' => true, 'activated' => true];
+        $toLaunch = Str::uuid7()->toString();
+        $state->vessels[$toLaunch] = ['ocean_board_id' => null];
         $state->vessels[Str::uuid7()->toString()] = ['ocean_board_id' => null];
         $state->vessels[Str::uuid7()->toString()] = ['ocean_board_id' => null];
-        $state->vessels[Str::uuid7()->toString()] = ['ocean_board_id' => null];
+        $state->vessel_to_launch = $toLaunch;
     }
 
     public function handle(): void

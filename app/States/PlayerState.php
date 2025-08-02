@@ -2,13 +2,13 @@
 
 namespace App\States;
 
+use App\Enums\PlayerTurnPhases;
 use App\Enums\Reward;
-use Illuminate\Support\Collection;
 use Thunk\Verbs\State;
 
 class PlayerState extends State
 {
-    public bool $is_active = false;
+    public PlayerTurnPhases $player_turn_phase = PlayerTurnPhases::Recruitment;
 
     // Player Attributes (Track Levels)
     public int $reputation = 0;
@@ -17,7 +17,7 @@ class PlayerState extends State
 
     public int $coordination = 0;
 
-    public int $ingenuity = 0;
+    public int $ingenuity = -1;
 
     // Resources
     public int $research = 0;
@@ -46,6 +46,8 @@ class PlayerState extends State
     // Vessel Management
     public array $vessels = [];
 
+    public ?string $vessel_to_launch = null;
+
     public function grantReward(Reward $reward): void
     {
         switch ($reward) {
@@ -54,18 +56,60 @@ class PlayerState extends State
                 break;
             case Reward::Research:
                 $this->research += 1;
+                if ($this->research > 10) {
+                    $this->research = 10; // Cap research at 10
+                }
                 break;
             case Reward::Reputation:
                 $this->reputation += 1;
+
+                if ($this->reputation === 13) {
+                    $this->reputation = 10; // Circles back to 10 if it exceeds 12
+                }
+
+                if ($this->reputation === 10) {
+                    $this->unused_impact_tokens += 1;
+                }
                 break;
             case Reward::Inspiration:
                 $this->inspiration += 1;
+
+                if ($this->inspiration === 13) {
+                    $this->inspiration = 10; // Circles back to 10 if it exceeds 12
+                }
+
+                if ($this->inspiration === 10) {
+                    $this->unused_impact_tokens += 1;
+                }
                 break;
             case Reward::Coordination:
                 $this->coordination += 1;
+
+                if ($this->coordination === 13) {
+                    $this->coordination = 10; // Circles back to 10 if it exceeds 12
+                }
+
+                if ($this->coordination === 10) {
+                    $this->unused_impact_tokens += 1;
+                }
                 break;
             case Reward::Ingenuity:
                 $this->ingenuity += 1;
+
+                if (in_array($this->ingenuity, [0, 2, 8])) {
+                    // find the first vessel that is not launched
+                    $this->vessel_to_launch = array_key_first(
+                        array_filter($this->vessels, fn ($vessel) => ! $vessel['ocean_board_id'])
+                    );
+                }
+
+                if ($this->ingenuity === 13) {
+                    $this->ingenuity = 10; // Circles back to 10 if it exceeds 12
+                }
+
+                if ($this->ingenuity === 10) {
+                    $this->unused_impact_tokens += 1;
+                }
                 break;
             case Reward::Impact:
                 $this->unused_impact_tokens += 1;

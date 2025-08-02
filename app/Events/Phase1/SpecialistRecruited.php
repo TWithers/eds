@@ -2,6 +2,7 @@
 
 namespace App\Events\Phase1;
 
+use App\Enums\PlayerTurnPhases;
 use App\Enums\TurnPhases;
 use App\Events\PlayerRewarded;
 use App\Models\DefaultSpecialist;
@@ -42,6 +43,8 @@ class SpecialistRecruited extends Event
             'Specialists can only be recruited during the preparation phase'
         );
 
+        assert($playerState->player_turn_phase === PlayerTurnPhases::Recruitment, 'Player must be in the recruitment phase to recruit specialists');
+
         assert(
             count($playerState->specialists) === $gameState->current_round,
             'Player must have the same number of specialists as the current round'
@@ -75,6 +78,8 @@ class SpecialistRecruited extends Event
         $gameState->specialist_tray = array_values(
             array_filter($gameState->specialist_tray, fn ($id) => $id !== $this->specialistId)
         );
+
+        $playerState->player_turn_phase = PlayerTurnPhases::Effort;
     }
 
     public function handle(): void

@@ -16,13 +16,15 @@ class GameState extends State
     // Game Progress
     public int $current_round = 0;
 
+    public int $current_player_index = 0;
+
     public ?string $current_player_id = null;
 
     public array $player_ids = [];
 
     public int $player_count = 0;
 
-    public ?int $wave_marker_position = null;
+    public ?int $wave_marker_position = 0;
 
     public array $journal_deck = [];
 
