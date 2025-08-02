@@ -11,7 +11,6 @@ describe('Game Model', function () {
         $game = Game::factory()->create();
         
         expect($game->id)->toBeString()
-            ->and($game->mission)->toBeInt()
             ->and($game->mode)->toBeString()
             ->and($game->max_players)->toBeInt()
             ->and($game->status)->toBeInstanceOf(GamePhases::class)
@@ -32,9 +31,9 @@ describe('Game Model', function () {
     });
 
     test('it casts status to GamePhases enum', function () {
-        $game = Game::factory()->create(['status' => 'creation']);
+        $game = Game::factory()->create(['status' => 'setup']);
         
-        expect($game->status)->toBe(GamePhases::Creation);
+        expect($game->status)->toBe(GamePhases::Setup);
     });
 
     test('it casts current_phase to TurnPhases enum', function () {
@@ -53,19 +52,19 @@ describe('Game Model', function () {
     });
 
     test('it has mission attribute accessor', function () {
-        $game = Game::factory()->create(['mission' => 5]);
+        $game = Game::factory()->create(['mission' => 1]);
         
         expect($game->mission)->toBeObject() // Should return mission class instance
-            ->and(get_class($game->mission))->toContain('Mission5');
+            ->and(get_class($game->mission))->toContain('Mission1');
     });
 
     test('it tracks current round progress', function () {
         $game = Game::factory()->create([
             'current_round' => 3,
-            'status' => 'in_progress'
+            'status' => 'playing'
         ]);
         
         expect($game->current_round)->toBe(3)
-            ->and($game->status)->toBe(GamePhases::InProgress);
+            ->and($game->status)->toBe(GamePhases::Playing);
     });
 });

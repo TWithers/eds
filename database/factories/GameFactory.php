@@ -17,12 +17,12 @@ class GameFactory extends Factory
     public function definition(): array
     {
         return [
-            'mission' => 1, // Default to Mission 1
-            'current_players' => 1,
+            'mission' => 1, // Default to mission 1 to avoid missing mission class issues
+            'mode' => 'co-op',
+            'max_players' => 4,
             'status' => 'setup',
-            'current_round' => 1,
+            'current_round' => 0,
             'current_phase' => 'preparation',
-            'current_player_id' => null,
         ];
     }
 
@@ -30,6 +30,7 @@ class GameFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'status' => 'playing',
+            'current_round' => $this->faker->numberBetween(1, 6),
         ]);
     }
 
@@ -38,20 +39,31 @@ class GameFactory extends Factory
         return $this->state(fn (array $attributes) => [
             'status' => 'completed',
             'current_round' => 6,
+            'ended_at' => $this->faker->dateTimeBetween('-1 month', 'now'),
         ]);
     }
 
     public function solo(): static
     {
         return $this->state(fn (array $attributes) => [
-            'current_players' => 1,
+            'mode' => 'solo',
+            'max_players' => 1,
         ]);
     }
 
-    public function multiplayer(int $playerCount = 4): static
+    public function coop(int $maxPlayers = 4): static
     {
         return $this->state(fn (array $attributes) => [
-            'current_players' => $playerCount,
+            'mode' => 'co-op',
+            'max_players' => $maxPlayers,
+        ]);
+    }
+
+    public function competitive(int $maxPlayers = 4): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'mode' => 'competitive',
+            'max_players' => $maxPlayers,
         ]);
     }
 }

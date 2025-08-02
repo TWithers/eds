@@ -18,14 +18,14 @@ class GamePlayerFactory extends Factory
     {
         return [
             'player_color' => $this->faker->randomElement(['red', 'blue', 'yellow', 'purple']),
-            'turn_order' => 1,
+            'turn_order' => $this->faker->numberBetween(1, 4),
             'is_active' => true,
             'staging_discs' => 0,
             'research' => 0,
             'reputation' => 0,
             'coordination' => 0,
             'inspiration' => 0,
-            'ingenuity' => 0,
+            'ingenuity' => -1, // Players start with -1 ingenuity
             'dive_token_id' => null,
         ];
     }

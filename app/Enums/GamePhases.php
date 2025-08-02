@@ -8,9 +8,9 @@ enum GamePhases: string
 
     case Setup = 'setup';
 
-    case InProgress = 'in_progress';
+    case Playing = 'playing';
 
-    case Scoring = 'scoring';
+    case Completed = 'completed';
 
-    case End = 'end';
+    case Abandoned = 'abandoned';
 }
