@@ -65,9 +65,11 @@ class PlayerJoined extends Event
 
     public function applyToPlayerState(PlayerState $state): void
     {
-        ray("Player {$this->player_id} receives their starting gear: one promoted specialist and their first vessel");
+        ray("Player {$this->player_id} receives their starting gear: one promoted specialist and their 3 vessels");
 
         $state->specialists[] = ['id' => $this->teamLeaderId, 'specialist_id' => 0, 'promoted' => true, 'activated' => true];
+        $state->vessels[Str::uuid7()->toString()] = ['ocean_board_id' => null];
+        $state->vessels[Str::uuid7()->toString()] = ['ocean_board_id' => null];
         $state->vessels[Str::uuid7()->toString()] = ['ocean_board_id' => null];
     }
 

@@ -14,6 +14,7 @@
         "hirethunk/verbs": "^0.7.0",
         "inertiajs/inertia-laravel": "^2.0",
         "laravel/framework": "^12.0",
+        "laravel/prompts": "^0.3.6",
         "laravel/tinker": "^2.10.1",
         "laravel/workos": "^0.1.0",
         "livewire/flux-pro": "^2.2",

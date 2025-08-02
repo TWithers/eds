@@ -2,7 +2,6 @@
 
 namespace App\Events\Phase1;
 
-use App\Enums\Reward;
 use App\Enums\TurnPhases;
 use App\Events\PlayerRewarded;
 use App\Models\DefaultSpecialist;
@@ -17,6 +16,7 @@ use Thunk\Verbs\Facades\Verbs;
 class SpecialistRecruited extends Event
 {
     protected ?DefaultSpecialist $specialist = null;
+
     public function __construct(
         #[StateId(GameState::class)]
         public string $game_id,
@@ -96,21 +96,19 @@ class SpecialistRecruited extends Event
     {
         $specialistData = $this->getSpecialistData();
 
-        if (! empty($specialistData['bonuses'])) {
-            $bonuses = array_map(fn ($bonus) => Reward::from($bonus), $specialistData['bonuses']);
-
-            ray("Specialist {$this->specialistId} brings welcome bonuses: ".implode(', ', $specialistData['bonuses']).' - what a valuable addition to the crew!');
+        if (! empty($specialistData->bonuses)) {
+            ray("Specialist {$this->specialistId} brings welcome bonuses: ".$specialistData->bonuses->map(fn ($r) => $r->value)->join(', ').' - what a valuable addition to the crew!');
 
             PlayerRewarded::fire(
                 player_id: $this->player_id,
-                rewards: $bonuses
+                rewards: $specialistData->bonuses->toArray(),
             );
         } else {
             ray("Specialist {$this->specialistId} joins the expedition - their expertise will prove invaluable!");
         }
     }
 
-    private function getSpecialistData(): array
+    private function getSpecialistData(): DefaultSpecialist
     {
         $this->specialist ??= DefaultSpecialist::find($this->specialistId);
 
