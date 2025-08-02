@@ -10,7 +10,7 @@ use Illuminate\Support\Collection;
 
 class Mission
 {
-    public readonly OceanBoard $deploymentZone;
+    public ?OceanBoard $deploymentZone = null;
 
     public function __construct(
         public readonly int $id,

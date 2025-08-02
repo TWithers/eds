@@ -4,6 +4,7 @@ namespace App\States;
 
 use App\Enums\GamePhases;
 use App\Enums\TurnPhases;
+use App\States\Factories\GameStateFactory;
 use Thunk\Verbs\State;
 
 class GameState extends State
@@ -47,6 +48,11 @@ class GameState extends State
     public array $ocean_board_ids = [];
 
     public array $drawn_items = [];
+
+    public static function newFactory(): GameStateFactory
+    {
+        return new GameStateFactory();
+    }
 
     public function drawFromDeck(string $deckName, int $count = 1): array
     {

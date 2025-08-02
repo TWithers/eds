@@ -25,7 +25,7 @@ class RoundStarted extends Event
     {
         ray("Validating round start for game {$this->game_id} - checking round progression");
 
-        assert($state->game_phase->value === 'in_progress', 'Game must be in progress to start a new round');
+        assert($state->game_phase->value === 'playing', 'Game must be playing to start a new round');
 
         $maxRounds = $this->game->mode === 'solo' ? 7 : 6;
         assert($state->current_round < $maxRounds, "Cannot start round beyond maximum ({$maxRounds} for {$this->game->mode} mode)");

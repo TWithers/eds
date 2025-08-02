@@ -14,11 +14,11 @@ use App\States\GameState;
 describe('Event Integration Tests', function () {
     test('it persists events to database correctly', function () {
         // Create game and verify database persistence
-        $gameEvent = GameCreated::fire(mission: 2, mode: 'co-op', max_players: 4);
+        $gameEvent = GameCreated::fire(mission: 1, mode: 'co-op', max_players: 4);
         
         $game = Game::find($gameEvent->game_id);
         expect($game)->not->toBeNull()
-            ->and($game->mission)->toBe(2)
+            ->and($game->mission)->toBeInstanceOf(\App\Missions\Mission1::class)
             ->and($game->mode)->toBe('co-op')
             ->and($game->max_players)->toBe(4);
     });
@@ -30,7 +30,7 @@ describe('Event Integration Tests', function () {
         PlayerJoined::fire(
             game_id: $gameEvent->game_id,
             user_id: $user->id,
-            player_color: 'blue'
+            player_color: 'purple'
         );
         
         $gamePlayer = GamePlayer::where('game_id', $gameEvent->game_id)
@@ -38,7 +38,7 @@ describe('Event Integration Tests', function () {
             ->first();
             
         expect($gamePlayer)->not->toBeNull()
-            ->and($gamePlayer->player_color)->toBe('blue');
+            ->and($gamePlayer->player_color)->toBe('purple');
     });
 
     test('it updates game status when started', function () {
@@ -48,7 +48,7 @@ describe('Event Integration Tests', function () {
         PlayerJoined::fire(
             game_id: $gameEvent->game_id,
             user_id: $user->id,
-            player_color: 'blue'
+            player_color: 'purple'
         );
         
         $user2 = User::factory()->create();
@@ -61,17 +61,17 @@ describe('Event Integration Tests', function () {
         GameStarted::fire(game_id: $gameEvent->game_id);
         
         $game = Game::find($gameEvent->game_id);
-        expect($game->status->value)->toBe('in_progress')
+        expect($game->status->value)->toBe('playing')
             ->and($game->current_round)->toBe(1);
     });
 
     test('it maintains consistency between events and database', function () {
         // Setup game with events
-        $gameEvent = GameCreated::fire();
+        $gameEvent = GameCreated::fire(mode: 'co-op', max_players: 4);
         $user1 = User::factory()->create();
         $user2 = User::factory()->create();
         
-        PlayerJoined::fire(game_id: $gameEvent->game_id, user_id: $user1->id, player_color: 'blue');
+        PlayerJoined::fire(game_id: $gameEvent->game_id, user_id: $user1->id, player_color: 'purple');
         PlayerJoined::fire(game_id: $gameEvent->game_id, user_id: $user2->id, player_color: 'red');
         GameStarted::fire(game_id: $gameEvent->game_id);
         
@@ -93,10 +93,10 @@ describe('Event Integration Tests', function () {
         $gameEvent = GameCreated::fire();
         $user = User::factory()->create();
         
-        PlayerJoined::fire(
+        $playerEvent = PlayerJoined::fire(
             game_id: $gameEvent->game_id,
             user_id: $user->id,
-            player_color: 'blue'
+            player_color: 'purple'
         );
         
         GameStarted::fire(game_id: $gameEvent->game_id);
@@ -105,15 +105,15 @@ describe('Event Integration Tests', function () {
         $gameState = GameState::load($gameEvent->game_id);
         
         expect($gameState->player_count)->toBe(1)
-            ->and($gameState->player_ids)->toContain($user->id)
+            ->and($gameState->player_ids)->toContain($playerEvent->player_id)
             ->and($gameState->current_round)->toBe(1);
     });
 
     test('it fires goal and setback events correctly during rounds', function () {
-        $gameEvent = GameCreated::fire(mode: 'co-op');
+        $gameEvent = GameCreated::fire(mode: 'solo', max_players: 1);
         $user = User::factory()->create();
         
-        PlayerJoined::fire(game_id: $gameEvent->game_id, user_id: $user->id, player_color: 'blue');
+        PlayerJoined::fire(game_id: $gameEvent->game_id, user_id: $user->id, player_color: 'purple');
         GameStarted::fire(game_id: $gameEvent->game_id);
         
         $gameState = GameState::load($gameEvent->game_id);

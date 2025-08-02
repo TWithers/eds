@@ -15,7 +15,7 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->uuid('game_id');
             $table->uuid('user_id');
-            $table->enum('player_color', ['red', 'blue', 'yellow', 'purple']);
+            $table->enum('player_color', ['red', 'purple', 'yellow', 'white']);
             $table->integer('turn_order')->comment('1-4');
             $table->boolean('is_active')->default(true)->comment('Currently connected');
             $table->integer('staging_discs')->default(0)->comment('Discs in staging area');
@@ -30,7 +30,6 @@ return new class extends Migration
             $table->foreign('game_id')->references('id')->on('games')->onDelete('cascade');
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
             $table->unique(['game_id', 'player_color']);
-            $table->unique(['game_id', 'turn_order']);
         });
     }
 

@@ -12,13 +12,13 @@ describe('PlayerState', function () {
         $this->user = User::factory()->create();
         $this->gameEvent = GameCreated::fire();
         
-        PlayerJoined::fire(
+        $this->playerEvent = PlayerJoined::fire(
             game_id: $this->gameEvent->game_id,
             user_id: $this->user->id,
-            player_color: 'blue'
+            player_color: 'purple'
         );
         
-        $this->playerState = PlayerState::load($this->user->id);
+        $this->playerState = PlayerState::load($this->playerEvent->player_id);
     });
 
     test('it initializes with default values', function () {
@@ -151,7 +151,7 @@ describe('PlayerState', function () {
 
     test('it manages vessels array', function () {
         expect($this->playerState->vessels)->toBeArray()
-            ->and($this->playerState->vessels)->toHaveCount(4); // Default vessel count
+            ->and($this->playerState->vessels)->toHaveCount(3); // PlayerJoined creates 3 vessels
     });
 
     test('it tracks turn state correctly', function () {

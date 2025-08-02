@@ -18,13 +18,13 @@ describe('GameStarted Event', function () {
         $this->gameEvent = GameCreated::fire(mode: 'co-op', max_players: 4);
         $this->gameId = $this->gameEvent->game_id;
         
-        PlayerJoined::fire(
+        $this->player1Event = PlayerJoined::fire(
             game_id: $this->gameId,
             user_id: $this->user1->id,
-            player_color: 'blue'
+            player_color: 'purple'
         );
         
-        PlayerJoined::fire(
+        $this->player2Event = PlayerJoined::fire(
             game_id: $this->gameId,
             user_id: $this->user2->id,
             player_color: 'red'
@@ -36,7 +36,7 @@ describe('GameStarted Event', function () {
 
         $gameState = GameState::load($this->gameId);
 
-        expect($gameState->game_phase)->toBe(GamePhases::InProgress)
+        expect($gameState->game_phase)->toBe(GamePhases::Playing)
             ->and($gameState->current_round)->toBe(1) // RoundStarted increments from 0 to 1
             ->and($gameState->turn_phase)->toBe(TurnPhases::Preparation)
             ->and($gameState->wave_marker_position)->toBe(0)
@@ -50,15 +50,15 @@ describe('GameStarted Event', function () {
         $gameState = GameState::load($this->gameId);
 
         expect($gameState->player_ids)->toHaveCount(2)
-            ->and($gameState->player_ids)->toContain($this->user1->id)
-            ->and($gameState->player_ids)->toContain($this->user2->id);
+            ->and($gameState->player_ids)->toContain($this->player1Event->player_id)
+            ->and($gameState->player_ids)->toContain($this->player2Event->player_id);
     });
 
     test('it resets all players to recruitment phase via RoundStarted', function () {
         GameStarted::fire(game_id: $this->gameId);
 
-        $player1State = PlayerState::load($this->user1->id);
-        $player2State = PlayerState::load($this->user2->id);
+        $player1State = PlayerState::load($this->player1Event->player_id);
+        $player2State = PlayerState::load($this->player2Event->player_id);
 
         expect($player1State->player_turn_phase)->toBe(PlayerTurnPhases::Recruitment)
             ->and($player1State->has_passed)->toBeFalse()
@@ -86,19 +86,21 @@ describe('GameStarted Event', function () {
         PlayerJoined::fire(
             game_id: $soloGameEvent->game_id,
             user_id: $this->user1->id,
-            player_color: 'blue'
+            player_color: 'purple'
         );
 
-        expect(fn () => GameStarted::fire(game_id: $soloGameEvent->game_id))
-            ->not->toThrow();
+        GameStarted::fire(game_id: $soloGameEvent->game_id);
+        
+        // Should complete without errors
+        expect(true)->toBeTrue();
     });
 
     test('it awards initial ingenuity to all players', function () {
         // Players start with -1 ingenuity, GameStarted should award +1
         GameStarted::fire(game_id: $this->gameId);
 
-        $player1State = PlayerState::load($this->user1->id);
-        $player2State = PlayerState::load($this->user2->id);
+        $player1State = PlayerState::load($this->player1Event->player_id);
+        $player2State = PlayerState::load($this->player2Event->player_id);
 
         expect($player1State->ingenuity)->toBe(0) // -1 + 1
             ->and($player2State->ingenuity)->toBe(0);

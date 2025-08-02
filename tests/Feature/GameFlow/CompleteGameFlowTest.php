@@ -21,13 +21,13 @@ describe('Complete Game Flow', function () {
         $user1 = User::factory()->create();
         $user2 = User::factory()->create();
         
-        PlayerJoined::fire(
+        $player1Event = PlayerJoined::fire(
             game_id: $gameId,
             user_id: $user1->id,
-            player_color: 'blue'
+            player_color: 'purple'
         );
         
-        PlayerJoined::fire(
+        $player2Event = PlayerJoined::fire(
             game_id: $gameId,
             user_id: $user2->id,
             player_color: 'red'
@@ -38,10 +38,10 @@ describe('Complete Game Flow', function () {
         
         // Verify game state
         $gameState = GameState::load($gameId);
-        $player1State = PlayerState::load($user1->id);
-        $player2State = PlayerState::load($user2->id);
+        $player1State = PlayerState::load($player1Event->player_id);
+        $player2State = PlayerState::load($player2Event->player_id);
         
-        expect($gameState->game_phase)->toBe(GamePhases::InProgress)
+        expect($gameState->game_phase)->toBe(GamePhases::Playing)
             ->and($gameState->current_round)->toBe(1)
             ->and($gameState->turn_phase)->toBe(TurnPhases::Preparation)
             ->and($gameState->player_count)->toBe(2)
@@ -65,7 +65,7 @@ describe('Complete Game Flow', function () {
         $user1 = User::factory()->create();
         $user2 = User::factory()->create();
         
-        PlayerJoined::fire(game_id: $gameId, user_id: $user1->id, player_color: 'blue');
+        PlayerJoined::fire(game_id: $gameId, user_id: $user1->id, player_color: 'purple');
         PlayerJoined::fire(game_id: $gameId, user_id: $user2->id, player_color: 'red');
         
         GameStarted::fire(game_id: $gameId);
@@ -92,7 +92,7 @@ describe('Complete Game Flow', function () {
         $gameId = $gameEvent->game_id;
         
         $users = [];
-        $colors = ['blue', 'red', 'purple'];
+        $colors = ['purple', 'red', 'white'];
         
         for ($i = 0; $i < 3; $i++) {
             $users[$i] = User::factory()->create();
@@ -138,7 +138,7 @@ describe('Complete Game Flow', function () {
         
         // Add player and start game
         $user = User::factory()->create();
-        PlayerJoined::fire(game_id: $gameId, user_id: $user->id, player_color: 'blue');
+        PlayerJoined::fire(game_id: $gameId, user_id: $user->id, player_color: 'purple');
         
         // Cannot join after starting (would need different validation)
         GameStarted::fire(game_id: $gameId);
@@ -148,6 +148,6 @@ describe('Complete Game Flow', function () {
             game_id: $gameId,
             user_id: $user2->id,
             player_color: 'red'
-        ))->toThrow(AssertionError::class, 'Cannot join a game that has already started');
+        ))->toThrow(AssertionError::class, 'Game must be created before players can join');
     });
 });

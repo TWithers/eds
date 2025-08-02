@@ -18,13 +18,13 @@ describe('RoundStarted Event', function () {
         $this->gameEvent = GameCreated::fire(mode: 'co-op', max_players: 4);
         $this->gameId = $this->gameEvent->game_id;
         
-        PlayerJoined::fire(
+        $this->player1Event = PlayerJoined::fire(
             game_id: $this->gameId,
             user_id: $this->user1->id,
-            player_color: 'blue'
+            player_color: 'purple'
         );
         
-        PlayerJoined::fire(
+        $this->player2Event = PlayerJoined::fire(
             game_id: $this->gameId,
             user_id: $this->user2->id,
             player_color: 'red'
@@ -54,8 +54,8 @@ describe('RoundStarted Event', function () {
         $gameState = GameState::load($this->gameId);
         $playerCount = count($gameState->player_ids);
         
-        // Test wave marker position for multiple rounds
-        for ($round = 1; $round <= 3; $round++) {
+        // Test wave marker position for multiple rounds (game already started in round 1)
+        for ($round = 2; $round <= 4; $round++) {
             RoundStarted::fire(game_id: $this->gameId);
             
             $gameState = GameState::load($this->gameId);
@@ -69,14 +69,14 @@ describe('RoundStarted Event', function () {
 
     test('it resets all player turn phases to recruitment', function () {
         // Simulate players being in different phases
-        $player1State = PlayerState::load($this->user1->id);
+        $player1State = PlayerState::load($this->player1Event->player_id);
         $player1State->player_turn_phase = PlayerTurnPhases::Effort;
         $player1State->has_passed = true;
 
         RoundStarted::fire(game_id: $this->gameId);
 
-        $player1State = PlayerState::load($this->user1->id);
-        $player2State = PlayerState::load($this->user2->id);
+        $player1State = PlayerState::load($this->player1Event->player_id);
+        $player2State = PlayerState::load($this->player2Event->player_id);
 
         expect($player1State->player_turn_phase)->toBe(PlayerTurnPhases::Recruitment)
             ->and($player1State->has_passed)->toBeFalse()
@@ -121,15 +121,15 @@ describe('RoundStarted Event', function () {
     test('it draws setback cards in rounds 4-7 for solo mode', function () {
         // Create solo game
         $soloGameEvent = GameCreated::fire(mode: 'solo', max_players: 1);
-        PlayerJoined::fire(
+        $soloPlayerEvent = PlayerJoined::fire(
             game_id: $soloGameEvent->game_id,
             user_id: $this->user1->id,
-            player_color: 'blue'
+            player_color: 'purple'
         );
         GameStarted::fire(game_id: $soloGameEvent->game_id);
         
-        // Advance to round 7
-        for ($i = 1; $i <= 6; $i++) {
+        // Advance to round 6 (game already started in round 1)
+        for ($i = 1; $i <= 5; $i++) {
             RoundStarted::fire(game_id: $soloGameEvent->game_id);
         }
         
@@ -157,10 +157,10 @@ describe('RoundStarted Event', function () {
     test('it validates max rounds for solo mode', function () {
         // Create solo game and advance to round 7
         $soloGameEvent = GameCreated::fire(mode: 'solo', max_players: 1);
-        PlayerJoined::fire(
+        $soloPlayerEvent = PlayerJoined::fire(
             game_id: $soloGameEvent->game_id,
             user_id: $this->user1->id,
-            player_color: 'blue'
+            player_color: 'purple'
         );
         GameStarted::fire(game_id: $soloGameEvent->game_id);
         

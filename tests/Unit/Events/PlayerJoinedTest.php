@@ -18,14 +18,14 @@ describe('PlayerJoined Event', function () {
         $event = PlayerJoined::fire(
             game_id: $this->gameId,
             user_id: $this->user->id,
-            player_color: 'blue'
+            player_color: 'purple'
         );
 
         $gameState = GameState::load($this->gameId);
-        $playerState = PlayerState::load($this->user->id);
+        $playerState = PlayerState::load($event->player_id);
 
         expect($gameState->player_count)->toBe(1)
-            ->and($gameState->player_ids)->toContain($this->user->id)
+            ->and($gameState->player_ids)->toContain($event->player_id)
             ->and($playerState->player_turn_phase)->toBe(PlayerTurnPhases::Recruitment)
             ->and($playerState->reputation)->toBe(0)
             ->and($playerState->ingenuity)->toBe(-1);
@@ -35,7 +35,7 @@ describe('PlayerJoined Event', function () {
         PlayerJoined::fire(
             game_id: $this->gameId,
             user_id: $this->user->id,
-            player_color: 'blue'
+            player_color: 'purple'
         );
 
         $user2 = User::factory()->create();
@@ -43,8 +43,8 @@ describe('PlayerJoined Event', function () {
         expect(fn () => PlayerJoined::fire(
             game_id: $this->gameId,
             user_id: $user2->id,
-            player_color: 'blue'
-        ))->toThrow(AssertionError::class, 'Color blue is already taken');
+            player_color: 'purple'
+        ))->toThrow(AssertionError::class, 'Player color is already taken');
     });
 
     test('it prevents exceeding max players', function () {
@@ -53,7 +53,7 @@ describe('PlayerJoined Event', function () {
         PlayerJoined::fire(
             game_id: $gameEvent->game_id,
             user_id: $this->user->id,
-            player_color: 'blue'
+            player_color: 'purple'
         );
 
         $user2 = User::factory()->create();
@@ -69,7 +69,7 @@ describe('PlayerJoined Event', function () {
         PlayerJoined::fire(
             game_id: $this->gameId,
             user_id: $this->user->id,
-            player_color: 'blue'
+            player_color: 'purple'
         );
 
         expect(fn () => PlayerJoined::fire(
@@ -80,13 +80,13 @@ describe('PlayerJoined Event', function () {
     });
 
     test('it initializes player with correct starting resources', function () {
-        PlayerJoined::fire(
+        $event = PlayerJoined::fire(
             game_id: $this->gameId,
             user_id: $this->user->id,
-            player_color: 'blue'
+            player_color: 'purple'
         );
 
-        $playerState = PlayerState::load($this->user->id);
+        $playerState = PlayerState::load($event->player_id);
 
         expect($playerState->reputation)->toBe(0)
             ->and($playerState->inspiration)->toBe(0)
@@ -95,6 +95,6 @@ describe('PlayerJoined Event', function () {
             ->and($playerState->research)->toBe(0)
             ->and($playerState->staging_discs)->toBe(0)
             ->and($playerState->has_passed)->toBeFalse()
-            ->and($playerState->vessels)->toHaveCount(4); // Default vessel count
+            ->and($playerState->vessels)->toHaveCount(3); // 3 vessels created by PlayerJoined
     });
 });

@@ -65,36 +65,40 @@ describe('GameState', function () {
     test('it updates player tracking when players join', function () {
         $user = User::factory()->create();
         
-        PlayerJoined::fire(
+        $event = PlayerJoined::fire(
             game_id: $this->gameId,
             user_id: $user->id,
-            player_color: 'blue'
+            player_color: 'purple'
         );
         
         $gameState = GameState::load($this->gameId);
         
         expect($gameState->player_count)->toBe(1)
-            ->and($gameState->player_ids)->toContain($user->id);
+            ->and($gameState->player_ids)->toContain($event->player_id);
     });
 
     test('it maintains wave marker position within player bounds', function () {
+        // Create a multi-player game
+        $multiGameEvent = GameCreated::fire(mode: 'co-op', max_players: 4);
+        $multiGameId = $multiGameEvent->game_id;
+        
         // Add players
         $user1 = User::factory()->create();
         $user2 = User::factory()->create();
         
         PlayerJoined::fire(
-            game_id: $this->gameId,
+            game_id: $multiGameId,
             user_id: $user1->id,
-            player_color: 'blue'
+            player_color: 'purple'
         );
         
         PlayerJoined::fire(
-            game_id: $this->gameId,
+            game_id: $multiGameId,
             user_id: $user2->id,
             player_color: 'red'
         );
         
-        $gameState = GameState::load($this->gameId);
+        $gameState = GameState::load($multiGameId);
         
         // Simulate wave marker cycling
         $gameState->wave_marker_position = 0;

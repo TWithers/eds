@@ -41,7 +41,7 @@ class GameStarted extends Event
         ray("Game {$this->game_id} officially begins! Players are shuffled into turn order and the wave marker is positioned");
 
         // Mark game as started
-        $state->game_phase = GamePhases::InProgress;
+        $state->game_phase = GamePhases::Playing;
 
         // Initialize game progression (round will be set by RoundStarted)
         $state->current_round = 0; // Start at 0, RoundStarted will increment to 1
@@ -61,7 +61,7 @@ class GameStarted extends Event
         $game = Game::with('players')->findOrFail($this->game_id);
 
         $game->current_round = 0; // Will be incremented by RoundStarted
-        $game->status = GamePhases::InProgress;
+        $game->status = GamePhases::Playing;
         $game->current_phase = TurnPhases::Preparation;
         $game->save();
 

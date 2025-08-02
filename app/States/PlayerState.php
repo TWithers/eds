@@ -4,6 +4,7 @@ namespace App\States;
 
 use App\Enums\PlayerTurnPhases;
 use App\Enums\Reward;
+use App\States\Factories\PlayerStateFactory;
 use Thunk\Verbs\State;
 
 class PlayerState extends State
@@ -47,6 +48,11 @@ class PlayerState extends State
     public array $vessels = [];
 
     public ?string $vessel_to_launch = null;
+
+    public static function newFactory(): PlayerStateFactory
+    {
+        return new PlayerStateFactory();
+    }
 
     public function grantReward(Reward $reward): void
     {

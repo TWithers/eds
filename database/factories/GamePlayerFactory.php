@@ -17,7 +17,7 @@ class GamePlayerFactory extends Factory
     public function definition(): array
     {
         return [
-            'player_color' => $this->faker->randomElement(['red', 'blue', 'yellow', 'purple']),
+            'player_color' => $this->faker->randomElement(['red', 'purple', 'yellow', 'white']),
             'turn_order' => $this->faker->numberBetween(1, 4),
             'is_active' => true,
             'staging_discs' => 0,

@@ -3,6 +3,8 @@
 namespace App\Console\Commands;
 
 use App\Models\Game;
+use App\Models\DefaultGoalCard;
+use App\Models\DefaultSetBackCard;
 use App\States\GameState;
 use App\States\PlayerState;
 use Illuminate\Console\Command;
@@ -41,6 +43,8 @@ class GameView extends Command
         }
 
         $this->displayGameInfo($game, $gameState);
+        $this->displayGoalsAndSetbacks($gameState);
+        $this->displayVisibleJournals($gameState);
         $this->displayPlayerStats($game, $gameState);
 
         return self::SUCCESS;
@@ -68,6 +72,91 @@ class GameView extends Command
         ]);
     }
 
+    private function displayGoalsAndSetbacks(GameState $gameState): void
+    {
+        // Display current goals
+        if (!empty($gameState->active_goals)) {
+            info('🎯 Active Goals');
+            info('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+
+            $goalData = [];
+            foreach ($gameState->active_goals as $goalId) {
+                try {
+                    $goalCard = DefaultGoalCard::find($goalId);
+                    $goalName = $goalCard ? $goalCard->name : "Goal Card #$goalId";
+                    $goalData[] = [
+                        $goalId,
+                        $goalName,
+                        'Active'
+                    ];
+                } catch (\Exception $e) {
+                    $goalData[] = [
+                        $goalId,
+                        'Unknown Goal',
+                        'Error'
+                    ];
+                }
+            }
+
+            table(['ID', 'Goal', 'Status'], $goalData);
+        }
+
+        // Display current setbacks
+        if (!empty($gameState->active_setbacks)) {
+            info('⚠️ Active Setbacks');
+            info('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+
+            $setbackData = [];
+            foreach ($gameState->active_setbacks as $setbackId) {
+                try {
+                    $setbackCard = DefaultSetBackCard::find($setbackId);
+                    $setbackName = $setbackCard ? $setbackCard->name : "Setback Card #$setbackId";
+                    $setbackData[] = [
+                        $setbackId,
+                        $setbackName,
+                        'Active'
+                    ];
+                } catch (\Exception $e) {
+                    $setbackData[] = [
+                        $setbackId,
+                        'Unknown Setback',
+                        'Error'
+                    ];
+                }
+            }
+
+            table(['ID', 'Setback', 'Status'], $setbackData);
+        }
+    }
+
+    private function displayVisibleJournals(GameState $gameState): void
+    {
+        if (!empty($gameState->active_journals)) {
+            info('📰 Visible Journals');
+            info('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+
+            $journalData = [];
+            foreach ($gameState->active_journals as $journalId) {
+                try {
+                    // You can expand this to load actual journal data
+                    $journalData[] = [
+                        $journalId,
+                        "Journal #$journalId",
+                        'Visible'
+                    ];
+                } catch (\Exception $e) {
+                    $journalData[] = [
+                        $journalId,
+                        'Unknown Journal',
+                        'Error'
+                    ];
+                }
+            }
+
+            table(['ID', 'Journal', 'Status'], $journalData);
+        }
+    }
+
     private function displayPlayerStats(Game $game, GameState $gameState): void
     {
         info('📊 Expedition Crew Status');
@@ -86,6 +175,7 @@ class GameView extends Command
 
                 $playerData[] = [
                     $isCurrentPlayer.' '.($player->user->name ?? 'Unknown'),
+                    substr($player->id, 0, 8).'...',
                     ucfirst($player->player_color),
                     $playerState->reputation,
                     $playerState->inspiration,
@@ -100,6 +190,7 @@ class GameView extends Command
                 ray($e);
                 $playerData[] = [
                     $player->user->name ?? 'Unknown',
+                    substr($player->id, 0, 8).'...',
                     ucfirst($player->player_color),
                     'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A',
                 ];
@@ -108,6 +199,7 @@ class GameView extends Command
 
         table([
             'Player',
+            'Player ID',
             'Color',
             'Rep',
             'Insp',

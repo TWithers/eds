@@ -18,7 +18,7 @@ return new class extends Migration
             $table->integer('max_players')->comment('Max player count');
             $table->enum('status', ['setup', 'playing', 'completed', 'abandoned'])->default('setup');
             $table->integer('current_round')->comment('1-6 (1-7 for solo)')->default(0);
-            $table->enum('current_phase', ['preparation', 'staging'])->nullable()->comment('Current game phase');
+            $table->enum('current_phase', ['preparation', 'activation', 'turn_end'])->nullable()->comment('Current game phase');
             $table->timestamp('ended_at')->nullable();
             $table->timestamps();
             $table->json('game_state')->comment('Current phase state and context');
