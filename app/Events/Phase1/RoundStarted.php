@@ -1,11 +1,9 @@
 <?php
 
-namespace App\Events\Phase2;
+namespace App\Events\Phase1;
 
 use App\Enums\PlayerTurnPhases;
 use App\Enums\TurnPhases;
-use App\Events\Phase1\GoalDrawn;
-use App\Events\Phase1\SetbackDrawn;
 use App\Models\Game;
 use App\States\GameState;
 use App\States\PlayerState;
@@ -44,13 +42,13 @@ class RoundStarted extends Event
         $state->turn_phase = TurnPhases::Preparation;
 
         // Reset wave marker to first player
-        $state->wave_marker_position = 0;
-        $state->current_player_index = 0;
-        $state->current_player_id = $state->player_ids[0];
+        $state->wave_marker_position = ($state->current_round - 1) % count($state->player_ids);
+        $state->current_player_index = $state->wave_marker_position;
+        $state->current_player_id = $state->player_ids[$state->wave_marker_position];
 
         // Reset all player turn phases to recruitment
         foreach ($state->player_ids as $playerId) {
-            $playerState = $this->state(PlayerState::class, $playerId);
+            $playerState = PlayerState::load($playerId);
             $playerState->player_turn_phase = PlayerTurnPhases::Recruitment;
             $playerState->has_passed = false;
         }
@@ -70,7 +68,7 @@ class RoundStarted extends Event
 
         // Reset player database states
         foreach ($game->players as $player) {
-            $player->has_passed = false;
+            $player->is_active = $gameState->current_player_id === $player->id;
             $player->save();
         }
     }

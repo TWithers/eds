@@ -5,7 +5,7 @@ namespace App\Events\Setup;
 use App\Enums\GamePhases;
 use App\Enums\Reward;
 use App\Enums\TurnPhases;
-use App\Events\Phase2\RoundStarted;
+use App\Events\Phase1\RoundStarted;
 use App\Events\PlayerRewarded;
 use App\Models\Game;
 use App\States\GameState;
