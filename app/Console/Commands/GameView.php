@@ -46,6 +46,7 @@ class GameView extends Command
         $this->displayGoalsAndSetbacks($gameState);
         $this->displayVisibleJournals($gameState);
         $this->displayPlayerStats($game, $gameState);
+        $this->offerPlayerView($game);
 
         return self::SUCCESS;
     }
@@ -327,5 +328,35 @@ class GameView extends Command
         $this->gameState ??= GameState::load($gameId);
 
         return ucfirst($this->gameState->game_phase->value ?? 'unknown');
+    }
+
+    private function offerPlayerView(Game $game): void
+    {
+        if ($game->players->isEmpty()) {
+            return;
+        }
+
+        info('');
+        info('🔍 Player Details');
+        info('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+
+        $playerOptions = ['skip' => 'Skip - No detailed view'];
+        
+        foreach ($game->players as $player) {
+            $userName = $player->user?->name ?? 'Unknown User';
+            $playerOptions[$player->id] = "{$userName} ({$player->player_color})";
+        }
+
+        $selectedPlayerId = select(
+            label: 'View detailed player information?',
+            options: $playerOptions,
+            hint: 'Choose a player to examine their full expedition status'
+        );
+
+        if ($selectedPlayerId !== 'skip') {
+            info('');
+            info("Launching detailed player view for {$playerOptions[$selectedPlayerId]}...");
+            $this->call('player:view', ['player_id' => $selectedPlayerId]);
+        }
     }
 }

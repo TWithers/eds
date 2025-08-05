@@ -2,6 +2,15 @@
 
 @import 'tw-animate-css';
 
+/* Custom Fonts */
+@font-face {
+    font-family: 'Bronzetti';
+    src: url('./fonts/Bronzetti Small Capitals Bold.otf') format('opentype');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
@@ -81,6 +90,11 @@
     html {
         --font-sans:
             'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    }
+    
+    .font-bronzetti {
+        font-family: 'Bronzetti', serif;
+        font-weight: bold;
     }
 }
 

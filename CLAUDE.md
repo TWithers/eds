@@ -117,3 +117,7 @@ php artisan db:seed
 ## Development Workflow Guidelines
 
 - Before starting any new task, always commit any unstaged changes to the current git branch. Do not change branches unless instructed to do so.
+
+## Workflow Principles
+
+- When reaching to load specialists, boards, journals, goals, setbacks, or dive tokens, always use the available model and don't use the JSON files.
