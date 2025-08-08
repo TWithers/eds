@@ -127,6 +127,12 @@ class Mission1
                 'description' => 'Impact Board Goal',
             ],
             'image_path' => '/images/missions/mission-1.jpg',
+            'infinite_hex_area' => [
+                'x' => 674,
+                'width' => 368,
+                'y' => 1100,
+                'height' => 454,
+            ],
         ]);
     }
 
@@ -229,6 +235,7 @@ class Mission1
                 'rewards' => [],
                 'coordinates' => ['x' => 1025, 'y' => 1329],
                 'qr' => ['q' => 2, 'r' => 3],
+                'isInfinite' => true,
             ],
             '5,0' => [
                 'type' => 'standard', 'points' => 1, 'color' => 'blue',
