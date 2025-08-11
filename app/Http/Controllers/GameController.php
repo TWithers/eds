@@ -210,4 +210,170 @@ class GameController extends Controller
             'currentPlayer' => $currentPlayer,
         ]);
     }
+
+    /**
+     * API method to create a new game (fires GameCreated event)
+     */
+    public function apiCreate(Request $request)
+    {
+        $validated = $request->validate([
+            'mission' => 'required|string',
+            'player_color' => 'required|string|in:purple,red,white,yellow',
+            'mode' => 'required|string|in:solo,competitive,cooperative',
+        ]);
+
+        // Convert mission string to integer for database
+        $missionNumber = str_replace('mission', '', $validated['mission']);
+        
+        // Fire the GameCreated event using Verbs - this handles all the business logic
+        $event = \App\Events\Setup\GameCreated::fire(
+            mission: (int) $missionNumber,
+            mode: $validated['mode'] === 'cooperative' ? 'co-op' : $validated['mode'],
+            max_players: 1, // Solo game
+            host_user_id: auth()->id()
+        );
+
+        // The game is created by the Verbs event, no need to store additional metadata
+        $game = Game::find($event->game_id);
+
+        \Log::info('GameCreated Event Fired', [
+            'game_id' => $event->game_id,
+            'mission' => $validated['mission'],
+            'mode' => $validated['mode'],
+            'user_id' => auth()->id()
+        ]);
+
+        // Redirect to the GameLoading page
+        return redirect()->route('games.loading', $game);
+    }
+
+    /**
+     * API method for player to join a game (fires PlayerJoined event)
+     */
+    public function apiJoin(Request $request, Game $game)
+    {
+        $validated = $request->validate([
+            'player_color' => 'required|string|in:purple,red,white,yellow',
+        ]);
+
+        // Check if user is already in the game
+        $existingPlayer = $game->players()->where('user_id', auth()->id())->first();
+        if ($existingPlayer) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Player already in game',
+                'player_id' => $existingPlayer->id
+            ]);
+        }
+
+        // Fire the PlayerJoined event using Verbs - this handles all the business logic
+        $event = \App\Events\Setup\PlayerJoined::fire(
+            game_id: $game->id,
+            user_id: auth()->id(),
+            player_color: $validated['player_color']
+        );
+
+        \Log::info('PlayerJoined Event Fired', [
+            'game_id' => $game->id,
+            'player_id' => $event->player_id,
+            'user_id' => auth()->id(),
+            'player_color' => $validated['player_color']
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'game_id' => $game->id,
+            'player_id' => $event->player_id,
+            'player_color' => $validated['player_color'],
+            'message' => 'Player joined successfully'
+        ]);
+    }
+
+    /**
+     * API method to start a game (fires GameStarted event)
+     */
+    public function apiStart(Game $game)
+    {
+        // Fire the GameStarted event using Verbs - this handles all the business logic
+        $event = \App\Events\Setup\GameStarted::fire(
+            game_id: $game->id
+        );
+
+        \Log::info('GameStarted Event Fired', [
+            'game_id' => $game->id,
+            'started_at' => now()->toISOString(),
+            'player_count' => $game->fresh()->players()->count()
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'game_id' => $game->id,
+            'status' => 'playing',
+            'message' => 'Game started successfully'
+        ]);
+    }
+
+    /**
+     * Show explore page with game data
+     */
+    public function explore(Game $game)
+    {
+        // Ensure user is a player in this game
+        $currentPlayer = $game->players()->where('user_id', auth()->id())->first();
+
+        if (! $currentPlayer) {
+            abort(403, 'You are not a player in this game.');
+        }
+
+        // Load Verbs game state for additional game information
+        $gameState = \App\States\GameState::load($game->id);
+        
+        // Prepare game data for frontend (console logging will happen in JS)
+        $gameData = [
+            'id' => $game->id,
+            'mission' => 'mission' . $game->mission,
+            'status' => $game->status->value,
+            'phase' => $game->current_phase?->value,
+            'round' => $game->current_round,
+            'ended_at' => $game->ended_at,
+            // Private data from Verbs state that should be logged but not sent to frontend in production
+            'private_game_state' => [
+                'game_phase' => $gameState->game_phase->value ?? null,
+                'player_count' => $gameState->player_count ?? 0,
+                'current_player_id' => $gameState->current_player_id ?? null,
+            ],
+        ];
+
+        $playerData = [
+            'id' => $currentPlayer->id,
+            'user_id' => $currentPlayer->user_id,
+            'color' => $currentPlayer->player_color,
+            'turn_order' => $currentPlayer->turn_order,
+            'is_active' => $currentPlayer->is_active,
+            'resources' => [
+                'staging_discs' => $currentPlayer->staging_discs,
+                'research' => $currentPlayer->research,
+                'reputation' => $currentPlayer->reputation,
+                'coordination' => $currentPlayer->coordination,
+                'inspiration' => $currentPlayer->inspiration,
+                'ingenuity' => $currentPlayer->ingenuity,
+            ],
+            // Private data that should be logged but not sent to frontend in production
+            'private_player_data' => $currentPlayer->toArray(),
+        ];
+
+        $missionData = [
+            'number' => $game->mission,
+            'name' => 'Mission ' . $game->mission . ': The Call of the Ocean',
+            'selected_mission_key' => 'mission' . $game->mission,
+        ];
+
+        return Inertia::render('games/Explore', [
+            'gameData' => $gameData,
+            'playerData' => $playerData, 
+            'missionData' => $missionData,
+            'mission' => 'mission' . $game->mission,
+            'playerColor' => $currentPlayer->player_color,
+        ]);
+    }
 }

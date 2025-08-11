@@ -24,12 +24,18 @@ Route::middleware([
         Route::get('{game}/play', [App\Http\Controllers\GameController::class, 'play'])->name('play');
         Route::post('{game}/start', [App\Http\Controllers\GameController::class, 'start'])->name('start');
         Route::get('join/{joinCode}', [App\Http\Controllers\GameController::class, 'join'])->name('join');
-        Route::get('explore', function (Request $request) {
-            return Inertia::render('games/Explore', [
-                'mission' => $request->query('mission', 'mission1'),
-                'playerColor' => $request->query('color', 'purple')
+        
+        // Game Loading route
+        Route::get('{game}/loading', function (Game $game) {
+            return Inertia::render('games/GameLoading', [
+                'gameId' => $game->id,
+                'mission' => 'mission' . $game->mission,
+                'playerColor' => 'purple' // Default color, will be set by game creation form
             ]);
-        })->name('explore');
+        })->name('loading');
+        
+        // Explore route
+        Route::get('{game}/explore', [App\Http\Controllers\GameController::class, 'explore'])->name('explore');
     });
 
     Route::get('game/ocean-board', function () {
@@ -203,39 +209,9 @@ Route::middleware([
     })->name('game.mission-editor.save');
 
     // Game API Routes
-    Route::post('api/games', function (Request $request) {
-        // For now, return a mock game creation response
-        // TODO: Implement proper game creation logic
-        return response()->json([
-            'success' => true,
-            'game_id' => 'game_' . uniqid(),
-            'mission' => $request->input('mission', 'mission1'),
-            'player_color' => $request->input('player_color', 'purple'),
-            'mode' => $request->input('mode', 'solo')
-        ]);
-    })->name('api.games.create');
-
-    Route::post('api/games/{gameId}/join', function (Request $request, $gameId) {
-        // For now, return a mock join response
-        // TODO: Implement proper player join logic
-        return response()->json([
-            'success' => true,
-            'game_id' => $gameId,
-            'player_color' => $request->input('player_color', 'purple'),
-            'message' => 'Player joined successfully'
-        ]);
-    })->name('api.games.join');
-
-    Route::post('api/games/{gameId}/start', function (Request $request, $gameId) {
-        // For now, return a mock start response
-        // TODO: Implement proper game start logic
-        return response()->json([
-            'success' => true,
-            'game_id' => $gameId,
-            'status' => 'started',
-            'message' => 'Game started successfully'
-        ]);
-    })->name('api.games.start');
+    Route::post('api/games', [App\Http\Controllers\GameController::class, 'apiCreate'])->name('api.games.create');
+    Route::post('api/games/{game}/join', [App\Http\Controllers\GameController::class, 'apiJoin'])->name('api.games.join');
+    Route::post('api/games/{game}/start', [App\Http\Controllers\GameController::class, 'apiStart'])->name('api.games.start');
 
     // Impact Board API Routes
     Route::get('api/games/{game}/impact-board', function (Game $game) {

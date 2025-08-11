@@ -70,12 +70,11 @@ const startNewGame = () => {
     console.log(`Starting new solo game: ${selectedMission.value} as ${selectedPlayerColor.value}`);
     showNewGameModal.value = false;
     
-    // Navigate to the explore game page with selected parameters
-    router.visit(route('games.explore'), {
-        data: {
-            mission: selectedMission.value,
-            color: selectedPlayerColor.value
-        }
+    // POST to backend to create the game
+    router.post('/api/games', {
+        mission: selectedMission.value,
+        player_color: selectedPlayerColor.value,
+        mode: 'solo'
     });
 };
 
