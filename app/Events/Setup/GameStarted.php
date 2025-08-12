@@ -67,7 +67,7 @@ class GameStarted extends Event
 
         foreach ($this->state(GameState::class)->player_ids as $index => $playerId) {
             $player = $game->players->firstWhere('id', $playerId);
-            $player->turn_order = $index; // Set turn order
+            $player->turn_order = $index + 1; // Set turn order (1-based)
             $player->save();
         }
     }

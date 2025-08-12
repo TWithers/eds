@@ -415,8 +415,17 @@ const onCanvasClick = (event: MouseEvent) => {
     console.log(`Canvas actual size: ${boardCanvas.value?.width}x${boardCanvas.value?.height}`);
     console.log(`Canvas display size: ${rect.width}x${rect.height}`);
 
-    const x = imageX;
-    const y = imageY;
+    // Clamp coordinates to image bounds
+    const boardWidth = boardImage.value?.width || selectedBoard.value?.dimensions?.width || 1151;
+    const boardHeight = boardImage.value?.height || selectedBoard.value?.dimensions?.height || 793;
+    
+    const x = Math.min(boardWidth, Math.max(0, imageX));
+    const y = Math.min(boardHeight, Math.max(0, imageY));
+
+    // Warn if coordinates were clamped
+    if (x !== imageX || y !== imageY) {
+        console.warn(`Coordinates clamped from (${imageX}, ${imageY}) to (${x}, ${y})`);
+    }
 
     // Handle feature coordinate setting
     const feature = boardForm.value.features[selectedFeatureIndex.value];
@@ -865,6 +874,37 @@ const drawLinkLines = () => {
     });
 };
 
+// Legacy method for tests - converts coordinates to CSS positioning 
+const getMarkerStyle = (coordinates: any) => {
+  if (!coordinates || typeof coordinates.x !== 'number' || typeof coordinates.y !== 'number') {
+    return { display: 'none' };
+  }
+
+  // Get image dimensions from multiple possible sources
+  const width = boardImage.value?.width || selectedBoard.value?.dimensions?.width || 1151;
+  const height = boardImage.value?.height || selectedBoard.value?.dimensions?.height || 793;
+
+  if (!width || !height || width <= 0 || height <= 0) {
+    return { display: 'none' };
+  }
+
+  const leftPercent = Math.min(100, Math.max(0, (coordinates.x / width) * 100));
+  const topPercent = Math.min(100, Math.max(0, (coordinates.y / height) * 100));
+
+  // Calculate marker size as percentage of image (typically from radius)
+  const radius = coordinates.radius || 30; // Default radius
+  const widthPercent = Math.min(20, Math.max(0.5, (radius * 2 / width) * 100));
+  const heightPercent = Math.min(20, Math.max(0.5, (radius * 2 / height) * 100));
+
+  return {
+    left: `${leftPercent}%`,
+    top: `${topPercent}%`,
+    width: `${widthPercent}%`,
+    height: `${heightPercent}%`,
+    display: 'block'
+  };
+};
+
 // Initialize
 loadZoneData(selectedZone.value);
 
@@ -885,6 +925,51 @@ watch(selectedBoardId, (newBoardId) => {
     } else {
         selectedBoard.value = null;
     }
+});
+
+// Expose methods for testing
+defineExpose({
+  getMarkerStyle,
+  selectedZone,
+  selectedBoardId,
+  selectedBoard,
+  zoneData,
+  loading,
+  saving,
+  saveStatus,
+  editingMode,
+  selectedFeatureIndex,
+  selectedCoordinateIndex,
+  hoveredFeatureIndex,
+  get boardCanvas() { return boardCanvas.value; },
+  set boardCanvas(val) { boardCanvas.value = val; },
+  get canvasContext() { return canvasContext.value; },
+  set canvasContext(val) { canvasContext.value = val; },
+  get boardImage() { return boardImage.value; },
+  set boardImage(val) { boardImage.value = val; },
+  get imageLoaded() { return imageLoaded.value; },
+  set imageLoaded(val) { imageLoaded.value = val; },
+  canvasScale,
+  boardForm,
+  loadZoneData,
+  loadBoard,
+  saveBoard,
+  addFeature,
+  removeFeature,
+  hasValidCoordinates,
+  getFeatureCoordinates,
+  addCoordinatePoint,
+  removeCoordinatePoint,
+  availableBoards,
+  initializeCanvas,
+  resizeCanvas,
+  drawCanvas,
+  drawCoordinateMarkers,
+  drawCoordinateCircle,
+  drawDiveTokenCircle,
+  onCanvasClick,
+  onCanvasMouseMove,
+  onCanvasMouseLeave,
 });
 </script>
 

@@ -272,3 +272,5 @@ php artisan player:view {gameId} {userId}   # View player state
 - Prefer event-driven updates over direct database manipulation
 - All game assets are pre-loaded and available via Sushi models
 - Canvas coordinate system uses hex-based positioning with pixel conversion
+
+- After completing a task, commit all changes so we can roll back if necessary.

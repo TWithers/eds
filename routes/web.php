@@ -25,12 +25,16 @@ Route::middleware([
         Route::post('{game}/start', [App\Http\Controllers\GameController::class, 'start'])->name('start');
         Route::get('join/{joinCode}', [App\Http\Controllers\GameController::class, 'join'])->name('join');
         
-        // Game Loading route
+        // Game Loading route - show the loading page for game creators (before joining as player)
         Route::get('{game}/loading', function (Game $game) {
+            // For now, allow access to loading page without being a player yet
+            // The loading page will handle joining the game via API calls
+            // TODO: Add proper authorization check for game creators/invited players
+            
             return Inertia::render('games/GameLoading', [
                 'gameId' => $game->id,
-                'mission' => 'mission' . $game->mission,
-                'playerColor' => 'purple' // Default color, will be set by game creation form
+                'mission' => 'mission' . $game->getAttributes()['mission'], // Access raw database value
+                'playerColor' => 'purple' // Default color that will be passed to join API
             ]);
         })->name('loading');
         

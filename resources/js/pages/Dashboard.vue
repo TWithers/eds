@@ -70,11 +70,22 @@ const startNewGame = () => {
     console.log(`Starting new solo game: ${selectedMission.value} as ${selectedPlayerColor.value}`);
     showNewGameModal.value = false;
     
-    // POST to backend to create the game
-    router.post('/api/games', {
-        mission: selectedMission.value,
-        player_color: selectedPlayerColor.value,
-        mode: 'solo'
+    // POST to backend to create the game using router.visit for better CSRF handling
+    router.visit('/api/games', {
+        method: 'post',
+        data: {
+            mission: selectedMission.value,
+            player_color: selectedPlayerColor.value,
+            mode: 'solo'
+        },
+        onSuccess: (page) => {
+            console.log('Game created successfully, should redirect automatically');
+        },
+        onError: (errors) => {
+            console.error('Error creating game:', errors);
+            // Show error to user
+            alert('Failed to create game: ' + (errors.error || Object.values(errors).join(', ')));
+        }
     });
 };
 

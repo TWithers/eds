@@ -26,7 +26,7 @@ describe('Solo Game Creation API', function () {
         // Verify game was created in database
         $game = Game::latest()->first();
         expect($game)->not->toBeNull()
-            ->and($game->mission)->toBe(1)
+            ->and($game->getAttributes()['mission'])->toBe(1) // Access raw database value
             ->and($game->status->value)->toBe('setup')
             ->and($game->mode)->toBe('solo')
             ->and($game->max_players)->toBe(1);
@@ -84,19 +84,15 @@ describe('Solo Game Player Join API', function () {
     
     beforeEach(function () {
         $this->user = User::factory()->create();
-        $this->game = Game::factory()->create([
-            'status' => 'setup',
-            'mode' => 'solo',
-            'max_players' => 1
-        ]);
         
-        // Create game state via Verbs event to match real flow (use raw mission number)
-        \App\Events\Setup\GameCreated::fire(
-            game_id: $this->game->id,
-            mission: $this->game->getOriginal('mission'), // Get raw integer, not Mission object
-            mode: $this->game->mode,
-            max_players: $this->game->max_players
+        // Create game via GameCreated event (this creates both Verbs state and database record)
+        $gameCreatedEvent = \App\Events\Setup\GameCreated::fire(
+            mission: 1,
+            mode: 'solo',
+            max_players: 1
         );
+        
+        $this->game = Game::find($gameCreatedEvent->game_id);
         
         $this->actingAs($this->user);
     });
@@ -176,19 +172,15 @@ describe('Solo Game Start API', function () {
     
     beforeEach(function () {
         $this->user = User::factory()->create();
-        $this->game = Game::factory()->create([
-            'status' => 'setup',
-            'mode' => 'solo',
-            'max_players' => 1
-        ]);
         
-        // Create game state and add player via Verbs events (use raw mission number)
-        \App\Events\Setup\GameCreated::fire(
-            game_id: $this->game->id,
-            mission: $this->game->getOriginal('mission'), // Get raw integer, not Mission object
-            mode: $this->game->mode,
-            max_players: $this->game->max_players
+        // Create game via GameCreated event (this creates both Verbs state and database record)
+        $gameCreatedEvent = \App\Events\Setup\GameCreated::fire(
+            mission: 1,
+            mode: 'solo',
+            max_players: 1
         );
+        
+        $this->game = Game::find($gameCreatedEvent->game_id);
         
         $this->player = \App\Events\Setup\PlayerJoined::fire(
             game_id: $this->game->id,
@@ -233,25 +225,35 @@ describe('Solo Game Explore Route', function () {
     
     beforeEach(function () {
         $this->user = User::factory()->create();
-        $this->game = Game::factory()->create([
-            'status' => 'playing',
-            'mission' => 1,
-            'current_phase' => 'preparation',
-            'current_round' => 1,
-            'started_at' => now(),
-            'game_state' => [
-                'mode' => 'solo',
-                'selected_mission' => 'mission1',
-                'setup_complete' => true
-            ]
-        ]);
-        $this->player = GamePlayer::factory()->create([
-            'game_id' => $this->game->id,
-            'user_id' => $this->user->id,
-            'player_color' => 'purple',
+        
+        // Create game via GameCreated event
+        $gameCreatedEvent = \App\Events\Setup\GameCreated::fire(
+            mission: 1,
+            mode: 'solo',
+            max_players: 1
+        );
+        
+        $this->game = Game::find($gameCreatedEvent->game_id);
+        
+        // Add player
+        $playerEvent = \App\Events\Setup\PlayerJoined::fire(
+            game_id: $this->game->id,
+            user_id: $this->user->id,
+            player_color: 'purple'
+        );
+        
+        // Start the game
+        \App\Events\Setup\GameStarted::fire(
+            game_id: $this->game->id
+        );
+        
+        // Update player resources for testing
+        $this->player = GamePlayer::find($playerEvent->player_id);
+        $this->player->update([
             'research' => 5,
             'reputation' => 3
         ]);
+        
         $this->actingAs($this->user);
     });
 

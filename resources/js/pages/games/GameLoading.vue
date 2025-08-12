@@ -64,7 +64,6 @@
 import { Head, router } from '@inertiajs/vue3';
 import { ref, onMounted } from 'vue';
 import axios from 'axios';
-import route from 'ziggy-js';
 
 // Props from the route
 interface Props {
