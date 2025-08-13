@@ -2,11 +2,16 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\GamePhases;
+use App\Events\Setup\GameCreated;
+use App\Events\Setup\GameStarted;
+use App\Events\Setup\PlayerJoined;
 use App\Models\Game;
-use App\Models\GamePlayer;
+use App\States\PlayerState;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
+use Thunk\Verbs\Facades\Verbs;
 
 class GameController extends Controller
 {
@@ -21,7 +26,7 @@ class GameController extends Controller
             'mission' => 'required|integer|min:1|max:10',
             'max_players' => 'required|integer|min:1|max:4',
             'mode' => 'required|in:solo,competitive,cooperative',
-            'name' => 'nullable|string|max:255',
+            'player_color' => 'required|string|in:purple,red,white,yellow',
         ]);
 
         // Auto-set mode for solo games
@@ -29,41 +34,33 @@ class GameController extends Controller
             $validated['mode'] = 'solo';
         }
 
-        // Create the game using basic columns only
-        $game = Game::create([
-            'mission' => $validated['mission'],
-            'mode' => $validated['mode'] === 'cooperative' ? 'co-op' : $validated['mode'],
-            'max_players' => $validated['max_players'],
-            'status' => 'setup',
-            'current_round' => 1,
-            'current_phase' => 'preparation',
-        ]);
+        $gameId = Str::uuid7()->toString();
+        GameCreated::fire(
+            game_id: $gameId,
+            mission: (int) $validated['mission'],
+            mode: $validated['mode'],
+            max_players: $validated['max_players'],
+            host_user_id: $request->user()->id,
+        );
 
-        // Add the current user as the first player
-        GamePlayer::create([
-            'game_id' => $game->id,
-            'user_id' => $request->user()->id,
-            'player_color' => 'red', // First player gets red
-            'turn_order' => 1,
-            'is_active' => true,
-            'staging_discs' => 0,
-            'research' => 0,
-            'reputation' => 0,
-            'coordination' => 0,
-            'inspiration' => 0,
-            'ingenuity' => 0,
-        ]);
+        Verbs::commit();
 
-        // For solo games, skip waiting room and start the game immediately
+        PlayerJoined::fire(
+            game_id: $gameId,
+            user_id: $request->user()->id,
+            player_color: $validated['player_color'],
+        );
+
         if ($validated['mode'] === 'solo') {
-            $game->update([
-                'status' => 'playing',
-            ]);
+            GameStarted::fire(
+                game_id: $gameId
+            );
 
-            return redirect()->route('games.play', $game);
+            // For solo games, we can skip the waiting room and start immediately
+            return redirect()->route('games.play', $gameId);
         }
 
-        return redirect()->route('games.waiting-room', $game);
+        return redirect()->route('games.waiting-room', $gameId);
     }
 
     public function waitingRoom(Game $game)
@@ -115,6 +112,7 @@ class GameController extends Controller
 
     public function play(Game $game)
     {
+        $game->load('players.user', 'oceanBoards.defaultBoard', 'oceanBoards.activationDiscs');
         // Ensure user is a player in this game
         $currentPlayer = $game->players()->where('user_id', auth()->id())->first();
 
@@ -122,13 +120,25 @@ class GameController extends Controller
             abort(403, 'You are not a player in this game.');
         }
 
-        if ($game->status !== 'playing') {
+        if ($game->status !== GamePhases::Playing) {
             return redirect()->route('games.waiting-room', $game)->with('error', 'Game has not started yet.');
         }
 
-        return Inertia::render('games/Play', [
-            'game' => $game->load('players.user'),
+        $gs = $game->state;
+        $oceanBoards = $game->oceanBoards->map(function ($board) {
+            $board->current_state = $board->state->getPublicProperties();
+
+            return $board;
+        });
+
+        return Inertia::render('games/Explore', [
+            'gameData' => $gs->getPublicProperties(),
+            'playerData' => PlayerState::load($currentPlayer->id)->getPublicProperties(),
+            'oceanBoards' => $oceanBoards,
+            'mission' => $game->mission->getMission()->id,
+            'missionData' => $game->mission,
             'currentPlayer' => $currentPlayer,
+            'playerColor' => $currentPlayer->player_color,
         ]);
     }
 
@@ -144,12 +154,12 @@ class GameController extends Controller
         ]);
 
         // Convert mission string to integer and validate
-        if (!preg_match('/^mission([1-9]|10)$/', $validated['mission'], $matches)) {
+        if (! preg_match('/^mission([1-9]|10)$/', $validated['mission'], $matches)) {
             return back()->withErrors(['mission' => 'Invalid mission format. Must be mission1 through mission10.']);
         }
-        
+
         $missionNumber = (int) $matches[1];
-        
+
         // Fire the GameCreated event using Verbs - this handles all the business logic
         $event = \App\Events\Setup\GameCreated::fire(
             mission: (int) $missionNumber,
@@ -162,7 +172,7 @@ class GameController extends Controller
             'game_id' => $event->game_id,
             'mission' => $validated['mission'],
             'mode' => $validated['mode'],
-            'user_id' => auth()->id()
+            'user_id' => auth()->id(),
         ]);
 
         // Redirect to the GameLoading page using the game_id directly from the event
@@ -185,7 +195,7 @@ class GameController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => 'Player already in game',
-                'player_id' => $existingPlayer->id
+                'player_id' => $existingPlayer->id,
             ]);
         }
 
@@ -200,7 +210,7 @@ class GameController extends Controller
             'game_id' => $game->id,
             'player_id' => $event->player_id,
             'user_id' => auth()->id(),
-            'player_color' => $validated['player_color']
+            'player_color' => $validated['player_color'],
         ]);
 
         return response()->json([
@@ -208,7 +218,7 @@ class GameController extends Controller
             'game_id' => $game->id,
             'player_id' => $event->player_id,
             'player_color' => $validated['player_color'],
-            'message' => 'Player joined successfully'
+            'message' => 'Player joined successfully',
         ]);
     }
 
@@ -225,14 +235,14 @@ class GameController extends Controller
         \Log::info('GameStarted Event Fired', [
             'game_id' => $game->id,
             'started_at' => now()->toISOString(),
-            'player_count' => $game->fresh()->players()->count()
+            'player_count' => $game->fresh()->players()->count(),
         ]);
 
         return response()->json([
             'success' => true,
             'game_id' => $game->id,
             'status' => 'playing',
-            'message' => 'Game started successfully'
+            'message' => 'Game started successfully',
         ]);
     }
 
@@ -250,11 +260,11 @@ class GameController extends Controller
 
         // Load Verbs game state for additional game information
         $gameState = \App\States\GameState::load($game->id);
-        
+
         // Full game data structure for frontend
         $gameData = [
             'id' => $game->id,
-            'mission' => 'mission' . $game->getAttributes()['mission'], // Access raw database value
+            'mission' => 'mission'.$game->getAttributes()['mission'], // Access raw database value
             'status' => $game->status->value,
             'phase' => $game->current_phase?->value,
             'round' => $game->current_round,
@@ -286,18 +296,18 @@ class GameController extends Controller
         ];
 
         $missionNumber = $game->getAttributes()['mission']; // Get raw database value
-        
+
         $missionData = [
             'number' => $missionNumber,
-            'name' => 'Mission ' . $missionNumber . ': The Call of the Ocean',
-            'selected_mission_key' => 'mission' . $missionNumber,
+            'name' => 'Mission '.$missionNumber.': The Call of the Ocean',
+            'selected_mission_key' => 'mission'.$missionNumber,
         ];
 
         return Inertia::render('games/Explore', [
             'gameData' => $gameData,
-            'playerData' => $playerData, 
+            'playerData' => $playerData,
             'missionData' => $missionData,
-            'mission' => 'mission' . $missionNumber,
+            'mission' => 'mission'.$missionNumber,
             'playerColor' => $currentPlayer->player_color,
         ]);
     }

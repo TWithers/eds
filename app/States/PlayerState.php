@@ -5,10 +5,13 @@ namespace App\States;
 use App\Enums\PlayerTurnPhases;
 use App\Enums\Reward;
 use App\States\Factories\PlayerStateFactory;
+use App\States\Traits\HasPublicProperties;
 use Thunk\Verbs\State;
 
 class PlayerState extends State
 {
+    use HasPublicProperties;
+
     public PlayerTurnPhases $player_turn_phase = PlayerTurnPhases::Recruitment;
 
     // Player Attributes (Track Levels)
@@ -51,7 +54,7 @@ class PlayerState extends State
 
     public static function newFactory(): PlayerStateFactory
     {
-        return new PlayerStateFactory();
+        return new PlayerStateFactory(static::class);
     }
 
     public function grantReward(Reward $reward): void

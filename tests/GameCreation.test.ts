@@ -97,6 +97,8 @@ describe('Dashboard Game Creation Flow', () => {
         onSuccess: expect.any(Function),
         onError: expect.any(Function)
       })
+      
+      // Note: The backend now redirects to games/OceanMap instead of games/GameLoading
     })
     
     it('should handle successful game creation', async () => {

@@ -2,6 +2,9 @@
 
 namespace App\Models;
 
+use App\Models\Traits\HasVerbsState;
+use App\States\OceanBoardState;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -10,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class OceanBoard extends Model
 {
-    use HasFactory, HasUuids;
+    use HasFactory, HasUuids, HasVerbsState;
 
     protected $guarded = [];
 

@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { Head, router } from '@inertiajs/vue3';
-import { onMounted, ref } from 'vue';
+import { Head, Form } from '@inertiajs/vue3';
+import { ref } from 'vue';
 
 interface MenuButton {
     id: string;
     title: string;
     description?: string;
-    icon: string;
     disabled?: boolean;
     action?: () => void;
 }
@@ -27,26 +26,14 @@ const mainGameButtons: MenuButton[] = [
     },
 ];
 
-const updatesButton: MenuButton = {
-    id: 'updates',
-    title: 'Updates',
-};
-
-const logoutButton: MenuButton = {
-    id: 'logout',
-    title: 'Log Out',
-    description: 'Return to the surface',
-    icon: '🚪',
-};
-
 const dropdownOpen = ref(false);
 const showNewGameModal = ref(false);
-const selectedMission = ref('mission1');
+const selectedMission = ref(1);
 const selectedPlayerColor = ref('purple');
 
 // Available missions
 const missions = [
-    { id: 'mission1', title: 'Mission 1: The Call of the Ocean' }
+    { id: 1, title: 'Mission 1: The Call of the Ocean' }
 ];
 
 // Player color options with team names
@@ -66,28 +53,28 @@ const handleMenuClick = (buttonId: string) => {
     console.log(`Menu action: ${buttonId}`);
 };
 
-const startNewGame = () => {
-    console.log(`Starting new solo game: ${selectedMission.value} as ${selectedPlayerColor.value}`);
-    showNewGameModal.value = false;
-    
-    // POST to backend to create the game using router.visit for better CSRF handling
-    router.visit('/api/games', {
-        method: 'post',
-        data: {
-            mission: selectedMission.value,
-            player_color: selectedPlayerColor.value,
-            mode: 'solo'
-        },
-        onSuccess: (page) => {
-            console.log('Game created successfully, should redirect automatically');
-        },
-        onError: (errors) => {
-            console.error('Error creating game:', errors);
-            // Show error to user
-            alert('Failed to create game: ' + (errors.error || Object.values(errors).join(', ')));
-        }
-    });
-};
+// const startNewGame = () => {
+//     console.log(`Starting new solo game: ${selectedMission.value} as ${selectedPlayerColor.value}`);
+//     showNewGameModal.value = false;
+//
+//     // POST to backend to create the game using router.visit for better CSRF handling
+//     router.visit('/api/games', {
+//         method: 'post',
+//         data: {
+//             mission: selectedMission.value,
+//             player_color: selectedPlayerColor.value,
+//             mode: 'solo'
+//         },
+//         onSuccess: () => {
+//             console.log('Game created successfully, should redirect automatically');
+//         },
+//         onError: (errors) => {
+//             console.error('Error creating game:', errors);
+//             // Show error to user
+//             alert('Failed to create game: ' + (errors.error || Object.values(errors).join(', ')));
+//         }
+//     });
+// };
 
 const closeModal = () => {
     showNewGameModal.value = false;
@@ -203,118 +190,124 @@ const closeModal = () => {
         >
             <!-- Modal Background Overlay -->
             <div class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
-            
+
             <!-- Modal Content -->
-            <div 
+            <div
                 class="relative w-full max-w-md rounded-2xl bg-slate-800/95 backdrop-blur-md border shadow-2xl"
                 :style="{ borderColor: 'oklch(0.38 0.07 230.29)' }"
             >
-                <!-- Modal Header -->
-                <div class="flex items-center justify-between p-6 border-b" :style="{ borderColor: 'oklch(0.38 0.07 230.29)' }">
-                    <h2 class="text-xl font-bronzetti tracking-wide" :style="{ color: 'oklch(0.87 0.18 94.24)' }">
-                        Prepare for Descent
-                    </h2>
-                    <button
-                        @click="closeModal"
-                        class="text-gray-400 hover:text-white transition-colors duration-200"
-                    >
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                        </svg>
-                    </button>
-                </div>
-
-                <!-- Modal Body -->
-                <div class="p-6 space-y-6">
-                    <!-- Mission Selection -->
-                    <div>
-                        <label class="block text-sm font-medium mb-2" :style="{ color: 'oklch(0.87 0.18 94.24)' }">
-                            Select Mission
-                        </label>
-                        <select
-                            v-model="selectedMission"
-                            class="w-full px-3 py-2 rounded-lg bg-slate-700/80 border text-white transition-colors duration-200 focus:outline-none focus:ring-2"
-                            :style="{ 
-                                borderColor: 'oklch(0.38 0.07 230.29)',
-                                '--tw-ring-color': 'oklch(0.38 0.07 230.29)'
-                            }"
+                <Form action="/games" method="post" :transform="(data)=>({...data, mode: 'solo', max_players: 1})">
+                    <!-- Modal Header -->
+                    <div class="flex items-center justify-between p-6 border-b" :style="{ borderColor: 'oklch(0.38 0.07 230.29)' }">
+                        <h2 class="text-xl font-bronzetti tracking-wide" :style="{ color: 'oklch(0.87 0.18 94.24)' }">
+                            Prepare for Descent
+                        </h2>
+                        <button
+                            @click="closeModal"
+                            class="text-gray-400 hover:text-white transition-colors duration-200"
+                            type="button"
                         >
-                            <option v-for="mission in missions" :key="mission.id" :value="mission.id">
-                                {{ mission.title }}
-                            </option>
-                        </select>
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </button>
                     </div>
 
-                    <!-- Player Color Selection -->
-                    <div>
-                        <label class="block text-sm font-medium mb-3" :style="{ color: 'oklch(0.87 0.18 94.24)' }">
-                            Choose Your Team
-                        </label>
-                        <div class="grid grid-cols-1 gap-2">
-                            <template v-for="colorOption in playerColors" :key="colorOption.id">
-                                <label 
-                                    class="flex items-center p-3 rounded-lg cursor-pointer transition-all duration-200 border"
-                                    :class="{
-                                        'bg-slate-700/60 border-blue-400/50': selectedPlayerColor === colorOption.id,
-                                        'bg-slate-700/20 border-slate-600/40 hover:bg-slate-700/40': selectedPlayerColor !== colorOption.id
-                                    }"
-                                >
-                                    <input
-                                        v-model="selectedPlayerColor"
-                                        :value="colorOption.id"
-                                        type="radio"
-                                        class="sr-only"
+                    <!-- Modal Body -->
+
+                    <div class="p-6 space-y-6">
+                        <!-- Mission Selection -->
+                        <div>
+                            <label class="block text-sm font-medium mb-2" :style="{ color: 'oklch(0.87 0.18 94.24)' }">
+                                Select Mission
+                            </label>
+                            <select
+                                name="mission"
+                                class="w-full px-3 py-2 rounded-lg bg-slate-700/80 border text-white transition-colors duration-200 focus:outline-none focus:ring-2"
+                                :style="{
+                                    borderColor: 'oklch(0.38 0.07 230.29)',
+                                    '--tw-ring-color': 'oklch(0.38 0.07 230.29)'
+                                }"
+                            >
+                                <option v-for="mission in missions" :key="mission.id" :value="mission.id">
+                                    {{ mission.title }}
+                                </option>
+                            </select>
+                        </div>
+
+                        <!-- Player Color Selection -->
+                        <div>
+                            <label class="block text-sm font-medium mb-3" :style="{ color: 'oklch(0.87 0.18 94.24)' }">
+                                Choose Your Team
+                            </label>
+                            <div class="grid grid-cols-1 gap-2">
+                                <template v-for="colorOption in playerColors" :key="colorOption.id">
+                                    <label
+                                        class="flex items-center p-3 rounded-lg cursor-pointer transition-all duration-200 border"
+                                        :class="{
+                                            'bg-slate-700/60 border-blue-400/50': selectedPlayerColor === colorOption.id,
+                                            'bg-slate-700/20 border-slate-600/40 hover:bg-slate-700/40': selectedPlayerColor !== colorOption.id
+                                        }"
                                     >
-                                    <!-- Player Disc -->
-                                    <div class="mr-4 flex-shrink-0">
-                                        <img 
-                                            :src="`/images/player/${colorOption.id}/disc-${colorOption.id}.png`"
-                                            :alt="`${colorOption.team} disc`"
-                                            class="w-12 h-12 drop-shadow-sm"
+                                        <input
+                                            v-model="selectedPlayerColor"
+                                            :value="colorOption.id"
+                                            type="radio"
+                                            name="player_color"
+                                            class="sr-only"
                                         >
-                                    </div>
-                                    <div class="flex-1">
-                                        <div class="text-lg font-bold font-sans tracking-wide" :style="{ color: colorOption.textColor }">
-                                            {{ colorOption.team }}
+                                        <!-- Player Disc -->
+                                        <div class="mr-4 flex-shrink-0">
+                                            <img
+                                                :src="`/images/player/${colorOption.id}/disc-${colorOption.id}.png`"
+                                                :alt="`${colorOption.team} disc`"
+                                                class="w-12 h-12 drop-shadow-sm"
+                                            >
                                         </div>
-                                    </div>
-                                    <div 
-                                        v-if="selectedPlayerColor === colorOption.id"
-                                        class="ml-2 w-2 h-2 rounded-full bg-blue-400"
-                                    ></div>
-                                </label>
-                            </template>
+                                        <div class="flex-1">
+                                            <div class="text-lg font-bold font-sans tracking-wide" :style="{ color: colorOption.textColor }">
+                                                {{ colorOption.team }}
+                                            </div>
+                                        </div>
+                                        <div
+                                            v-if="selectedPlayerColor === colorOption.id"
+                                            class="ml-2 w-2 h-2 rounded-full bg-blue-400"
+                                        ></div>
+                                    </label>
+                                </template>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Modal Footer -->
-                <div class="flex items-center justify-end gap-3 p-6 border-t" :style="{ borderColor: 'oklch(0.38 0.07 230.29)' }">
-                    <button
-                        @click="closeModal"
-                        class="px-4 py-2 text-gray-300 hover:text-white transition-colors duration-200"
-                    >
-                        Cancel
-                    </button>
-                    <button
-                        @click="startNewGame"
-                        class="group relative overflow-hidden rounded-lg bg-blue-600 hover:bg-blue-700 px-6 py-2 font-medium text-white transition-all duration-300 hover:scale-105"
-                    >
-                        <!-- Animated background -->
-                        <div class="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-teal-500/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
-                        
-                        <!-- Button text -->
-                        <span class="relative z-10 flex items-center gap-2">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                            </svg>
-                            Start Exploring!
-                        </span>
-                        
-                        <!-- Shimmer effect -->
-                        <div class="absolute inset-0 -translate-x-full transform bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-1000 group-hover:translate-x-full"></div>
-                    </button>
-                </div>
+                    <!-- Modal Footer -->
+                    <div class="flex items-center justify-end gap-3 p-6 border-t" :style="{ borderColor: 'oklch(0.38 0.07 230.29)' }">
+                        <button
+                            @click="closeModal"
+                            class="px-4 py-2 text-gray-300 hover:text-white transition-colors duration-200"
+                            type="button"
+                        >
+                            Cancel
+                        </button>
+                        <button
+                            type="submit"
+                            class="group relative overflow-hidden rounded-lg bg-blue-600 hover:bg-blue-700 px-6 py-2 font-medium text-white transition-all duration-300 hover:scale-105"
+                        >
+                            <!-- Animated background -->
+                            <div class="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-teal-500/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
+
+                            <!-- Button text -->
+                            <span class="relative z-10 flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                </svg>
+                                Start Exploring!
+                            </span>
+
+                            <!-- Shimmer effect -->
+                            <div class="absolute inset-0 -translate-x-full transform bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-1000 group-hover:translate-x-full"></div>
+                        </button>
+                    </div>
+                </Form>
             </div>
         </div>
 

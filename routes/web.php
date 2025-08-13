@@ -24,20 +24,30 @@ Route::middleware([
         Route::get('{game}/play', [App\Http\Controllers\GameController::class, 'play'])->name('play');
         Route::post('{game}/start', [App\Http\Controllers\GameController::class, 'start'])->name('start');
         Route::get('join/{joinCode}', [App\Http\Controllers\GameController::class, 'join'])->name('join');
-        
-        // Game Loading route - show the loading page for game creators (before joining as player)
+
+        // Game Loading route - load the ocean map component with mission boards
         Route::get('{game}/loading', function (Game $game) {
-            // For now, allow access to loading page without being a player yet
-            // The loading page will handle joining the game via API calls
-            // TODO: Add proper authorization check for game creators/invited players
-            
-            return Inertia::render('games/GameLoading', [
+            // Get the raw mission ID from the database
+            $missionId = $game->getAttributes()['mission'];
+
+            // Load mission using the Mission Sushi model
+            $mission = \App\Models\Mission::find($missionId);
+
+            if (! $mission) {
+                abort(404, 'Mission not found');
+            }
+
+            // Get the starting ocean boards for this mission
+            $startingBoards = $mission->getStartingOceanBoards();
+
+            return Inertia::render('games/OceanMap', [
                 'gameId' => $game->id,
-                'mission' => 'mission' . $game->getAttributes()['mission'], // Access raw database value
-                'playerColor' => 'purple' // Default color that will be passed to join API
+                'mission' => $mission,
+                'startingBoards' => $startingBoards,
+                'playerColor' => 'purple', // Default color that will be passed to join API
             ]);
         })->name('loading');
-        
+
         // Explore route
         Route::get('{game}/explore', [App\Http\Controllers\GameController::class, 'explore'])->name('explore');
     });

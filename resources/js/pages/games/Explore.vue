@@ -52,23 +52,23 @@
                                 >
                                     <!-- Navigation Image -->
                                     <div class="w-16 h-16 mb-2 rounded-lg overflow-hidden border border-white/20 shadow-lg">
-                                        <img 
+                                        <img
                                             :src="item.image"
                                             :alt="item.label"
                                             class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
                                         >
                                     </div>
-                                    
+
                                     <!-- Navigation Label -->
-                                    <span 
+                                    <span
                                         class="text-sm font-bronzetti tracking-wide transition-colors duration-300"
                                         :style="{ color: 'oklch(0.87 0.18 94.24)' }"
                                     >
                                         {{ item.label }}
                                     </span>
-                                    
+
                                     <!-- Active Indicator -->
-                                    <div 
+                                    <div
                                         v-if="currentView === item.id"
                                         class="w-1 h-1 mt-1 bg-blue-400 rounded-full"
                                     ></div>
@@ -78,7 +78,7 @@
                     </nav>
 
                     <!-- Main Content Area -->
-                    <div class="flex-1 relative">
+                    <div class="flex-1 relative" v-if="!isInitializing">
                         <!-- Current View Content -->
                         <div class="absolute inset-0 flex items-center justify-center">
                             <div class="text-center">
@@ -89,7 +89,7 @@
                                         </svg>
                                     </div>
                                 </div>
-                                <h2 
+                                <h2
                                     class="text-2xl font-bronzetti mb-2 tracking-wide"
                                     :style="{ color: 'oklch(0.87 0.18 94.24)' }"
                                 >
@@ -123,14 +123,14 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
 import { ref, onMounted } from 'vue';
-import axios from 'axios';
 
 // Props from the route
 interface Props {
     gameData?: any;
-    playerData?: any;  
+    playerData?: any;
     missionData?: any;
-    mission: string;
+    oceanBoards?: any[];
+    mission: number;
     playerColor: string;
 }
 
@@ -139,29 +139,16 @@ const props = defineProps<Props>();
 // Console log the data to examine public vs private properties
 if (props.gameData) {
     console.log('=== GAME DATA RECEIVED ===');
-    console.log('Public Game Data:', {
-        id: props.gameData.id,
-        mission: props.gameData.mission,
-        status: props.gameData.status,
-        phase: props.gameData.phase,
-        round: props.gameData.round,
-        started_at: props.gameData.started_at
-    });
-    console.log('Private Game State (should not be sent in production):', props.gameData.private_game_state);
-    
+    console.log(props.gameData);
+
     console.log('=== PLAYER DATA RECEIVED ===');
-    console.log('Public Player Data:', {
-        id: props.playerData.id,
-        user_id: props.playerData.user_id,
-        color: props.playerData.color,
-        turn_order: props.playerData.turn_order,
-        is_active: props.playerData.is_active,
-        resources: props.playerData.resources
-    });
-    console.log('Private Player Data (should not be sent in production):', props.playerData.private_player_data);
-    
+    console.log(props.playerData);
+
     console.log('=== MISSION DATA RECEIVED ===');
     console.log('Mission Data:', props.missionData);
+
+    console.log('=== OCEAN BOARD DATA RECEIVED ===');
+    console.log(props.oceanBoards);
 }
 
 // Component state
@@ -212,13 +199,17 @@ const navigationItems = ref([
         image: '/images/ocean-boards/zone-1.jpg',
         description: 'Explore the ocean board grid'
     },
-    {
+]);
+
+if (props.gameData.player_count > 1) {
+    navigationItems.value.push({
         id: 'other-players',
-        label: 'Other Players',
+            label: 'Other Players',
         image: '/images/player/red/player-board-red.jpg',
         description: 'View other players\' boards'
-    }
-]);
+    });
+}
+
 
 // Handle navigation clicks
 const navigateTo = (viewId) => {
@@ -229,32 +220,7 @@ const navigateTo = (viewId) => {
 // Initialize the game by firing the required events
 const initializeGame = async () => {
     try {
-        initializationMessage.value = 'Creating new game...';
-
-        // Fire GameCreated event
-        const gameResponse = await axios.post('/api/games', {
-            mission: props.mission,
-            player_color: props.playerColor,
-            mode: 'solo'
-        });
-
-        const gameId = gameResponse.data.game_id;
-
-        await new Promise(resolve => setTimeout(resolve, 500)); // Brief pause for UX
-
-        initializationMessage.value = 'Joining expedition team...';
-
-        // Fire PlayerJoined event
-        await axios.post(`/api/games/${gameId}/join`, {
-            player_color: props.playerColor
-        });
-
-        await new Promise(resolve => setTimeout(resolve, 500)); // Brief pause for UX
-
-        initializationMessage.value = 'Beginning descent...';
-
-        // Fire GameStarted event
-        await axios.post(`/api/games/${gameId}/start`);
+        initializationMessage.value = 'Setting up your expedition...';
 
         await new Promise(resolve => setTimeout(resolve, 1000)); // Final pause
 

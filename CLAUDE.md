@@ -274,3 +274,4 @@ php artisan player:view {gameId} {userId}   # View player state
 - Canvas coordinate system uses hex-based positioning with pixel conversion
 
 - After completing a task, commit all changes so we can roll back if necessary.
+- Do not ever use the json files stored in the resources/data directory. Any interaction with those files should be through the Sushi models. Mission data should be loaded via the Mission objects.

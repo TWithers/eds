@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\GamePhases;
 use App\Enums\TurnPhases;
+use App\Models\Traits\HasVerbsState;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -12,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Game extends Model
 {
-    use HasFactory, HasUuids;
+    use HasFactory, HasUuids, HasVerbsState;
 
     protected $guarded = [];
 
