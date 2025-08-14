@@ -136,7 +136,7 @@ class GameController extends Controller
             'playerData' => PlayerState::load($currentPlayer->id)->getPublicProperties(),
             'oceanBoards' => $oceanBoards,
             'mission' => $game->mission->getMission()->id,
-            'missionData' => $game->mission,
+            'missionData' => $game->mission->getMission(),
             'currentPlayer' => $currentPlayer,
             'playerColor' => $currentPlayer->player_color,
         ]);

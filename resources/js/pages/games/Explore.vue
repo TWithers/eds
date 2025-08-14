@@ -79,8 +79,33 @@
 
                     <!-- Main Content Area -->
                     <div class="flex-1 relative" v-if="!isInitializing">
-                        <!-- Current View Content -->
-                        <div class="absolute inset-0 flex items-center justify-center">
+                        <!-- Ocean Board View -->
+                        <div v-if="currentView === 'ocean-board'" class="absolute inset-0 p-6">
+                            <OceanBoard
+                                v-if="oceanBoards && oceanBoards.length > 0"
+                                :ocean-boards="oceanBoards"
+                                class="w-full h-full"
+                            />
+                            <div v-else class="flex items-center justify-center h-full">
+                                <div class="text-center">
+                                    <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-red-500/20 backdrop-blur-sm flex items-center justify-center">
+                                        <svg class="w-10 h-10 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4.5c-.77-.833-2.694-.833-3.464 0L3.35 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                                        </svg>
+                                    </div>
+                                    <h3 class="text-xl font-bronzetti mb-2 text-yellow-300">No Ocean Boards Available</h3>
+                                    <p class="text-blue-200/80 mb-4">{{ oceanBoards ? `Found ${oceanBoards.length} boards` : 'Ocean boards data is missing' }}</p>
+                                    <div class="text-sm text-gray-400 max-h-40 overflow-auto">
+                                        <p>Debug info:</p>
+                                        <pre class="mt-2 text-xs text-left">{{ JSON.stringify(oceanBoards, null, 2) }}</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Default Placeholder for Other Views -->
+                        <div v-else class="absolute inset-0 flex items-center justify-center">
                             <div class="text-center">
                                 <div class="mb-4">
                                     <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-blue-500/20 backdrop-blur-sm flex items-center justify-center">
@@ -123,13 +148,15 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
 import { ref, onMounted } from 'vue';
+import OceanBoard from '@/components/game/OceanBoard.vue';
+import type { OceanBoard as OceanBoardType } from '@/types/OceanBoard';
 
 // Props from the route
 interface Props {
     gameData?: any;
     playerData?: any;
     missionData?: any;
-    oceanBoards?: any[];
+    oceanBoards?: OceanBoardType[];
     mission: number;
     playerColor: string;
 }
@@ -139,16 +166,16 @@ const props = defineProps<Props>();
 // Console log the data to examine public vs private properties
 if (props.gameData) {
     console.log('=== GAME DATA RECEIVED ===');
-    console.log(props.gameData);
+    console.log(JSON.stringify(props.gameData));
 
     console.log('=== PLAYER DATA RECEIVED ===');
-    console.log(props.playerData);
+    console.log(JSON.stringify(props.playerData));
 
     console.log('=== MISSION DATA RECEIVED ===');
-    console.log('Mission Data:', props.missionData);
+    console.log(JSON.stringify(props.missionData));
 
     console.log('=== OCEAN BOARD DATA RECEIVED ===');
-    console.log(props.oceanBoards);
+    console.log(JSON.stringify(props.oceanBoards));
 }
 
 // Component state

@@ -3,13 +3,13 @@ import { BonusType, FeatureType, JournalSymbols, OceanBoardSpecialRules } from '
 export interface OceanBoard {
   id: string;                    // UUID of the placed ocean board instance
   game_id: string;              // UUID of the game this board belongs to
-  ocean_board_id: number;       // ID of the default ocean board template (1-8 for zone 1, etc.)
+  ocean_board_id: number;       // ID of the default ocean board
   column: number;               // Grid column position (1-based, e.g., 2, 3, 4)
   depth: number;                // Grid depth/row position (1-based, e.g., 1, 2)
   created_at: string;           // Timestamp when board was placed
   updated_at: string;           // Timestamp when board was last updated
-  is_mission_launch_zone: boolean; // Whether this board is the mission launch zone (only one per game)
-  default_ocean_board: DefaultOceanBoard;
+  is_mission_launch_zone: number; // Whether this board is the mission launch zone (0 or 1)
+  default_board: DefaultOceanBoard;
   current_state: OceanBoardState; // Current state of the board with dive tokens and features
   activation_discs: string[]; // Array of UUIDs for activation discs placed on this board
 }
@@ -44,7 +44,7 @@ export interface Feature{
     id: number;                // Unique ID of the feature (1-8 for zone 1, etc.) for the default ocean board
     bonus: BonusType[];         // Rewards given when this feature is activated
     dive_tokens: null|number; // Number of dive tokens in initial starting stack for this feature, or null if it is not a dive site
-    journal_type: JournalSymbols; // Journal symbol type for this feature
+    journal_type: JournalSymbols | null; // Journal symbol type for this feature
     research: number;           // Research cost to activate this feature
     coordinates: {
         x: number; // X coordinate on the board (1-4 for zone 1, etc.)
