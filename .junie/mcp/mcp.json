@@ -1,0 +1,20 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "/Users/timwithers/Library/Application Support/Herd/bin/php84",
+            "args": [
+                "/Users/timwithers/projects/personal/eds/artisan",
+                "boost:mcp"
+            ]
+        },
+        "herd": {
+            "command": "/Users/timwithers/Library/Application Support/Herd/bin/php84",
+            "args": [
+                "/Applications/Herd.app/Contents/Resources/herd-mcp.phar"
+            ],
+            "env": {
+                "SITE_PATH": "/Users/timwithers/projects/personal/eds"
+            }
+        }
+    }
+}
